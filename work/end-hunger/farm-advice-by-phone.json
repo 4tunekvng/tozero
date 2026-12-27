@@ -18,6 +18,11 @@
         "quote": "providing agricultural information via digital technologies increased yields by 4% and the odds of adopting recommended inputs by 22%"
       },
       {
+        "shows": "cost",
+        "url": "https://www.povertyactionlab.org/case-study/phone-based-technology-agricultural-information-delivery",
+        "quote": "the cost of sending messages amounted to only US$0.30 per farmer"
+      },
+      {
         "shows": "limit",
         "url": "https://www.givewell.org/international/technical/programs/precision-agriculture-for-development",
         "quote": "Our prior is that PAD’s programs would have a roughly 1% effect on yields"

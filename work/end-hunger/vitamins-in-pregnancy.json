@@ -7,7 +7,7 @@
     "do": "Give pregnant women in poorer countries a full vitamin and mineral tablet instead of iron and folic acid alone",
     "yes": "The World Health Organization's antenatal guideline group, then health ministries",
     "ask": "Reopen the 2020 decision not to recommend the fuller tablet over iron and folic acid, now that new trials are in.",
-    "gap": "WHO's 2020 advice went against it, and many ministries buy what WHO recommends. The updated Cochrane review came out in December 2026.",
+    "gap": "UNICEF says the missing WHO advice holds back demand, and is already pressing for a change. The updated Cochrane review, out in December 2026, is the new fact.",
     "test": "Ask one ministry that still buys iron and folic acid to switch in some districts first, and compare birth weights in clinic records.",
     "fails_when": "Women do not get or take the tablets. The review found no clear cut in newborn or infant deaths, so the gain may stop at birth weight.",
     "angle": "rule",
@@ -19,8 +19,8 @@
       },
       {
         "shows": "cost",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/31134641/",
-        "quote": "Cost per DALY averted ranged from $3 to $15"
+        "url": "https://www.unicef.org/supply/market-update-multiple-micronutrient-supplements-mms",
+        "quote": "close to price parity with iron-folic acid (IFA), demonstrating that a lower benchmark price per 180-tablet bottle is achievable at scale"
       },
       {
         "shows": "limit",

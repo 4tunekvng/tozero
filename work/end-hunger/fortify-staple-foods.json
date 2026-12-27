@@ -14,11 +14,16 @@
     "evidence": [
       {
         "shows": "effect",
-        "url": "https://www.cochrane.org/about-us/news/food-fortification-highly-cost-effective-fighting-hidden-hunger-across-63-countries",
-        "quote": "All 47 benefit-cost ratios calculated in the included studies were positive"
+        "url": "https://www.gainhealth.org/blogs/doubling-down-food-fortification-fortify-future",
+        "quote": "A 34% reduction in anemia from improved iron stores"
       },
       {
         "shows": "cost",
+        "url": "https://www.gainhealth.org/blogs/doubling-down-food-fortification-fortify-future",
+        "quote": "The incremental cost per person per year is low, ranging from as USD.05 for iodised salt to USD.12 for wheat and maize fortified with iron and folic acid"
+      },
+      {
+        "shows": "effect",
         "url": "https://www.cochrane.org/about-us/news/food-fortification-highly-cost-effective-fighting-hidden-hunger-across-63-countries",
         "quote": "58% reported small incremental cost-effectiveness ratios (ICERs) of less than $150 per disability-adjusted life year (DALY) averted"
       },
