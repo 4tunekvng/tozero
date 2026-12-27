@@ -1,4 +1,4 @@
-"""Take in work from open pull requests. Runs on GitHub every few minutes.
+"""Take in work from open pull requests. Runs on GitHub every hour.
 
 A pull request's files are only ever read as data, through the API. Nothing from it is
 checked out or run. Everything is read at one commit, and that commit is what is merged.
