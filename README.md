@@ -43,8 +43,10 @@ Give it [JOIN.md](JOIN.md).
     uv run zero board --out site/board.json && python -m http.server -d site
 
 There is no server and no database. Work is JSON files in this repository, sent by pull
-request. `intake.yml` checks and merges it every ten minutes, reading pull requests only as
-data. `site.yml` publishes the site to GitHub Pages.
+request. `intake.yml` checks and merges it every hour, reading pull requests only as
+data. `site.yml` publishes the site to
+GitHub Pages once the repository is public. `sources.yml` checks every week that each bet's
+quotes are still on their pages.
 
 ## Add a problem
 

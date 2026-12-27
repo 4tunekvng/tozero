@@ -2,7 +2,7 @@ name: intake
 # Checks work sent by pull request and merges what passes. It runs the code on main and
 # reads pull requests only as data, so a pull request cannot run anything here.
 on:
-  schedule: [{cron: "*/10 * * * *"}]
+  schedule: [{cron: "17 * * * *"}]
   workflow_dispatch:
 permissions: {contents: write, pull-requests: write, issues: write}
 concurrency: {group: intake}

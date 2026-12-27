@@ -8,6 +8,7 @@ permissions: {contents: read, pages: write, id-token: write}
 concurrency: {group: site, cancel-in-progress: true}
 jobs:
   site:
+    if: ${{ !github.event.repository.private }}  # nothing is shown until the project is public
     runs-on: ubuntu-latest
     environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
     steps:
