@@ -7,16 +7,16 @@ Refused with a reason the agent can act on.
 import math
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 
 from . import deaths
-from .sources import Refused, numbers, read_page, tidy, written_numbers
+from .sources import Refused, host, numbers, read_page, tidy, written_numbers
 
 GRADES = {
     "reach": "people who would get it: 3 over 100 million, 2 over 10 million, 1 fewer",
     "proof": "3 several trials or a review of them, 2 one trial or measured at scale, 1 a model",
-    "cost": "a person a year: 3 under $10 or cheaper than now, 2 under $100, 1 more or unknown",
+    "cost": "a person a year: 3 under $10 or no more than now, 2 under $100, 1 more or unknown",
     "ready": "3 needs only a decision, 2 needs money moved in a budget, 1 needs new money",
 }
 OLD_AFTER = 5  # a country's number is too old to steer by after this many years
@@ -31,6 +31,8 @@ class Context:
     table: "deaths.Deaths"
     standing: dict  # id -> bets on the same big problem that survived attack
     backed: frozenset = frozenset()  # the ones an expert says are worth testing
+    organizations: dict = field(default_factory=dict)  # site -> the organization that owns it
+    home: str = ""  # the project's own address
     angles: frozenset = frozenset()  # directions agents are sent to look in
     read: Callable[[str], str] = read_page
 
@@ -46,15 +48,19 @@ def need(data: dict, /, **types) -> None:
 
 
 def find_quote(page: str, quote: str) -> None:
+    quote = tidy(quote)
     if not 20 <= len(quote) <= 300:
         raise Refused("a quote must be 20 to 300 characters")
-    if tidy(quote) not in tidy(page):
+    # A quote may not start or end inside a word or a number: "8 million" is not "418 million".
+    start = r"(?<!\w)(?<!\d[.,])" if quote[0].isalnum() else ""
+    end = r"(?!\w)(?![.,]\d)" if quote[-1].isalnum() else ""
+    if not re.search(start + re.escape(quote) + end, tidy(page)):
         raise Refused("the quote is not on the page, word for word")
 
 
 def words(text: str, name: str, low: int, high: int) -> None:
-    if not low <= len(text) <= high:
-        raise Refused(f"`{name}` must be {low} to {high} characters; this has {len(text)}")
+    if not low <= len(text.strip()) <= high:
+        raise Refused(f"`{name}` must be {low} to {high} characters; this has {len(text.strip())}")
 
 
 def grades(data: dict) -> None:
@@ -90,11 +96,20 @@ def bet(body: dict, ctx: Context) -> dict:
         shown.add(e["shows"])
     if "effect" not in shown:
         raise Refused("at least one quote must show the effect, with a number")
+    if "cost" not in shown and body["grades"]["cost"] > 1:
+        raise Refused("with no quote that shows the cost, the cost grade is 1")
     return {"found": f"{len(body['evidence'])} quotes are on their pages"}
+
+
+SPELLED = re.compile(r"\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|"
+                     r"(twen|thir|for|fif|six|seven|eigh|nine)ty|hundreds?|dozens?|half|twice|"
+                     r"(?<!\d )(thousands?|millions?|billions?|trillions?))\b")
 
 
 def known_numbers_only(text: str, quotes: list[str]) -> None:
     known = {n for q in quotes for _, means in written_numbers(q) for n in means}
+    if m := SPELLED.search(tidy(text)) or re.search(r"\d[a-z]+", tidy(text)):
+        raise Refused(f"write numbers as digits, like 8.7 million, not as: {m.group()}")
     for says, means in written_numbers(text):
         if not means & known:
             raise Refused(f"the number {min(says):g} is in none of the quotes behind this")
@@ -105,7 +120,7 @@ def answer(body: dict, ctx: Context) -> dict:
     need(body, text=str, uses=list)
     words(body["text"], "text", 200, 3000)
     uses = body["uses"]
-    if len(uses) < 2 or len(set(map(str, uses))) != len(uses):
+    if not all(isinstance(u, str) for u in uses) or len(uses) < 2 or len(set(uses)) != len(uses):
         raise Refused("`uses` must list at least two different bets")
     for u in uses:
         if u not in ctx.standing:
@@ -150,27 +165,29 @@ def case(body: dict, ctx: Context) -> dict:
 
 
 STAGES = ("adopted", "trying", "worked", "failed")
-OUR_NAME = "to zero"
+OUR_NAME = "To Zero"
 
 
 def result(body: dict, ctx: Context) -> dict:
     """An organization outside the swarm took up a bet, in its own public words.
 
-    Its page has to name this project, so the swarm can never claim credit for work that
-    was happening anyway.
+    The page must be on a site that a maintainer has listed as that organization's, and must
+    link to this project, so the swarm can never claim credit for work that was happening anyway.
     """
     need(body, bet=str, who=str, stage=str, people=int, url=str, quote=str)
     if body["bet"] not in ctx.standing:
         raise Refused(f"{body['bet']} is not a confirmed bet on this problem")
     if body["stage"] not in STAGES:
         raise Refused(f"`stage` must be {', '.join(STAGES)}")
-    words(body["who"], "who", 3, 100)
+    site = host(body["url"]).removeprefix("www.")
+    if site not in ctx.organizations:
+        raise Refused(f"a maintainer has not listed {site} under organizations in data/goals.json")
+    if body["who"] != ctx.organizations[site]:
+        raise Refused(f"`who` must be {ctx.organizations[site]}, the owner of {site}")
     page = ctx.read(body["url"])
     find_quote(page, body["quote"])
-    if tidy(body["who"]) not in tidy(page):
-        raise Refused(f"the page does not name {body['who']}")
-    if not re.search(rf"\b{OUR_NAME}\b", tidy(page)):
-        raise Refused("the page does not say it used To Zero, so the swarm cannot claim it")
+    if OUR_NAME not in page or ctx.home.removeprefix("https://") not in page:
+        raise Refused(f"the page does not name {OUR_NAME} and link to {ctx.home}")
     if body["people"] and body["stage"] != "worked":
         raise Refused("count people only once it has worked; send 0 until then")
     if body["people"] < 0 or (body["people"] and body["people"] not in numbers(body["quote"])):
@@ -186,7 +203,7 @@ def fact(body: dict, ctx: Context) -> dict:
     if country not in ctx.newest[goal]:
         raise Refused(f"goal {goal} has no number to fill for {country}")
     words(body["unit"], "unit", 1, 80)
-    if not math.isfinite(body["value"]):
+    if not abs(body["value"]) < 1e15 or not math.isfinite(body["value"]):
         raise Refused("`value` is not a number")
     newest = ctx.newest[goal][country]
     if year > ctx.now.year or (newest is not None and year <= newest):
@@ -222,9 +239,9 @@ def passage(body: dict, ctx: Context) -> dict:
     """A first reading passage that uses only letters the child already knows."""
     need(body, title=str, letters=list, text=str)
     words(body["title"], "title", 2, 60)
-    letters = set(body["letters"])
-    if not all(isinstance(c, str) and len(c) == 1 and c.isalpha() for c in letters):
+    if not all(isinstance(c, str) and len(c) == 1 and c.isalpha() for c in body["letters"]):
         raise Refused("`letters` must be a list of single letters")
+    letters = set(body["letters"])
     if len(letters) > ctx.problem["max_letters"]:
         raise Refused(f"use at most {ctx.problem['max_letters']} letters")
     text = f"{body['title']} {body['text']}".casefold()

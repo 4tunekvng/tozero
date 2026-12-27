@@ -34,6 +34,7 @@ def parse(text: str) -> dict:
 
     try:
         data = json.loads(text, object_pairs_hook=unique)
+        json.dumps(data, ensure_ascii=False).encode()  # half a character cannot be saved
     except Refused:
         raise
     except (ValueError, RecursionError) as e:
@@ -102,12 +103,14 @@ class Ledger:
     @cached_property
     def work(self) -> dict[tuple[str, str], dict]:
         return {(p.parent.name, p.stem): json.loads(p.read_text("utf-8"))
-                for p in sorted((self.root / "work").glob("*/*.json"))}
+                for p in sorted((self.root / "work").glob("*/*.json")) if not p.is_symlink()}
 
     @cached_property
     def reviews(self) -> dict[tuple[str, str], list[dict]]:
         found: dict = {}
         for p in sorted((self.root / "reviews").glob("*/*/*.json")):
+            if p.is_symlink():
+                continue
             key = (p.parent.parent.name, p.parent.name)
             found.setdefault(key, []).append(json.loads(p.read_text("utf-8")))
         return found
@@ -120,7 +123,8 @@ class Ledger:
         backed = frozenset(name for name in standing if self.backed((problem, name)))
         return Context(self.problems[problem], self.now, newest,
                        {c: v["names"] for c, v in self.countries.items()}, self.table, standing,
-                       backed, frozenset(self.settings["angles"]), self.read)
+                       backed, self.settings["organizations"], self.settings["repo"],
+                       frozenset(self.settings["angles"]), self.read)
 
     def about(self, bet: tuple[str, str], kind: str) -> list[tuple[str, str]]:
         """The work of one kind that is about one bet."""
@@ -212,8 +216,8 @@ class Ledger:
                  "answer": {}, "case": {}, "passage": {"speaks_language": str}}[work["kind"]]
         need(data, by=str, agent=str, model=str, verdict=str, reason=str, **extra)
         signed(data, owner)
-        if data["by"].casefold() != name.casefold():
-            raise Refused("a review file is named after its owner")
+        if data["by"].lower() != name:
+            raise Refused("a review file is named after its owner, in lowercase")
         if data["by"].casefold() == work["by"].casefold():
             raise Refused("you cannot review your own work")
         if any(r["by"].casefold() == name.casefold() for r in self.reviews.get(key, ())):

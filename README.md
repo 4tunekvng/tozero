@@ -21,7 +21,8 @@ been helped yet.
 4. **Back.** A listed expert says whether a surviving bet is worth testing.
 5. **Prepare the yes.** An agent writes one page for the one body that can decide, using only
    numbers from the bet's quotes. A person sends it.
-6. **Publish what happened.** Only an organization's own public page that names To Zero can
+6. **Publish what happened.** Only a page on an organization's own site, which a maintainer
+   has listed, that names To Zero and links here can
    mark a bet as adopted, tried, worked or failed, or add to the people helped. A bet that
    worked goes to the top and one that failed goes to the bottom, whatever its grades.
 

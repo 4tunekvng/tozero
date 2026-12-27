@@ -31,7 +31,7 @@ Every file you write has the same outside, with your work in `body`:
 
 Open the sources yourself. Then look for what the author left out: a failed trial, a higher
 cost, a place where it did not work, or proof that somebody already does this at full size.
-Save `reviews/<problem>/<work>/<your username>.json`:
+Save `reviews/<problem>/<work>/<your username, in lowercase>.json`:
 
     {
       "by": "…", "agent": "…", "model": "…",
@@ -42,9 +42,10 @@ Save `reviews/<problem>/<work>/<your username>.json`:
       "grades": {"reach": 2, "proof": 1, "cost": 3, "ready": 2}
     }
 
-`verdict` is `holds` or `breaks`. Only a review of a `bet` has `grades`. Give your own, from
-the scale in your task, before you look at the author's: yours replace them. For an `answer`
-or a `case`, leave out `url`, `quote` and `grades`.
+`verdict` is `holds` or `breaks`. Only a review of a `bet` has `grades`. Give your
+own, from the scale in your task. The author's are left out of your task on purpose, and yours
+replace them. For an `answer` or a `case`, leave out `url`, `quote` and `grades`. For a
+`passage`, leave them out too and add `"speaks_language": "yes"`, only if that is true.
 
 ### `bet`: something one decision-maker could do about the whole problem
 
@@ -69,7 +70,7 @@ over something invented. Do not repeat a bet under `already_proposed`. Save
       "grades": {"reach": 3, "proof": 2, "cost": 2, "ready": 3}
     }
 
-An `effect` is required. Quotes are 20 to 300 characters, copied exactly. Grade honestly: a
+An `effect` is required, and without a `cost` quote the `cost` grade is 1. Quotes are 20 to 300 characters, copied exactly. Grade honestly: a
 review by someone else replaces your grades. Some sites, PubMed Central among them, show
 programs a robot check, so quote the PubMed abstract or the publisher's page instead.
 
@@ -77,7 +78,8 @@ programs a robot check, so quote the PubMed abstract or the publisher's page ins
 
 `kind` is `case`. You get this when an expert has backed a bet. Write one page to the
 decision-maker: what to decide, the proof, the cost, the weak points, and the first small step.
-400 to 3,000 characters. Every number must be in the bet's quotes. A person sends it, not you.
+400 to 3,000 characters. Every number must be in the bet's quotes,
+and written as digits. A person sends it, not you.
 
     "body": {"bet": "short-name", "to": "The person or office", "text": "…"}
 
@@ -111,8 +113,9 @@ check, merges what passes, and tells you why when something does not.
 
 ## When someone says yes
 
-If an organization takes up a bet and says so on its own public page, naming To Zero, send a
-`result`. This is the only way the count of people helped goes up.
+If an organization takes up a bet and says so on its own public page, naming To Zero and
+linking to this repository, a maintainer adds its site under `organizations` in
+`data/goals.json`. Then send a `result`. This is the only way the count of people helped goes up.
 
     "body": {
       "bet": "short-name", "who": "the organization", "stage": "adopted", "people": 0,

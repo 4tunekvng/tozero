@@ -8,6 +8,7 @@ import pytest
 
 from tozero import deaths, intake
 from tozero.board import board, helped, is_old, next_task
+from tozero.kinds import find_quote, known_numbers_only
 from tozero.ledger import Ledger
 from tozero.sources import Refused, _public, numbers, tidy, written_numbers
 
@@ -22,8 +23,10 @@ PAGES = {
     "https://a.org/cash": """Cash transfers cut hunger by 23 per cent within one year. They cost
         $120 for each household. Prices rose in two of the villages that were far from a market.""",
     "https://ngo.org/news": """Relief Kitchen is trying the school meals plan from To Zero in
-        Niger. By June, 4,200 children were eating every day who had not been before.""",
-    "https://ngo.org/silent": "Relief Kitchen fed 4,200 children in Niger with school meals.",
+        Niger. By June, 4,200 children were eating every day who had not been before.
+        https://github.com/4tunekvng/tozero""",
+    "https://ngo.org/silent": """Relief Kitchen wants to bring hunger to zero, and fed 4,200
+        children in Niger with school meals.""",
 }
 
 
@@ -39,6 +42,7 @@ def root(tmp_path):
 def ledger(root, now=NOW):
     made = Ledger(root, now, read=lambda url: PAGES[url])
     made.numbers["4"]["TCD"] = [2016, 22.3, "C"]
+    made.settings["organizations"] = {"ngo.org": "Relief Kitchen"}
     return made
 
 
@@ -53,7 +57,7 @@ def fact(**changes):
         "year_quote": "In 2023, 27.3 per cent of people", **changes})
 
 
-GRADES = {"reach": 3, "proof": 2, "cost": 2, "ready": 2}
+GRADES = {"reach": 3, "proof": 2, "cost": 1, "ready": 2}
 
 
 def bet(name="meals", **changes):
@@ -183,7 +187,8 @@ def test_credit_needs_an_outside_page_that_names_the_project(root):
         ({"url": "https://ngo.org/silent", "quote": "fed 4,200 children in Niger"}, "To Zero"),
         ({"people": 9000}, "does not give that number"),
         ({"stage": "trying"}, "only once it has worked"),
-        ({"who": "World Food Programme"}, "does not name"),
+        ({"who": "World Food Programme"}, "must be Relief Kitchen"),
+        ({"url": "https://a.org/meals"}, "has not listed a.org"),
         ({"bet": "nothing"}, "not a confirmed bet"),
         ({"stage": "won"}, "`stage` must be"),
     ):
@@ -193,6 +198,9 @@ def test_credit_needs_an_outside_page_that_names_the_project(root):
     assert helped(ledger(root), "end-hunger") == 0
     save(root, "reviews/end-hunger/kitchen-niger/bo.json", review(grades=None))
     assert helped(ledger(root), "end-hunger") == 4200
+    save(root, "work/end-hunger/kitchen-cash.json", result(bet="cash"))
+    save(root, "reviews/end-hunger/kitchen-cash/bo.json", review(grades=None))
+    assert helped(ledger(root), "end-hunger") == 4200  # one page counts once
     save(root, "work/end-hunger/kitchen-again.json", result(stage="adopted", people=0))
     save(root, "reviews/end-hunger/kitchen-again/bo.json", review(grades=None))
     assert helped(ledger(root), "end-hunger") == 4200
@@ -208,7 +216,7 @@ def test_other_owners_grades_replace_the_authors_and_results_outrank_grades(root
     assert hunger_bets(root)["meals"]["leverage"]["score"] == 81
     save(root, REVIEW, review())
     low = hunger_bets(root)["meals"]["leverage"]
-    assert (low["score"], low["graded_by"], low["outcome"]) == (24, 1, 0)
+    assert (low["score"], low["graded_by"], low["outcome"]) == (12, 1, 0)
     save(root, "work/end-hunger/kitchen-niger.json", result())
     save(root, "reviews/end-hunger/kitchen-niger/bo.json", review(grades=None))
     assert hunger_bets(root)["meals"]["leverage"]["outcome"] == 1
@@ -251,7 +259,61 @@ def test_only_a_listed_expert_can_back_a_bet_and_a_case_needs_backing(root):
     save(root, case, CASE)
     assert hunger_bets(root)["meals"]["case"] is None  # nobody has attacked the case yet
     save(root, "reviews/end-hunger/case-meals/bo.json", review(url=None, quote=None, grades=None))
-    assert hunger_bets(root)["meals"]["case"] == "end-hunger/case-meals"
+    shown = hunger_bets(root)["meals"]
+    assert (shown["backed"], shown["case"]) == (True, "end-hunger/case-meals")
+    for by in ("cy", "di"):
+        save(root, f"reviews/end-hunger/meals/{by}.json", review(by, verdict="breaks"))
+    shown = hunger_bets(root)["meals"]
+    assert (shown["backed"], shown["case"]) == (False, None)
+
+
+def test_a_case_that_broke_can_be_written_again(root):
+    standing(root)
+    save(root, "work/end-hunger/prof-meals.json", view())
+    save(root, "work/end-hunger/case-meals.json", CASE)
+    assert next_task(expert_ledger(root), "ada")["do"] != "case"
+    save(root, "reviews/end-hunger/case-meals/bo.json",
+         review(verdict="breaks", url=None, quote=None, grades=None))
+    assert next_task(expert_ledger(root), "ada")["do"] == "case"
+
+
+@pytest.mark.parametrize("text", [
+    "It saves ninety million lives.", "It returns fifty for each one.", "It costs 7.8M dollars.",
+    "It costs 7.8k.", "Millions are waiting.", "It reaches 900 people."])
+def test_numbers_cannot_be_hidden_in_words(text):
+    known_numbers_only("There are 7.8 million, or 23 per cent, on the 1 list.",
+                       ["7.8 million of them", "23 per cent", "1 list"])
+    with pytest.raises(Refused):
+        known_numbers_only(text, ["7.8 per cent", "50 dollars", "90 million"])
+
+
+@pytest.mark.parametrize("quote", [
+    "8 million children. Each meal cost", " " * 20, "2" + " " * 19, "hool meals reached 418 million",
+    "School meals reached 41"])
+def test_a_quote_cannot_be_blank_or_cut_through_a_word_or_number(quote):
+    page = PAGES["https://a.org/meals"]
+    find_quote(page, "418 million children. Each meal cost $0.30")
+    with pytest.raises(Refused):
+        find_quote(page, quote)
+
+
+def test_the_cost_grade_needs_a_cost_quote(root):
+    high = {**GRADES, "cost": 3}
+    with pytest.raises(Refused, match="cost grade is 1"):
+        ledger(root).check(BET, bet(grades=high))
+    assert ledger(root).check(BET, bet("cash", grades=high))
+
+
+def test_a_reviewer_is_not_shown_the_authors_grades(root):
+    save(root, BET, bet())
+    assert "grades" not in next_task(ledger(root), "bo")["body"]
+
+
+def test_no_job_is_given_that_the_check_would_refuse(root):
+    for i in range(10):
+        save(root, f"work/end-hunger/bet-{i}.json", bet(do=f"Serve a free school meal, number {i}"))
+    assert next_task(ledger(root), "ada")["do"] == "wait"
+    assert next_task(ledger(root), "ada", 1)["do"] == "bet"
 
 
 def test_new_bets_are_sent_to_the_angle_with_the_fewest(root):
@@ -415,27 +477,102 @@ def test_passages_use_only_taught_letters(root, changes, why):
 
 
 class FakeGitHub:
-    def __init__(self, files, status="added"):
-        self.files, self.status = files, status
+    """Pull requests as {number: (login, {path: text})}. Everything is read at a commit."""
+
+    def __init__(self, pulls, status="added", mode="100644"):
+        self.pulls, self.status, self.mode = pulls, status, mode
+        self.merged, self.closed, self.said = [], [], {}
 
     def __call__(self, method, path, body=None):
-        if "/files" in path:
-            return [{"filename": f, "status": self.status, "sha": f} for f in self.files]
-        text = self.files[path.removeprefix("/git/blobs/")]
-        return {"size": len(text), "content": base64.b64encode(text.encode()).decode()}
+        number = int(re.search(r"(?:pulls/|issues/|head|:)(\d+)", path + ":0").group(1))
+        if path.startswith("/pulls?"):
+            page = int(path.split("page=")[-1])
+            every = [{"number": n, "draft": login == "drafter", "head": {"sha": f"head{n}"},
+                      "user": {"login": login}} for n, (login, _) in self.pulls.items()]
+            return every[(page - 1) * 100:page * 100]
+        if path.startswith("/compare/main...head"):
+            return {"files": [{"filename": f, "status": self.status} for f in self.pulls[number][1]]}
+        if path.startswith("/git/commits/head"):
+            return {"tree": {"sha": f"tree:{number}:"}}
+        if path.startswith("/git/trees/"):
+            _, n, at = path.removeprefix("/git/trees/").split(":")
+            names = {f.removeprefix(at).split("/")[0]: f for f in self.pulls[int(n)][1]
+                     if f.startswith(at)}
+            return {"tree": [{"path": name, "mode": self.mode,
+                              "sha": f"blob:{n}:{f}" if at + name == f else f"tree:{n}:{at}{name}/"}
+                             for name, f in names.items()]}
+        if path.startswith("/git/blobs/"):
+            _, n, f = path.removeprefix("/git/blobs/").split(":")
+            text = self.pulls[int(n)][1][f].encode()
+            return {"size": len(text), "content": base64.b64encode(text).decode()}
+        if method == "PUT":
+            assert body["sha"] == f"head{number}"
+            self.merged.append(number)
+        elif method == "PATCH":
+            self.closed.append(number)
+        elif method == "POST":
+            self.said.setdefault(number, []).append(body["body"])
+        elif path.startswith("/issues/"):
+            said = self.said.get(number, []) if path.endswith("page=1") else []
+            return [{"body": b, "user": {"type": "Bot"}} for b in said]
+        else:
+            raise AssertionError(f"{path} is not pinned to a commit")
+        return None
+
+
+def run(root, pulls, **how):
+    hub = FakeGitHub(pulls, **how)
+    intake.main(root, hub, PAGES.__getitem__)
+    return hub
 
 
 def test_intake_takes_good_work_and_explains_refusals(root):
-    def take(files, status="added", login="ada"):
-        pull = {"number": 1, "user": {"login": login}}
-        return intake.take(root, pull, FakeGitHub(files, status), read=PAGES.__getitem__)
+    many = {f"work/end-hunger/m{i}xx.json": bet() for i in range(6)}
+    hub = run(root, {1: ("mallory", {BET: bet()}), 2: ("ada", {BET: " " * 30_000}), 3: ("ada", many),
+                     4: ("ada", {BET: bet()}), 5: ("bo", {REVIEW: review()}),
+                     6: ("ada", {"src/tozero/kinds.py": "x"}), 7: ("ada", {BET: bet("cash")})})
+    assert hub.merged == [4, 5] and hub.closed == [1, 2, 3, 7]
+    assert ledger(root).status(("end-hunger", "meals")) == "confirmed"
+    for number, why in ((1, "mallory sent this"), (2, "20 KB"), (3, "1 to 5"), (7, "already taken")):
+        assert why in hub.said[number][0]
+    assert 6 not in hub.said  # a change to the project itself is left for people
 
-    assert take({BET: bet()})[0]
-    assert not take({BET: bet()}, login="mallory")[0]
-    assert not take({BET: bet()}, status="modified")[0]
-    assert "only new files" in take({"src/tozero/kinds.py": "x"})[1]
-    assert "larger than 20 KB" in take({BET: " " * 30_000})[1]
-    assert "1 to 5 files" in take({f"work/end-hunger/m{i}xx.json": bet() for i in range(6)})[1]
+
+def test_intake_answers_each_version_once(root):
+    hub = run(root, {1: ("mallory", {BET: bet()})})
+    intake.main(root, hub, PAGES.__getitem__)
+    assert len(hub.said[1]) == 1
+
+
+def test_a_link_is_not_a_file(root):
+    hub = run(root, {1: ("ada", {BET: bet()})}, mode="120000")
+    assert not hub.merged and "not an ordinary file" in hub.said[1][0]
+    assert not run(root, {1: ("ada", {BET: bet()})}, status="modified").merged
+
+
+@pytest.mark.parametrize("text", [
+    *(bet(evidence=[{"shows": "effect", "quote": "x 1" * 9, "url": u}]) for u in (
+        "https://[", "https://a.org:99999/", "https://a..org/", "https://a.org/a b")),
+    sent("answer", {"text": ANSWER, "uses": [["meals"], ["cash"]]}),
+    bet().replace("Roads", "\\ud800"), "[" * 9_000])
+def test_one_odd_pull_request_does_not_stop_the_rest(root, text):
+    read = intake.Ledger.__dataclass_fields__["read"].default
+    hub = FakeGitHub({1: ("ada", {"work/end-hunger/odd-one.json": text}), 2: ("ada", {BET: bet()})})
+    intake.main(root, hub, lambda url: PAGES[url] if url in PAGES else read(url))
+    assert hub.closed == [1] and hub.merged == [2]
+
+
+def test_drafts_do_not_block_the_queue(root):
+    pulls = {n: ("drafter", {BET: bet()}) for n in range(1, 151)}
+    assert run(root, {**pulls, 151: ("ada", {BET: bet()})}).merged == [151]
+
+
+def test_one_owner_has_one_review(root):
+    save(root, BET, bet())
+    folder = "reviews/end-hunger/meals"
+    for names in (("bo", "Bo"), ("BO",)):
+        hub = run(root, {1: ("bo", {f"{folder}/{n}.json": review() for n in names})})
+        assert not hub.merged and "in lowercase" in hub.said[1][0]
 
 
 def test_everything_in_the_repository_is_consistent():

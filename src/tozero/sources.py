@@ -1,15 +1,17 @@
 """Read a cited page as plain text, and look for words and numbers in it."""
 
+import http.client
 import io
 import ipaddress
 import re
 import socket
+import time
 import unicodedata
 import urllib.request
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
-MAX_BYTES = 25_000_000
+MAX_BYTES, MAX_SECONDS = 25_000_000, 60
 SCALE = {"thousand": 1e3, "million": 1e6, "billion": 1e9, "bn": 1e9, "trillion": 1e12}
 
 
@@ -20,10 +22,12 @@ class Refused(ValueError):
 class _Text(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.parts, self.skip = [], 0
+        self.parts, self.links, self.skip = [], [], 0
 
     def handle_starttag(self, tag, attrs):
         self.skip += tag in ("script", "style", "noscript")
+        if tag == "a":
+            self.links += [v for k, v in attrs if k == "href" and v]
 
     def handle_endtag(self, tag):
         if tag in ("script", "style", "noscript") and self.skip:
@@ -72,14 +76,26 @@ def numbers(text: str) -> set[float]:
     return {n for says, means in written_numbers(text) for n in says | means}
 
 
-def _public(url: str) -> None:
-    parts = urlsplit(url)
-    if parts.scheme != "https" or not parts.hostname or parts.port not in (None, 443):
-        raise Refused("the source must be an ordinary https address")
+def host(url: str) -> str:
+    """The site an ordinary https address points to."""
     try:
-        infos = socket.getaddrinfo(parts.hostname, 443)
+        parts = urlsplit(url)
+        ordinary = (parts.scheme == "https" and parts.port in (None, 443)
+                    and re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)*", parts.hostname or "")
+                    and re.fullmatch(r"[!-~]+", url))
+    except ValueError:
+        ordinary = False
+    if not ordinary:
+        raise Refused("the source must be an ordinary https address")
+    return parts.hostname
+
+
+def _public(url: str) -> None:
+    name = host(url)
+    try:
+        infos = socket.getaddrinfo(name, 443)
     except OSError:
-        raise Refused(f"no such site: {parts.hostname}") from None
+        raise Refused(f"no such site: {name}") from None
     if any(not ipaddress.ip_address(i[4][0]).is_global for i in infos):
         raise Refused("the source must be on the public internet")
 
@@ -90,18 +106,28 @@ class _SafeRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+def _read(response) -> bytes:
+    """The whole answer, unless it is too large or drips in too slowly."""
+    raw, end = b"", time.monotonic() + MAX_SECONDS
+    while piece := response.read1(1 << 16):
+        raw += piece
+        if len(raw) > MAX_BYTES:
+            raise Refused("the source is larger than 25 MB")
+        if time.monotonic() > end:
+            raise Refused(f"the source took longer than {MAX_SECONDS} seconds")
+    return raw
+
+
 def read_page(url: str) -> str:
     """The page's text. A page that cannot be read is not evidence, so it is refused."""
     _public(url)
     request = urllib.request.Request(url, headers={"user-agent": "tozero-checker/0.1"})
     try:
-        with urllib.request.build_opener(_SafeRedirect).open(request, timeout=60) as r:
-            raw, kind = r.read(MAX_BYTES + 1), r.headers.get_content_type()
+        with urllib.request.build_opener(_SafeRedirect).open(request, timeout=20) as r:
+            raw, kind = _read(r), r.headers.get_content_type()
             charset = r.headers.get_content_charset() or "utf-8"
-    except OSError as e:
+    except (OSError, http.client.HTTPException) as e:
         raise Refused(f"the source did not open: {e}") from None
-    if len(raw) > MAX_BYTES:
-        raise Refused("the source is larger than 25 MB")
     if kind == "application/pdf" or raw[:5] == b"%PDF-":
         from pypdf import PdfReader
         from pypdf.errors import PyPdfError
@@ -110,9 +136,12 @@ def read_page(url: str) -> str:
             return "\n".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(raw)).pages)
         except (PyPdfError, ValueError, KeyError) as e:
             raise Refused(f"the PDF could not be read: {e}") from None
-    text = raw.decode(charset, "replace")
+    try:
+        text = raw.decode(charset, "replace")
+    except LookupError:
+        text = raw.decode("utf-8", "replace")
     if "html" in kind:
         parser = _Text()
         parser.feed(text)
-        text = " ".join(parser.parts)
+        text = " ".join(parser.parts + parser.links)
     return text

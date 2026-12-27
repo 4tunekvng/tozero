@@ -7,7 +7,7 @@ from statistics import median_low
 
 from . import deaths
 from .kinds import GRADES, OLD_AFTER
-from .ledger import Ledger
+from .ledger import WAITING_LIMIT, Ledger
 
 
 def is_old(year: int | None, this_year: int) -> bool:
@@ -42,13 +42,18 @@ def journeys(ledger: Ledger, problem: str) -> dict[str, list[str]]:
 
 
 def helped(ledger: Ledger, problem: str) -> int:
-    """People helped, counting each organization's largest report on a bet once."""
-    best: dict = {}
+    """People helped, counting each organization's largest report on a bet once.
+
+    One page counts once, whichever bets it is sent for.
+    """
+    best, pages = {}, {}
     for key, w in ledger.work.items():
         if key[0] == problem and w["kind"] == "result" and ledger.status(key) == "confirmed":
             one = (w["body"]["bet"], w["body"]["who"].casefold())
-            best[one] = max(best.get(one, 0), w["body"]["people"])
-    return sum(best.values())
+            best[one] = max(best.get(one, (0, "")), (w["body"]["people"], w["body"]["url"]))
+    for people, url in best.values():
+        pages[url] = max(pages.get(url, 0), people)
+    return sum(pages.values())
 
 
 def leverage(ledger: Ledger, key: tuple[str, str]) -> dict:
@@ -89,7 +94,7 @@ def board(ledger: Ledger) -> dict:
             item["leverage"] = leverage(ledger, key)
             item["backed"] = ledger.backed(key)
             item["case"] = next(("/".join(k) for k in ledger.about(key, "case")
-                                 if ledger.status(k) == "confirmed"), None)
+                                 if item["backed"] and ledger.status(k) == "confirmed"), None)
         if w["kind"] == "forecast":
             item["body"] = {"month": w["body"]["month"]}
         work.append(item)
@@ -149,11 +154,16 @@ def next_task(ledger: Ledger, owner: str, goal: int | None = None) -> dict:
     if waiting:
         key = min(waiting, key=lambda k: (here[k]["kind"] != "answer", order(*k)))
         return {"do": "review", **task, "work": key[1], "kind": here[key]["kind"],
-                "body": here[key]["body"],
+                "body": {k: v for k, v in here[key]["body"].items() if k != "grades"},
                 **({"grade": GRADES} if here[key]["kind"] == "bet" else {})}
 
     ready = [k for k, w in here.items()
-             if w["kind"] == "bet" and ledger.backed(k) and not ledger.about(k, "case")]
+             if w["kind"] == "bet" and ledger.backed(k) and all(
+                 ledger.status(c) == "broken" for c in ledger.about(k, "case"))]
+    mine = [k for k, w in here.items() if w["by"].casefold() == me]
+    if sum(ledger.status(k) == "checked" for k in mine) >= WAITING_LIMIT:
+        return {"do": "wait", **task, "why": f"{WAITING_LIMIT} of your pieces here wait for "
+                "another owner's review. Come back later, or pick another problem with --goal."}
     if ready:
         key = max(ready, key=lambda k: (leverage(ledger, k)["score"], order(*k)))
         return {"do": "case", **task, "bet": key[1], "body": here[key]["body"]}
@@ -168,8 +178,7 @@ def next_task(ledger: Ledger, owner: str, goal: int | None = None) -> dict:
                                                   for m in sorted(standing)},
                 "current_answer": here[now]["body"]["text"] if now else None}
 
-    mine_waiting = any(w["kind"] == "bet" and w["by"].casefold() == me
-                       and ledger.status(k) == "checked" for k, w in here.items())
+    mine_waiting = any(here[k]["kind"] == "bet" and ledger.status(k) == "checked" for k in mine)
     found, numbers = filled(ledger, problem["id"]), ledger.numbers[str(problem["goal"])]
     busy = {w["body"]["country"] for k, w in here.items() if w["kind"] == "fact"
             and ledger.status(k) == "checked"}
