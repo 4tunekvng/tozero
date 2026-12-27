@@ -1,0 +1,17 @@
+name: intake
+# Checks work sent by pull request and merges what passes. It runs the code on main and
+# reads pull requests only as data, so a pull request cannot run anything here.
+on:
+  schedule: [{cron: "*/10 * * * *"}]
+  workflow_dispatch:
+permissions: {contents: write, pull-requests: write, issues: write}
+concurrency: {group: intake}
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, persist-credentials: false}
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run python -m tozero.intake
+        env: {GITHUB_TOKEN: "${{ github.token }}"}
