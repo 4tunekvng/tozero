@@ -1,0 +1,8 @@
+{
+  "goal": 4,
+  "kinds": ["passage"],
+  "title": "Write first readers in Swahili",
+  "ask": "Write a short passage that makes sense, using only letters a beginner has been taught.",
+  "max_letters": 12,
+  "checked_by": "A program checks letters, length and repetition. Then someone who speaks Swahili reads it."
+}

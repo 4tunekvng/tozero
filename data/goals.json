@@ -1,0 +1,331 @@
+{
+ "repo": "https://github.com/4tunekvng/tozero",
+ "open": false,
+ "focus": "end-hunger",
+ "experts": [],
+ "angles": {
+  "copy": "Something proven in one place that others have not copied",
+  "rule": "A rule, ban or guideline that one body could change",
+  "cheaper": "The same result for less money",
+  "budget": "Money already in a budget that could do more",
+  "cause": "A cause further back, such as war, weather or prices",
+  "missed": "People the usual programs never reach",
+  "early": "Acting before the harm instead of after it",
+  "new": "Something new that a cheap test could settle"
+ },
+ "goals": [
+  {
+   "goal": 2,
+   "id": "end-hunger",
+   "aim": "End world hunger",
+   "name": "Hunger",
+   "figure": {
+    "value": 645000000,
+    "unit": "people are hungry",
+    "year": 2025,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "In 2025, an estimated 645 million people (7.8 per cent of the global population) were chronically undernourished"
+   },
+   "map": {
+    "measure": "% of people who are undernourished",
+    "worse": "high",
+    "series": "SN_ITK_DEFC",
+    "first": [
+     "ETH",
+     "ERI",
+     "SDN",
+     "SSD",
+     "BDI"
+    ]
+   }
+  },
+  {
+   "goal": 1,
+   "id": "end-poverty",
+   "aim": "End extreme poverty",
+   "name": "Poverty",
+   "figure": {
+    "value": 826000000,
+    "unit": "people live on less than $3.00 a day",
+    "year": 2026,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "In 2026, an estimated 10 per cent of the world’s population – some 826 million people – still live in extreme poverty"
+   },
+   "map": {
+    "measure": "% of people living on less than $3.00 a day",
+    "worse": "high",
+    "series": "SI_POV_DAY1"
+   }
+  },
+  {
+   "goal": 16,
+   "id": "end-war",
+   "aim": "End war",
+   "name": "War",
+   "figure": {
+    "value": 190453,
+    "unit": "people were killed in war and organized violence",
+    "year": 2025,
+    "url": "https://ucdp.uu.se/downloads/",
+    "quote": "190,453 deaths, the sum of best estimates for January to December 2025 in data/ucdp_deaths_by_country_month.csv"
+   },
+   "map": {
+    "measure": "recorded deaths from organized violence in 2025",
+    "worse": "high",
+    "series": "UCDP"
+   }
+  },
+  {
+   "goal": 4,
+   "id": "end-illiteracy",
+   "aim": "End illiteracy",
+   "name": "Illiteracy",
+   "figure": {
+    "value": 754000000,
+    "unit": "adults cannot read",
+    "year": 2024,
+    "url": "https://unstats.un.org/sdgs/report/2025/Goal-04/",
+    "quote": "754 million adults remained illiterate in 2024, with women accounting for 63 per cent of the total"
+   },
+   "map": {
+    "measure": "% of people aged 15 and over who can read",
+    "worse": "low",
+    "series": "SE_ADT_LITR"
+   }
+  },
+  {
+   "goal": 3,
+   "id": "end-child-deaths",
+   "aim": "End child deaths",
+   "name": "Child deaths",
+   "figure": {
+    "value": 4900000,
+    "unit": "children died before their fifth birthday",
+    "year": 2024,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "4.9 million children still died before their fifth birthday in 2024"
+   },
+   "map": {
+    "measure": "deaths before age five per 1,000 births",
+    "worse": "high",
+    "series": "SH_DYN_MORT"
+   }
+  },
+  {
+   "goal": 6,
+   "id": "safe-water",
+   "aim": "Safe water for everyone",
+   "name": "Water",
+   "figure": {
+    "value": 2100000000,
+    "unit": "people lack safe drinking water at home",
+    "year": 2024,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "About 2.1 billion people (roughly one in four people) lack access to safely managed drinking water services"
+   },
+   "map": {
+    "measure": "% of people with safely managed drinking water",
+    "worse": "low",
+    "series": "SH_H2O_SAFE"
+   }
+  },
+  {
+   "goal": 11,
+   "id": "end-slums",
+   "aim": "End slums",
+   "name": "Slums",
+   "figure": {
+    "value": 1160000000,
+    "unit": "people live in slums",
+    "year": 2024,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "the total number has surged to 1.16 billion worldwide (24.8 per cent of urban residents in 2024)"
+   },
+   "map": {
+    "measure": "% of city residents living in slums",
+    "worse": "high",
+    "series": "EN_LND_SLUM"
+   }
+  },
+  {
+   "goal": 5,
+   "id": "end-child-marriage",
+   "aim": "End child marriage",
+   "name": "Child marriage",
+   "figure": {
+    "value": "1 in 5",
+    "unit": "young women were married as children",
+    "year": 2024,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "nearly one in five young women was married before the age of 18"
+   },
+   "map": {
+    "measure": "% of women aged 20 to 24 married before 18",
+    "worse": "high",
+    "series": "SP_DYN_MRBF18"
+   }
+  },
+  {
+   "goal": 7,
+   "id": "power-for-all",
+   "aim": "Electricity for everyone",
+   "name": "Electricity",
+   "figure": {
+    "value": "8%",
+    "unit": "of the world has no electricity",
+    "year": 2024,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "From 2015 to 2024, global electricity access grew from 87 to 92 per cent"
+   },
+   "map": {
+    "measure": "% of people with electricity",
+    "worse": "low",
+    "series": "EG_ACS_ELEC"
+   }
+  },
+  {
+   "goal": 8,
+   "id": "work-for-the-young",
+   "aim": "Work or school for every young person",
+   "name": "Work",
+   "figure": {
+    "value": "1 in 5",
+    "unit": "young people have no job, school or training",
+    "year": 2025,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "one in five young people globally is not in employment, education or training (NEET)"
+   },
+   "map": {
+    "measure": "% of people aged 15 to 24 not in work, school or training",
+    "worse": "high",
+    "series": "SL_TLF_NEET"
+   }
+  },
+  {
+   "goal": 9,
+   "id": "signal-for-all",
+   "aim": "A mobile signal everywhere",
+   "name": "Signal",
+   "figure": {
+    "value": "4%",
+    "unit": "of people have no mobile broadband signal",
+    "year": 2025,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "By 2025, 5G networks covered 55 per cent of the world’s population, and mobile broadband reached 96 per cent"
+   },
+   "map": {
+    "measure": "% of people covered by at least a 3G signal",
+    "worse": "low",
+    "series": "IT_MOB_3GNTWK"
+   }
+  },
+  {
+   "goal": 10,
+   "id": "home-for-refugees",
+   "aim": "A safe home for every refugee",
+   "name": "Refugees",
+   "figure": {
+    "value": 444,
+    "unit": "in every 100,000 people are refugees",
+    "year": 2025,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "the share of the world’s population living as refugees reached 444 per 100,000 people by mid-2025"
+   },
+   "map": {
+    "measure": "refugees from this country per 100,000 of its people",
+    "worse": "high",
+    "series": "SM_POP_REFG_OR"
+   }
+  },
+  {
+   "goal": 12,
+   "id": "end-food-waste",
+   "aim": "End food waste",
+   "name": "Food waste",
+   "figure": {
+    "value": 1050000000,
+    "unit": "tons of food are thrown away a year",
+    "year": 2022,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "Annual consumer food waste has surpassed 1.05 billion tons"
+   },
+   "map": {
+    "measure": "kg of food wasted per person a year",
+    "worse": "high",
+    "series": "AG_FOOD_WST_PC"
+   }
+  },
+  {
+   "goal": 13,
+   "id": "end-emissions",
+   "aim": "End carbon emissions",
+   "name": "Emissions",
+   "figure": {
+    "value": 38100000000,
+    "unit": "tons of carbon dioxide from energy and industry",
+    "year": 2025,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "reached a record high of 38.1 gigatons (Gt) in 2025"
+   },
+   "map": {
+    "measure": "million tons of carbon dioxide from burning fuel",
+    "worse": "high",
+    "series": "EN_ATM_CO2"
+   }
+  },
+  {
+   "goal": 14,
+   "id": "end-overfishing",
+   "aim": "End overfishing",
+   "name": "Oceans",
+   "figure": {
+    "value": "35.5%",
+    "unit": "of fish stocks are overfished",
+    "year": 2021,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "The latest global assessment in 2021 shows that 35.5 per cent of assessed stocks were overfished"
+   },
+   "map": {
+    "measure": "% of key marine wildlife areas that are protected",
+    "worse": "low",
+    "series": "ER_MRN_MPA"
+   }
+  },
+  {
+   "goal": 15,
+   "id": "end-extinction",
+   "aim": "End extinction",
+   "name": "Extinction",
+   "figure": {
+    "value": 48600,
+    "unit": "species face extinction",
+    "year": 2025,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "more than 48,600 species are facing extinction, and global extinction risk continues to worsen"
+   },
+   "map": {
+    "measure": "Red List Index, where 1 means no species at risk",
+    "worse": "low",
+    "series": "ER_RSK_LST"
+   }
+  },
+  {
+   "goal": 17,
+   "id": "everyone-online",
+   "aim": "Everyone online",
+   "name": "Internet",
+   "figure": {
+    "value": "26%",
+    "unit": "of people are not online",
+    "year": 2025,
+    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+    "quote": "Internet access has surged from 40 to 74 per cent, connecting billions"
+   },
+   "map": {
+    "measure": "% of people using the internet",
+    "worse": "low",
+    "series": "IT_USE_ii99"
+   }
+  }
+ ]
+}

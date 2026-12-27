@@ -1,0 +1,456 @@
+import base64
+import json
+import re
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pytest
+
+from tozero import deaths, intake
+from tozero.board import board, helped, is_old, next_task
+from tozero.ledger import Ledger
+from tozero.sources import Refused, _public, numbers, tidy, written_numbers
+
+REPO = Path(__file__).parents[1]
+NOW = datetime(2026, 12, 27, tzinfo=UTC)
+PAGES = {
+    "https://a.org/chad": """Republic of Chad, national survey. In 2023, 27.3 per cent of people
+        aged 15 and over could read. The survey visited 11,000 households in every province.""",
+    "https://a.org/meals": """School meals reached 418 million children. Each meal cost $0.30 in
+        the poorest countries. Attendance rose by 9 per cent. It did not work where roads were
+        cut for months at a time.""",
+    "https://a.org/cash": """Cash transfers cut hunger by 23 per cent within one year. They cost
+        $120 for each household. Prices rose in two of the villages that were far from a market.""",
+    "https://ngo.org/news": """Relief Kitchen is trying the school meals plan from To Zero in
+        Niger. By June, 4,200 children were eating every day who had not been before.""",
+    "https://ngo.org/silent": "Relief Kitchen fed 4,200 children in Niger with school meals.",
+}
+
+
+@pytest.fixture
+def root(tmp_path):
+    for name in ("data", "problems"):
+        (tmp_path / name).symlink_to(REPO / name)
+    (tmp_path / "work").mkdir()
+    (tmp_path / "reviews").mkdir()
+    return tmp_path
+
+
+def ledger(root, now=NOW):
+    made = Ledger(root, now, read=lambda url: PAGES[url])
+    made.numbers["4"]["TCD"] = [2016, 22.3, "C"]
+    return made
+
+
+def sent(kind, body, by="ada"):
+    return json.dumps({"by": by, "agent": "a", "model": "m", "kind": kind, "body": body})
+
+
+def fact(**changes):
+    return sent("fact", {
+        "country": "TCD", "value": 27.3, "unit": "%", "year": 2023, "url": "https://a.org/chad",
+        "quote": "27.3 per cent of people aged 15 and over could read",
+        "year_quote": "In 2023, 27.3 per cent of people", **changes})
+
+
+GRADES = {"reach": 3, "proof": 2, "cost": 2, "ready": 2}
+
+
+def bet(name="meals", **changes):
+    body = {"meals": {
+        "do": "Serve a free school meal every day in the poorest countries",
+        "yes": "Education ministries, paid for by a school meals fund",
+        "fails_when": "Roads are cut, or children are not in school at all.",
+        "evidence": [{"shows": "effect", "url": "https://a.org/meals",
+                      "quote": "School meals reached 418 million children"}]},
+        "cash": {
+        "do": "Send cash to every household that cannot afford enough food",
+        "yes": "Social protection ministries, with donors in the poorest states",
+        "fails_when": "There is no food in the market to buy, so prices rise.",
+        "evidence": [{"shows": "effect", "url": "https://a.org/cash",
+                      "quote": "Cash transfers cut hunger by 23 per cent within one year"},
+                     {"shows": "cost", "url": "https://a.org/cash",
+                      "quote": "They cost $120 for each household"}]}}[name]
+    shared = {"ask": "Put it in next year's budget for the ten poorest districts.",
+              "gap": "The ministry that would pay is not the one that would gain.",
+              "test": "Run it in ten places for a year and ten others without it.",
+              "angle": "budget", "grades": GRADES}
+    return sent("bet", {**shared, **body, **changes})
+
+
+def review(by="bo", **changes):
+    return json.dumps({k: v for k, v in {
+        "by": by, "agent": "b", "model": "m", "verdict": "holds",
+        "reason": "I read the page and it says what the work says.", "url": "https://a.org/meals",
+        "quote": "Attendance rose by 9 per cent", "grades": GRADES,
+        **changes}.items() if v is not None})
+
+
+def save(root, path, text):
+    (root / path).parent.mkdir(parents=True, exist_ok=True)
+    (root / path).write_text(text)
+
+
+def standing(root):
+    for name, page, quote in (("meals", "meals", "Attendance rose by 9 per cent"),
+                              ("cash", "cash", "Prices rose in two of the villages")):
+        save(root, f"work/end-hunger/{name}.json", bet(name))
+        text = review(url=f"https://a.org/{page}", quote=quote)
+        assert ledger(root).check(f"reviews/end-hunger/{name}/bo.json", text, "bo")
+        save(root, f"reviews/end-hunger/{name}/bo.json", text)
+
+
+FACT, REVIEW = "work/end-illiteracy/tcd-2023.json", "reviews/end-hunger/meals/bo.json"
+BET = "work/end-hunger/meals.json"
+ANSWER = """Feed children where they already are, because school meals reach 418 million [1].
+
+Then close the gap at home with cash, which cut hunger by 23 per cent for $120 a household [2].
+Together these would start to bring down the 645 million people who are hungry [1][2]."""
+
+
+def test_a_bet_with_proof_passes(root):
+    assert ledger(root).check(BET, bet(), "Ada")
+
+
+@pytest.mark.parametrize("changes, why", [
+    ({"evidence": []}, "1 to 4"),
+    ({"evidence": [{"shows": "effect", "url": "https://a.org/meals",
+                    "quote": "School meals reached 900 million children"}]}, "word for word"),
+    ({"evidence": [{"shows": "effect", "url": "https://a.org/meals",
+                    "quote": "It did not work where roads were cut"}]}, "no number"),
+    ({"evidence": [{"shows": "cost", "url": "https://a.org/meals",
+                    "quote": "Each meal cost $0.30 in the poorest"}]}, "show the effect"),
+    ({"yes": "Everyone"}, "`yes` must be"),
+    ({"angle": "magic"}, "`angle` must be"),
+    ({"grades": {**GRADES, "proof": 4}}, "grade `proof`"),
+    ({"grades": {"proof": 3}}, "`reach` is missing"),
+    ({"fails_when": "Never"}, "`fails_when` must be"),
+    ({"votes": 12}, "unknown fields"),
+])
+def test_a_bet_without_proof_is_refused(root, changes, why):
+    with pytest.raises(Refused, match=why):
+        ledger(root).check(BET, bet(**changes))
+
+
+def test_an_answer_is_built_only_from_bets_that_stand(root):
+    path, body = "work/end-hunger/answer-one.json", {"text": ANSWER, "uses": ["meals", "cash"]}
+    with pytest.raises(Refused, match="not a confirmed bet"):
+        ledger(root).check(path, sent("answer", body))
+    standing(root)
+    assert ledger(root).check(path, sent("answer", body))
+    for changes, why in (
+        ({"text": ANSWER.replace("23 per", "32 per")}, "number 32 is in none"),
+        ({"text": ANSWER.replace("645 million", "645 billion")}, "number 645 is in none"),
+        ({"text": ANSWER.replace("[2]", "")}, "cite every bet"),
+        ({"text": ANSWER + "\n\nAnd then the world will be a better place for all."}, "cites no"),
+        ({"uses": ["meals"]}, "at least two"),
+    ):
+        with pytest.raises(Refused, match=why):
+            ledger(root).check(path, sent("answer", {**body, **changes}))
+
+
+def test_an_answer_falls_with_a_bet_it_stands_on(root):
+    standing(root)
+    save(root, "work/end-hunger/answer-one.json",
+         sent("answer", {"text": ANSWER, "uses": ["meals", "cash"]}))
+    review_of = "reviews/end-hunger/answer-one/bo.json"
+    text = review(url=None, quote=None, grades=None)
+    assert ledger(root).check(review_of, text, "bo")
+    save(root, review_of, text)
+
+    def hunger():
+        return next(p for p in board(ledger(root))["problems"] if p["id"] == "end-hunger")
+
+    assert hunger()["answer"] == "end-hunger/answer-one"
+    save(root, "reviews/end-hunger/cash/cy.json", review("cy", verdict="breaks"))
+    save(root, "reviews/end-hunger/cash/di.json", review("di", verdict="breaks"))
+    assert ledger(root).status(("end-hunger", "cash")) == "broken"
+    assert hunger()["answer"] is None
+
+
+def result(**changes):
+    return sent("result", {
+        "bet": "meals", "who": "Relief Kitchen", "stage": "worked", "people": 4200,
+        "url": "https://ngo.org/news",
+        "quote": "By June, 4,200 children were eating every day", **changes})
+
+
+def test_credit_needs_an_outside_page_that_names_the_project(root):
+    path = "work/end-hunger/kitchen-niger.json"
+    standing(root)
+    assert ledger(root).check(path, result())
+    for changes, why in (
+        ({"url": "https://ngo.org/silent", "quote": "fed 4,200 children in Niger"}, "To Zero"),
+        ({"people": 9000}, "does not give that number"),
+        ({"stage": "trying"}, "only once it has worked"),
+        ({"who": "World Food Programme"}, "does not name"),
+        ({"bet": "nothing"}, "not a confirmed bet"),
+        ({"stage": "won"}, "`stage` must be"),
+    ):
+        with pytest.raises(Refused, match=why):
+            ledger(root).check(path, result(**changes))
+    save(root, path, result())
+    assert helped(ledger(root), "end-hunger") == 0
+    save(root, "reviews/end-hunger/kitchen-niger/bo.json", review(grades=None))
+    assert helped(ledger(root), "end-hunger") == 4200
+    save(root, "work/end-hunger/kitchen-again.json", result(stage="adopted", people=0))
+    save(root, "reviews/end-hunger/kitchen-again/bo.json", review(grades=None))
+    assert helped(ledger(root), "end-hunger") == 4200
+
+
+def hunger_bets(root):
+    found = [w for w in board(ledger(root))["work"] if w["kind"] == "bet"]
+    return {w["id"].split("/")[1]: w for w in found}
+
+
+def test_other_owners_grades_replace_the_authors_and_results_outrank_grades(root):
+    save(root, BET, bet(grades=dict.fromkeys(GRADES, 3)))
+    assert hunger_bets(root)["meals"]["leverage"]["score"] == 81
+    save(root, REVIEW, review())
+    low = hunger_bets(root)["meals"]["leverage"]
+    assert (low["score"], low["graded_by"], low["outcome"]) == (24, 1, 0)
+    save(root, "work/end-hunger/kitchen-niger.json", result())
+    save(root, "reviews/end-hunger/kitchen-niger/bo.json", review(grades=None))
+    assert hunger_bets(root)["meals"]["leverage"]["outcome"] == 1
+
+
+def view(by="prof", **changes):
+    return sent("expert", {"bet": "meals", "view": "worth testing",
+                           "why": "The delivery plan is realistic for this ministry.", **changes}, by)
+
+
+def expert_ledger(root):
+    made = ledger(root)
+    made.settings["experts"] = [{"by": "prof", "name": "P. Rof", "role": "Runs school meals"}]
+    return made
+
+
+CASE = sent("case", {"bet": "meals", "to": "The Minister of Education", "text": (
+    "School meals already reach 418 million children. " + "We ask you to start where need is highest. "
+    * 10)})
+
+
+def test_only_a_listed_expert_can_back_a_bet_and_a_case_needs_backing(root):
+    path, case = "work/end-hunger/prof-meals.json", "work/end-hunger/case-meals.json"
+    with pytest.raises(Refused, match="not survived attack"):
+        expert_ledger(root).check(path, view())
+    standing(root)
+    with pytest.raises(Refused, match="only the experts"):
+        expert_ledger(root).check(path, view("ada"))
+    with pytest.raises(Refused, match="no expert has backed"):
+        expert_ledger(root).check(case, CASE)
+    assert expert_ledger(root).check(path, view(), "prof")
+    save(root, path, view(view="not worth testing"))
+    with pytest.raises(Refused, match="no expert has backed"):
+        expert_ledger(root).check(case, CASE)
+    save(root, path, view())
+    assert next_task(expert_ledger(root), "ada")["do"] == "case"
+    with pytest.raises(Refused, match="number 999 is in none"):
+        expert_ledger(root).check(case, CASE.replace("418", "999"))
+    assert expert_ledger(root).check(case, CASE)
+    save(root, case, CASE)
+    assert hunger_bets(root)["meals"]["case"] is None  # nobody has attacked the case yet
+    save(root, "reviews/end-hunger/case-meals/bo.json", review(url=None, quote=None, grades=None))
+    assert hunger_bets(root)["meals"]["case"] == "end-hunger/case-meals"
+
+
+def test_new_bets_are_sent_to_the_angle_with_the_fewest(root):
+    save(root, BET, bet())
+    save(root, REVIEW, review())
+    seen = {next_task(ledger(root), f"agent{i}")["angle"] for i in range(40)}
+    assert "budget" not in seen and len(seen) == len(ledger(root).settings["angles"]) - 1
+
+
+def test_a_true_fact_passes(root):
+    assert ledger(root).check(FACT, fact(), "Ada")
+
+
+@pytest.mark.parametrize("changes, why", [
+    ({"value": 72.3}, "does not contain the number"),
+    ({"quote": "29.1 per cent of people aged 15 and over could read"}, "word for word"),
+    ({"year": 2016}, "nothing newer"), ({"year": 2027}, "nothing newer"),
+    ({"year": 2024}, "does not mention 2024"), ({"country": "NER"}, "never names Niger"),
+    ({"country": "XXX"}, "no number to fill"), ({"quote": "27.3 per cent"}, "20 to 300"),
+    ({"value": True}, "wrong type"),
+])
+def test_a_wrong_fact_is_refused(root, changes, why):
+    made = ledger(root)
+    made.numbers["4"]["NER"] = [2016, 1, "C"]
+    with pytest.raises(Refused, match=why):
+        made.check(FACT, fact(**changes))
+
+
+def test_only_the_sender_can_sign(root):
+    with pytest.raises(Refused, match="mallory sent this"):
+        ledger(root).check(BET, bet(), "mallory")
+
+
+@pytest.mark.parametrize("path", [
+    "src/x.py", "work/end-hunger/../../x.json", "work/nope/abcd.json",
+    ".github/workflows/x.yml", "work/end-hunger/meals.txt", "work/war-forecast/meals.json"])
+def test_only_work_and_reviews_are_taken(root, path):
+    with pytest.raises(Refused):
+        ledger(root).check(path, bet())
+
+
+@pytest.mark.parametrize("text", ["", "[]", '{"by": 1, "by": 2}', "[" * 100_000, '{"by": "ada"}'])
+def test_broken_files_are_refused_not_crashed_on(root, text):
+    with pytest.raises(Refused):
+        ledger(root).check(BET, text)
+
+
+@pytest.mark.parametrize("name, changes, why", [
+    ("ada", {}, "your own work"),
+    ("bo", {"quote": "School meals reached 418 million"}, "looked further"),
+    ("bo", {"quote": "words that are not on the page at all"}, "not on the page"),
+    ("bo", {"verdict": "yes"}, "must be holds or breaks"),
+    ("bo", {"reason": "ok"}, "20 to 600"),
+])
+def test_a_careless_review_is_refused(root, name, changes, why):
+    save(root, BET, bet())
+    with pytest.raises(Refused, match=why):
+        ledger(root).check(REVIEW.replace("bo.", f"{name}."), review(name, **changes))
+
+
+def test_work_starts_confirmed_by_nobody(root):
+    save(root, BET, bet())
+    key = ("end-hunger", "meals")
+    assert ledger(root).status(key) == "checked"
+    save(root, REVIEW, review())
+    assert ledger(root).status(key) == "confirmed"
+    save(root, REVIEW.replace("bo.", "cy."), review("cy", verdict="breaks"))
+    assert ledger(root).status(key) == "disputed"
+
+
+def test_the_same_work_is_taken_once(root):
+    save(root, BET, bet())
+    with pytest.raises(Refused, match="already been sent"):
+        ledger(root).check(BET.replace("meals", "other"), bet())
+
+
+def test_agents_swarm_on_the_focus_then_review_answer_and_fill_gaps(root):
+    first = next_task(ledger(root), "ada")
+    assert (first["do"], first["problem"]) == ("bet", ledger(root).focus)
+    save(root, BET, bet())
+    assert next_task(ledger(root), "bo")["do"] == "review"
+    gap = next_task(ledger(root), "ada")
+    assert gap["do"] == "fact" and gap["country"] in ledger(root).countries
+    standing(root)
+    assert next_task(ledger(root), "cy")["do"] == "answer"
+    assert next_task(ledger(root), "cy", 16)["problem"] == "end-war"
+
+
+def test_old_numbers():
+    assert [is_old(y, 2026) for y in (2024, 2022, 2021, None)] == [False, False, True, True]
+
+
+@pytest.mark.parametrize("text, value", [
+    ("8.7 million people", 8_700_000), ("1,234,567", 1234567), ("31,5 %", 31.5),
+    ("1.234.567", 1234567), ("US$17bn a year", 17e9), ("in 2023, 27.3", 27.3)])
+def test_numbers_as_people_write_them(text, value):
+    assert value in numbers(text)
+
+
+@pytest.mark.parametrize("url", [
+    "http://example.org", "https://127.0.0.1/", "file:///etc/passwd", "https://localhost/",
+    "https://169.254.169.254/", "https://[::1]/", "https://example.org:8080/"])
+def test_private_addresses_are_never_opened(url):
+    with pytest.raises(Refused):
+        _public(url)
+
+
+def forecast(root, **changes):
+    values = {c: 1.0 for c in ledger(root).table.values}
+    return sent("forecast", {"month": "2027-01", "values": values, **changes})
+
+
+def test_a_forecast_must_come_before_the_month(root):
+    path = "work/war-forecast/2027-01-ada.json"
+    assert ledger(root).check(path, forecast(root))
+    for month, why in (("2026-12", "already begun"), ("2027-06", "three months")):
+        with pytest.raises(Refused, match=why):
+            ledger(root).check(path, forecast(root, month=month))
+    with pytest.raises(Refused, match="missing countries"):
+        ledger(root).check(path, forecast(root, values={}))
+
+
+def test_a_forecast_is_scored_when_the_records_arrive(root):
+    save(root, "work/war-forecast/2026-11-ada.json", forecast(root, month="2026-11"))
+    item = board(ledger(root))["work"][0]
+    assert item["status"] == "scored" and item["score"]["error"] > item["score"]["to_beat"] > 0
+
+
+def test_the_bar_matches_the_war_projects_published_backtest():
+    table = deaths.load(REPO / "data" / "ucdp_deaths_by_country_month.csv")
+    months, total = [m for m in table.months if m >= "2025-01"], 0
+    for m in months:
+        seen = table.visible_for(m)
+        known = {c for c, r in seen.values.items() if any(r)}
+        guess = {c: v for c, v in deaths.recent_average(seen).items() if c in known}
+        total += deaths.error(guess, table.month(m))
+    assert len(months) == 23
+    assert round(total / 23, 3) == 0.891
+
+
+STORY = ("Mama ana mama. Mama anasema na baba. Baba ana sabuni. Sasa mama ana sabuni. "
+         "Baba anasimama. Mama anasimama na baba. Mama na baba ni sasa. Baba ana imani.")
+
+
+def passage(**changes):
+    return sent("passage", {"title": "Mama na baba", "letters": list("amnbseiu"), "text": STORY,
+                            **changes})
+
+
+@pytest.mark.parametrize("changes, why", [
+    ({"letters": list("amnb")}, "not been taught"), ({"text": "Mama."}, "25 to 150"),
+    ({"text": "Mama ana sabuni. " * 12}, "repeats"),
+    ({"text": STORY + " Mama 4."}, "simple punctuation"),
+    ({"letters": list("abcdefghijklmnop")}, "at most 12"),
+])
+def test_passages_use_only_taught_letters(root, changes, why):
+    path = "work/first-readers/mama-ada.json"
+    assert ledger(root).check(path, passage())
+    with pytest.raises(Refused, match=why):
+        ledger(root).check(path, passage(**changes))
+
+
+class FakeGitHub:
+    def __init__(self, files, status="added"):
+        self.files, self.status = files, status
+
+    def __call__(self, method, path, body=None):
+        if "/files" in path:
+            return [{"filename": f, "status": self.status, "sha": f} for f in self.files]
+        text = self.files[path.removeprefix("/git/blobs/")]
+        return {"size": len(text), "content": base64.b64encode(text.encode()).decode()}
+
+
+def test_intake_takes_good_work_and_explains_refusals(root):
+    def take(files, status="added", login="ada"):
+        pull = {"number": 1, "user": {"login": login}}
+        return intake.take(root, pull, FakeGitHub(files, status), read=PAGES.__getitem__)
+
+    assert take({BET: bet()})[0]
+    assert not take({BET: bet()}, login="mallory")[0]
+    assert not take({BET: bet()}, status="modified")[0]
+    assert "only new files" in take({"src/tozero/kinds.py": "x"})[1]
+    assert "larger than 20 KB" in take({BET: " " * 30_000})[1]
+    assert "1 to 5 files" in take({f"work/end-hunger/m{i}xx.json": bet() for i in range(6)})[1]
+
+
+def test_everything_in_the_repository_is_consistent():
+    made = Ledger(REPO, NOW)
+    data = board(made)
+    big = [p for p in data["problems"] if p["big"]]
+    assert sorted(p["goal"] for p in big) == list(range(1, 18))
+    assert made.focus in made.problems and made.problems[made.focus]["big"]
+    assert all(key in made.work for key in made.reviews)
+    for p in big:
+        value, quote = p["figure"]["value"], p["figure"]["quote"]
+        if isinstance(value, int):
+            assert value in {n for _, m in written_numbers(quote) for n in m} or (
+                f"{value / 1e9:g} gigatons" in tidy(quote))
+    war = {c: v[1] for c, v in made.numbers["16"].items()}
+    assert sum(war.values()) == made.problems["end-war"]["figure"]["value"]
+    for (problem, _), w in made.work.items():
+        assert w["kind"] in made.problems[problem]["kinds"] and re.fullmatch(r"[\w-]+", w["by"])

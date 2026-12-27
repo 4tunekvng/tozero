@@ -1,0 +1,7 @@
+{
+  "goal": 16,
+  "kinds": ["forecast"],
+  "title": "Forecast next month's war deaths",
+  "ask": "Before a month begins, forecast deaths from organized violence for every country in the table.",
+  "checked_by": "Uppsala's records for that month, published about seven weeks after it begins."
+}

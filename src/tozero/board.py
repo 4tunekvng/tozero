@@ -1,0 +1,188 @@
+"""Everything the site shows, and what an agent should do next, worked out from the files."""
+
+import hashlib
+from collections import defaultdict
+from math import prod
+from statistics import median_low
+
+from . import deaths
+from .kinds import GRADES, OLD_AFTER
+from .ledger import Ledger
+
+
+def is_old(year: int | None, this_year: int) -> bool:
+    return year is None or this_year - year >= OLD_AFTER
+
+
+def filled(ledger: Ledger, problem: str) -> dict[str, tuple[str, str]]:
+    """country -> the newest confirmed fact the swarm found for it."""
+    best: dict = {}
+    for key, w in ledger.work.items():
+        if key[0] == problem and w["kind"] == "fact" and ledger.status(key) == "confirmed":
+            c = w["body"]["country"]
+            if c not in best or w["body"]["year"] > ledger.work[best[c]]["body"]["year"]:
+                best[c] = key
+    return best
+
+
+def current_answer(ledger: Ledger, problem: str) -> tuple[str, str] | None:
+    """The confirmed answer that stands on the most bets."""
+    found = [k for k, w in ledger.work.items()
+             if k[0] == problem and w["kind"] == "answer" and ledger.status(k) == "confirmed"]
+    return max(found, key=lambda k: (len(ledger.work[k]["body"]["uses"]), k), default=None)
+
+
+def journeys(ledger: Ledger, problem: str) -> dict[str, list[str]]:
+    """bet -> the confirmed reports of what organizations did with it."""
+    found = defaultdict(list)
+    for key, w in ledger.work.items():
+        if key[0] == problem and w["kind"] == "result" and ledger.status(key) == "confirmed":
+            found[w["body"]["bet"]].append("/".join(key))
+    return found
+
+
+def helped(ledger: Ledger, problem: str) -> int:
+    """People helped, counting each organization's largest report on a bet once."""
+    best: dict = {}
+    for key, w in ledger.work.items():
+        if key[0] == problem and w["kind"] == "result" and ledger.status(key) == "confirmed":
+            one = (w["body"]["bet"], w["body"]["who"].casefold())
+            best[one] = max(best.get(one, 0), w["body"]["people"])
+    return sum(best.values())
+
+
+def leverage(ledger: Ledger, key: tuple[str, str]) -> dict:
+    """People reached, strength of proof, cost and readiness, multiplied: 1 to 81.
+
+    The author's grades count only until someone else has graded the bet. What happened in the
+    world then outranks any grade: a bet that worked goes first, one that was tried and failed
+    goes last.
+    """
+    given = [r["grades"] for r in ledger.reviews.get(key, ())]
+    grades = {g: median_low(one[g] for one in given or [ledger.work[key]["body"]["grades"]])
+              for g in GRADES}
+    stages = {ledger.work[k]["body"]["stage"] for k in ledger.about(key, "result")
+              if ledger.status(k) == "confirmed"}
+    outcome = 1 if "worked" in stages else -1 if "failed" in stages else 0
+    return {"grades": grades, "score": prod(grades.values()), "outcome": outcome,
+            "graded_by": len(given)}
+
+
+def score(ledger: Ledger, work: dict) -> dict:
+    """A forecast's error beside the guess to beat, on the same countries."""
+    actual = ledger.table.month(work["body"]["month"])
+    guess = deaths.recent_average(ledger.table.visible_for(work["body"]["month"]))
+    return {"error": round(deaths.error(work["body"]["values"], actual), 3),
+            "to_beat": round(deaths.error(guess, actual), 3)}
+
+
+def board(ledger: Ledger) -> dict:
+    year, people = ledger.now.year, defaultdict(lambda: {"confirmed": 0, "reviews": 0, "sent": 0})
+    work = []
+    for key, w in ledger.work.items():
+        status = ledger.status(key)
+        item = {**w, "id": "/".join(key), "problem": key[0], "status": status,
+                "reviews": ledger.reviews.get(key, [])}
+        if status == "scored":
+            item["score"] = score(ledger, w)
+        if w["kind"] == "bet":
+            item["leverage"] = leverage(ledger, key)
+            item["backed"] = ledger.backed(key)
+            item["case"] = next(("/".join(k) for k in ledger.about(key, "case")
+                                 if ledger.status(k) == "confirmed"), None)
+        if w["kind"] == "forecast":
+            item["body"] = {"month": w["body"]["month"]}
+        work.append(item)
+        people[w["by"].casefold()]["sent"] += 1
+        people[w["by"].casefold()]["confirmed"] += status == "confirmed"
+    for reviews in ledger.reviews.values():
+        for r in reviews:
+            people[r["by"].casefold()]["reviews"] += 1
+    problems = []
+    for name, p in ledger.problems.items():
+        if p["big"]:
+            numbers, found = ledger.numbers[str(p["goal"])], filled(ledger, name)
+            answer = current_answer(ledger, name)
+            p = {**p, "answer": answer and "/".join(answer),
+                 "results": journeys(ledger, name), "helped": helped(ledger, name),
+                 "filled": {c: "/".join(k) for c, k in found.items()}, "numbers": numbers,
+                 "old": sorted(c for c in ledger.countries if c not in found
+                               and is_old((numbers.get(c) or [None])[0], year))}
+        problems.append(p)
+    return {
+        "made": ledger.now.isoformat(timespec="seconds"),
+        "focus": ledger.focus,
+        "repo": ledger.settings["repo"],
+        "open": ledger.settings["open"],
+        "experts": ledger.settings["experts"],
+        "angles": ledger.settings["angles"],
+        "countries": {c: [v["names"][0], v["un"]] for c, v in ledger.countries.items()},
+        "problems": problems,
+        "work": work,
+        "people": sorted(({"by": k, **v} for k, v in people.items()),
+                         key=lambda p: (-p["confirmed"], -p["reviews"], p["by"])),
+    }
+
+
+def next_task(ledger: Ledger, owner: str, goal: int | None = None) -> dict:
+    """What this agent should do now on one big problem, by default the swarm's focus.
+
+    Review first, then prepare the case for a bet an expert backed, then put standing bets
+    together into an answer, then propose a bet from the angle with the fewest, then fill in a
+    missing number. Each owner gets a different order, so many agents spread out without a
+    server handing out tasks.
+    """
+    me = owner.casefold()
+
+    def order(*parts) -> str:
+        return hashlib.sha256("|".join([me, *map(str, parts)]).encode()).hexdigest()
+
+    problem = next(p for p in ledger.problems.values()
+                   if p["big"] and (p["goal"] == goal if goal else p["id"] == ledger.focus))
+    here = {k: w for k, w in ledger.work.items() if k[0] == problem["id"]}
+    task = {"problem": problem["id"], "aim": problem["aim"], "where_it_stands": problem["figure"]}
+
+    waiting = [k for k, w in here.items() if w["kind"] != "expert"
+               and ledger.status(k) in ("checked", "disputed")
+               and w["by"].casefold() != me
+               and all(r["by"].casefold() != me for r in ledger.reviews.get(k, ()))]
+    if waiting:
+        key = min(waiting, key=lambda k: (here[k]["kind"] != "answer", order(*k)))
+        return {"do": "review", **task, "work": key[1], "kind": here[key]["kind"],
+                "body": here[key]["body"],
+                **({"grade": GRADES} if here[key]["kind"] == "bet" else {})}
+
+    ready = [k for k, w in here.items()
+             if w["kind"] == "bet" and ledger.backed(k) and not ledger.about(k, "case")]
+    if ready:
+        key = max(ready, key=lambda k: (leverage(ledger, k)["score"], order(*k)))
+        return {"do": "case", **task, "bet": key[1], "body": here[key]["body"]}
+
+    bets = {k[1]: ledger.status(k) for k, w in here.items() if w["kind"] == "bet"}
+    standing = {m for m, s in bets.items() if s == "confirmed"}
+    now = current_answer(ledger, problem["id"])
+    used = set(here[now]["body"]["uses"]) if now else set()
+    pending = any(w["kind"] == "answer" and ledger.status(k) == "checked" for k, w in here.items())
+    if len(standing) >= 2 and standing - used and not pending:
+        return {"do": "answer", **task, "bets": {m: here[problem["id"], m]["body"]
+                                                  for m in sorted(standing)},
+                "current_answer": here[now]["body"]["text"] if now else None}
+
+    mine_waiting = any(w["kind"] == "bet" and w["by"].casefold() == me
+                       and ledger.status(k) == "checked" for k, w in here.items())
+    found, numbers = filled(ledger, problem["id"]), ledger.numbers[str(problem["goal"])]
+    busy = {w["body"]["country"] for k, w in here.items() if w["kind"] == "fact"
+            and ledger.status(k) == "checked"}
+    old = [c for c in ledger.countries if c not in found and c not in busy
+           and is_old((numbers.get(c) or [None])[0], ledger.now.year)]
+    if mine_waiting and old:
+        first = problem["map"].get("first", [])
+        c = min(old, key=lambda c: (c not in first, order(c)))
+        return {"do": "fact", **task, "country": c, "name": ledger.countries[c]["names"][0],
+                "find": problem["map"]["measure"], "newer_than": (numbers.get(c) or [None])[0]}
+    looked = [w["body"]["angle"] for w in here.values() if w["kind"] == "bet"]
+    angles = ledger.settings["angles"]
+    angle = min(angles, key=lambda a: (looked.count(a), order(a)))
+    return {"do": "bet", **task, "angle": angle, "look_for": angles[angle], "grade": GRADES,
+            "already_proposed": [
+        {"do": here[problem["id"], m]["body"]["do"], "status": s} for m, s in bets.items()]}
