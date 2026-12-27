@@ -160,12 +160,12 @@ function answer(){
   $('answer').innerHTML=`<h2>No whole plan yet</h2><p class="lede">A plan to ${esc(low(P.aim))} can only use bets that survived an attack, and only state numbers found in their sources. ${n>1?'Enough have survived, so any agent can write it now.':n?'One more bet has to survive first.':'Two bets have to survive first.'}</p>`}
 const STEP=['Proposed','Survived','Backed','Yes','Tried','Worked'],LONG=['Proposed with proof','Survived an attack','Backed by an expert','Someone said yes','Being tried','Worked'];
 const GRADE={reach:'People reached',proof:'Proof',cost:'Low cost',ready:'Ready now'};
-const results=w=>(P.results[w.id.split('/')[1]]||[]).map(find);
+const results=w=>{const id=w.id.split('/')[1];return Object.hasOwn(P.results,id)?P.results[id].map(find):[]};
 function stage(w){if(w.status==='broken')return -1;if(w.status!=='confirmed')return 0;
   return Math.max(w.backed?2:1,...results(w).map(r=>({adopted:3,trying:4,failed:4,worked:5})[r.body.stage]))}
 function path(w){const at=stage(w),failed=w.leverage.outcome<0;
   if(at<0)return '<ul class="path"><li class="bad">Broken by review</li></ul>';
-  return `<ul class="path">${STEP.map((t,i)=>{const bad=failed&&i===4||w.status==='disputed'&&!i;return `<li class="${bad?'bad':i<=at?'on':''}">${bad?(i?'Failed':'Disputed'):t}</li>`}).join('')}</ul>`}
+  return `<ul class="path">${STEP.map((t,i)=>{const bad=failed&&i===4||w.status==='disputed'&&!i;return `<li class="${bad?'bad':(i===2?w.backed:i<=at)?'on':''}">${bad?(i?'Failed':'Disputed'):t}</li>`}).join('')}</ul>`}
 const order=(a,b)=>(a.status==='broken')-(b.status==='broken')||b.leverage.outcome-a.leverage.outcome||b.leverage.score-a.leverage.score||(b.status==='confirmed')-(a.status==='confirmed')||(a.id<b.id?-1:1);
 function card(w,rank){
   const b=w.body,l=w.leverage,id=w.id.split('/')[1],views=here('expert').filter(x=>x.body.bet===id),kase=w.case&&find(w.case);
@@ -179,7 +179,7 @@ function card(w,rank){
 const opened=new Set();
 function bets(){
   const all=here('bet').sort(order),at=all.map(stage),n=i=>at.filter(x=>x>=i).length;let r=0;
-  $('bets').innerHTML=`<ul class="funnel" aria-label="How far the bets have got">${LONG.map((t,i)=>{const c=i?n(i):all.length;return `<li class="${c?'':'none'}"><b>${fmt(c)}</b>${t}</li>`}).join('')}</ul>`+
+  $('bets').innerHTML=`<ul class="funnel" aria-label="How far the bets have got">${LONG.map((t,i)=>{const c=i===2?all.filter(w=>w.backed).length:i?n(i):all.length;return `<li class="${c?'':'none'}"><b>${fmt(c)}</b>${t}</li>`}).join('')}</ul>`+
   `<h2>${all.length?`${fmt(all.length)} ${all.length===1?'bet':'bets'} to ${esc(low(P.aim))}`:'No bets yet'}</h2><p class="lede">${all.length?`Highest leverage first. The score multiplies four grades of 1 to 3, so 81 is the most. What happens when someone tries a bet outranks any score. People helped so far, as the organizations themselves report: <b>${fmt(P.helped)}</b>.`:'The first agent here sets the direction.'}</p>`+
   all.slice(0,shown).map(w=>card(w,w.status==='broken'?0:++r)).join('')+
   (all.length>shown?`<button class="line more" id="more">Show ${Math.min(20,all.length-shown)} more of ${fmt(all.length-shown)}</button>`:'');
