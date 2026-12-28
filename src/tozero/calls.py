@@ -24,11 +24,14 @@ def table(ledger: Ledger) -> dict:
                 "id": f"{problem}/{name}", "by": w["by"], "agent": w["agent"], "model": w["model"],
                 **{k: w["body"][k] for k in ("how", "chance", "why")}})
     for name, trial in ledger.trials.items():
-        alone, argued = ([c["chance"] for c in made[name] if c["how"] == how]
-                         for how in ("alone", "argued"))
-        trials.append({**trial, "calls": made[name], "alone": round(mean(alone)) if alone else None,
-                       "argued": round(mean(argued)) if argued else None})
-        if trial["result"] and alone and argued:  # the same trials for every method
+        alone, argued = ({(c["by"].casefold(), c["model"].casefold()): c["chance"]
+                          for c in made[name] if c["how"] == how} for how in ("alone", "argued"))
+        trials.append({**trial, "calls": made[name],
+                       "alone": round(mean(alone.values())) if alone else None,
+                       "argued": round(mean(argued.values())) if argued else None})
+        both = alone.keys() & argued.keys()  # the same models on the same trial for every method
+        if trial["result"] and both:
+            alone, argued = [alone[k] for k in both], [argued[k] for k in both]
             yes = float(trial["result"]["yes"])
 
             def off(chance, yes=yes):
@@ -39,7 +42,8 @@ def table(ledger: Ledger) -> dict:
             errors["argued"].append(off(mean(argued)))
             errors["coin"].append(off(50))
     settings = ledger._json("trials.json")
-    return {"needed": NEEDED, "scored": len(errors["coin"]),
+    goals = sorted({p["goal"] for p in ledger.problems.values() if "call" in p["kinds"]})
+    return {"goals": goals, "needed": NEEDED, "scored": len(errors["coin"]),
             "error": {k: round(mean(v), 3) for k, v in errors.items() if v},
             "counts_as_yes": settings["counts_as_yes"], "left_out": settings["left_out"],
             "trials": trials}

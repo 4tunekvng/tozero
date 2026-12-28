@@ -24,6 +24,8 @@ NEEDED = 2  # vouched owners who must agree before a piece stands or breaks
 WAITING_LIMIT = {True: 10, False: 3}  # vouched or not: pieces waiting for review at once
 VERDICTS = ("holds", "breaks")
 LOGIN = re.compile(r"[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}", re.IGNORECASE)
+UNREVIEWED = ("forecast", "call", "expert")  # settled by what happens, or by who signed
+MODELS = 5  # how many models one owner may forecast trials with
 WORK = re.compile(r"work/([a-z0-9-]+)/([a-z0-9-]{4,60})\.json")
 REVIEW = re.compile(r"reviews/([a-z0-9-]+)/([a-z0-9-]{4,60})/([A-Za-z\d-]{1,39})\.json")
 
@@ -224,9 +226,15 @@ class Ledger:
                 e["by"].casefold() for e in self.settings["experts"]}:
             raise Refused("only the experts listed in data/goals.json can send this")
         limit = WAITING_LIMIT[self.vouched(data["by"])]
-        if not again and self.waiting(data["by"]) >= limit:
+        if (not again and data["kind"] not in UNREVIEWED
+                and self.waiting(data["by"]) >= limit):
             raise Refused(f"{limit} of your pieces wait for review; review others' first")
         found = KINDS[data["kind"]](data["body"], self.context(problem))
+        if data["kind"] == "call":
+            models = {w["model"].casefold() for w in self.work.values() if w["kind"] == "call"
+                      and w["by"].casefold() == data["by"].casefold()}
+            if len(models | {data["model"].casefold()}) > MODELS:
+                raise Refused(f"one owner can send calls from {MODELS} models at most")
         if self.fingerprint(problem, data) in {
                 self.fingerprint(p, w) for (p, _), w in self.work.items()}:
             raise Refused("this has already been sent")

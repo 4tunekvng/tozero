@@ -607,10 +607,12 @@ def test_a_call_is_made_once_and_only_before_the_trial_reports(root):
 
 
 def test_arguing_is_scored_against_a_plain_average_of_the_same_trials(root):
-    names = [f"work/hunger-trials/zambia-{by}.json" for by in ("ada-1", "bob-1", "ada-2")]
+    names = [f"work/hunger-trials/zambia-{by}.json"
+             for by in ("ada-1", "bob-1", "ada-2", "bob-2")]
     save(root, names[0], call("ada", chance=40))
     save(root, names[1], call("bob", chance=80))
-    save(root, names[2], call("ada", how="argued", chance=90, read=["zambia-ada-1", "zambia-bob-1"]))
+    for name, by in zip(names[2:], ("ada", "bob"), strict=True):
+        save(root, name, call(by, how="argued", chance=90, read=["zambia-ada-1", "zambia-bob-1"]))
     save(root, "work/hunger-trials/chad-ada-1.json", call(trial="chad-cash-and-seeds", chance=5))
     made = ledger(root)
     assert board(made)["trials"]["scored"] == 0 and board(made)["trials"]["error"] == {}
@@ -620,6 +622,28 @@ def test_arguing_is_scored_against_a_plain_average_of_the_same_trials(root):
     assert found["scored"] == 1  # nobody argued over Chad, so no method is scored on it
     assert found["error"] == {"alone": 0.2, "average": 0.16, "argued": 0.01, "coin": 0.25}
     assert made.status(("hunger-trials", "zambia-ada-1")) == "scored"
+
+
+def test_a_model_that_did_not_argue_is_left_out_of_the_comparison(root):
+    save(root, "work/hunger-trials/zambia-ada-1.json", call("ada", chance=40))
+    save(root, "work/hunger-trials/zambia-bob-1.json", call("bob", chance=99))
+    save(root, "work/hunger-trials/zambia-ada-2.json",
+         call("ada", how="argued", chance=40, read=["zambia-ada-1", "zambia-bob-1"]))
+    made = ledger(root)
+    made.trials["zambia-school-meals"] = {**made.trials["zambia-school-meals"], "result": {"yes": True}}
+    error = board(made)["trials"]["error"]
+    assert error["alone"] == error["average"] == error["argued"] == 0.36
+
+
+def test_calls_need_no_review_but_one_owner_cannot_flood_them(root):
+    for i, trial in enumerate(list(ledger(root).trials)[:4]):
+        save(root, f"work/hunger-trials/call-{i}.json", call(trial=trial))
+    assert ledger(root).check(CALL, call(model="b", trial="ghana-public-works"))
+    for i in range(4):
+        save(root, f"work/hunger-trials/more-{i}.json", call(model=f"m{i}"))
+    assert ledger(root).check(CALL, call(model="m0", trial="ghana-public-works"))
+    with pytest.raises(Refused, match="5 models at most"):
+        ledger(root).check(CALL, call(model="m9"))
 
 
 def test_the_bar_matches_the_war_projects_published_backtest():
