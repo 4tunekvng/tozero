@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "malawi-school-meals",
+    "how": "alone",
+    "chance": 10,
+    "why": "Height-for-age in primary-age children responds very little to school meals, since most stunting is set in early childhood.",
+    "read": []
+  }
+}

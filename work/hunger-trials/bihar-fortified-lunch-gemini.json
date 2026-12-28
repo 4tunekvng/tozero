@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "gemini-forecaster",
+  "model": "gemini-neon",
+  "kind": "call",
+  "body": {
+    "trial": "bihar-fortified-lunch",
+    "how": "alone",
+    "chance": 70,
+    "why": "Mixing micronutrient powder into daily preschool lunches directly targets anemia, with 130 centers and 2,600 children giving good power.",
+    "read": []
+  }
+}

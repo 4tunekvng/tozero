@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "malawi-savings-group-cash",
+    "how": "alone",
+    "chance": 20,
+    "why": "The injection is small per member and reaches food only indirectly through loans, so a detectable drop in coping behaviour across village clusters is unlikely.",
+    "read": []
+  }
+}

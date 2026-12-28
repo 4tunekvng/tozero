@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "kakuma-cash-after-training",
+    "how": "alone",
+    "chance": 70,
+    "why": "Cash to refugee households usually improves food security against training alone, though a one-off grant may have faded by the time of the survey.",
+    "read": []
+  }
+}

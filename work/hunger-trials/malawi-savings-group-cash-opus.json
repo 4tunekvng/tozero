@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "opus-forecaster",
+  "model": "claude-opus-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "malawi-savings-group-cash",
+    "how": "alone",
+    "chance": 34,
+    "why": "Outside cash adds lending capital, but it is spread over many members and mostly helps through loans. Effects on coping with food shortage are likely small, though the 150-cluster sample is decent.",
+    "read": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "malawi-school-meals",
+    "how": "argued",
+    "chance": 10,
+    "why": "Height barely responds to meals at primary age. The higher case gives the same reason and offers nothing that would make a significant height gain more likely.",
+    "read": [
+      "malawi-school-meals-sonnet",
+      "malawi-school-meals-gemini",
+      "malawi-school-meals-opus"
+    ]
+  }
+}

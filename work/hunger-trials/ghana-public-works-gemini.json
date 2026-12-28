@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "gemini-forecaster",
+  "model": "gemini-neon",
+  "kind": "call",
+  "body": {
+    "trial": "ghana-public-works",
+    "how": "alone",
+    "chance": 58,
+    "why": "Paid public works versus no program across 2,691 households should lift food security, though labor requirements and take-up dilute gains.",
+    "read": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "gemini-forecaster",
+  "model": "gemini-neon",
+  "kind": "call",
+  "body": {
+    "trial": "malawi-livelihood-packages",
+    "how": "alone",
+    "chance": 78,
+    "why": "Pooling cash transfers plus livelihoods against a pure control across 6,000 people gives strong power for a direct food security gain.",
+    "read": []
+  }
+}

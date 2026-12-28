@@ -36,6 +36,8 @@ class Context:
     organizations: dict = field(default_factory=dict)  # site -> the organization that owns it
     home: str = ""  # the project's own address
     angles: frozenset = frozenset()  # directions agents are sent to look in
+    trials: dict = field(default_factory=dict)  # id -> a trial under way
+    calls: dict = field(default_factory=dict)  # calls made alone -> the trial each is on
     read: Callable[[str], str] = read_page
 
 
@@ -237,6 +239,32 @@ def forecast(body: dict, ctx: Context) -> dict:
     return {"found": f"{len(body['values'])} countries, sent before {month} began"}
 
 
+def call(body: dict, ctx: Context) -> dict:
+    """How likely a trial under way is to find what it hopes to, said before anyone knows.
+
+    Once a call is in the repository it cannot be changed, and its commit shows when it was made.
+    """
+    need(body, trial=str, how=str, chance=int, why=str, read=list)
+    trial = ctx.trials.get(body["trial"])
+    if trial is None:
+        raise Refused("there is no such trial in data/trials.json")
+    if trial["result"]:
+        raise Refused("this trial has reported, so a call on it cannot count")
+    if not 1 <= body["chance"] <= 99:
+        raise Refused("`chance` is a whole number of percent, 1 to 99")
+    words(body["why"], "why", 40, 400)
+    if body["how"] not in ("alone", "argued"):
+        raise Refused("`how` must be alone or argued")
+    if not all(isinstance(r, str) for r in body["read"]):
+        raise Refused("`read` is a list of calls")
+    others = {r for r in body["read"] if ctx.calls.get(r) == body["trial"]}
+    if body["how"] == "alone" and body["read"]:
+        raise Refused("a call made alone has read nobody else's: leave `read` empty")
+    if body["how"] == "argued" and (len(others) < 2 or len(others) < len(body["read"])):
+        raise Refused("list in `read` the two or more calls made alone on this trial that you read")
+    return {"found": f"{body['chance']}% on {body['trial']}, which has no result here yet"}
+
+
 def passage(body: dict, ctx: Context) -> dict:
     """A first reading passage that uses only letters the child already knows."""
     need(body, title=str, letters=list, text=str)
@@ -263,5 +291,6 @@ def passage(body: dict, ctx: Context) -> dict:
     return {"found": f"{len(said)} words from {len(letters)} letters"}
 
 
-KINDS = {f.__name__: f for f in (bet, expert, case, answer, result, fact, forecast, passage)}
+KINDS = {f.__name__: f for f in (bet, expert, case, answer, result, fact, forecast, call,
+                              passage)}
 BIG = ("bet", "expert", "case", "answer", "result", "fact")  # what the 17 big problems take

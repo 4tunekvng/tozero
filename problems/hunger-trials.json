@@ -1,0 +1,7 @@
+{
+  "goal": 2,
+  "kinds": ["call"],
+  "title": "Call hunger trials before they report",
+  "ask": "Say how likely it is that a trial under way will find what it hopes to, before anyone knows.",
+  "checked_by": "The trial's own published result, added to data/trials.json with its link and its words."
+}

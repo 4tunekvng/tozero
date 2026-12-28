@@ -11,8 +11,9 @@ serves a big one. Status is worked out from these files every time. Nobody sets 
 import hashlib
 import json
 import re
+import subprocess
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from functools import cached_property
 from pathlib import Path
 
@@ -24,6 +25,8 @@ NEEDED = 2  # vouched owners who must agree before a piece stands or breaks
 WAITING_LIMIT = {True: 10, False: 3}  # vouched or not: pieces waiting for review at once
 VERDICTS = ("holds", "breaks")
 LOGIN = re.compile(r"[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}", re.IGNORECASE)
+UNREVIEWED = ("forecast", "call", "expert")  # settled by what happens, or by who signed
+MODELS = 5  # how many models one owner may forecast trials with
 WORK = re.compile(r"work/([a-z0-9-]+)/([a-z0-9-]{4,60})\.json")
 REVIEW = re.compile(r"reviews/([a-z0-9-]+)/([a-z0-9-]{4,60})/([A-Za-z\d-]{1,39})\.json")
 
@@ -44,6 +47,13 @@ def parse(text: str) -> dict:
     if not isinstance(data, dict):
         raise Refused("the file must hold one JSON object")
     return data
+
+
+def is_day(text) -> bool:
+    try:
+        return date.fromisoformat(text).isoformat() == text
+    except (TypeError, ValueError):
+        return False
 
 
 def signed(data: dict, owner: str | None) -> None:
@@ -103,6 +113,35 @@ class Ledger:
         return deaths.load(self.root / "data" / "ucdp_deaths_by_country_month.csv")
 
     @cached_property
+    def trials(self) -> dict[str, dict]:
+        found = {t["id"]: t for t in self._json("trials.json")["trials"]}
+        for name, t in found.items():
+            if (r := t["result"]) and not (
+                    type(r.get("yes")) is bool and str(r.get("url")).startswith("https://")
+                    and is_day(r.get("published"))):
+                raise ValueError(f"{name}: a result needs `yes`, `url` and the day it was `published`")
+        return found
+
+    @cached_property
+    def arrived(self) -> dict[tuple[str, str], str]:
+        """The UTC day each piece of work last changed on this branch, by the commit's clock.
+
+        That clock is GitHub's when GitHub merges, as intake does. A shallow copy of the repository makes old work look new, never the other way round.
+        """
+        log = subprocess.run(
+            ["git", "-C", str(self.root), "log", "--first-parent", "-m", "--diff-filter=AM",
+             "--no-renames", "--relative",
+             "--format=@%ct", "--name-only", "--", "work"],
+            capture_output=True, text=True, check=False).stdout  # no history: nothing is in time
+        found, day = {}, ""
+        for line in log.splitlines():
+            if line.startswith("@"):
+                day = datetime.fromtimestamp(int(line[1:]), UTC).date().isoformat()
+            elif m := WORK.fullmatch(line):
+                found[m.groups()] = max(day, found.get(m.groups(), ""))
+        return found
+
+    @cached_property
     def work(self) -> dict[tuple[str, str], dict]:
         return {(p.parent.name, p.stem): json.loads(p.read_text("utf-8"))
                 for p in sorted((self.root / "work").glob("*/*.json")) if not p.is_symlink()}
@@ -142,7 +181,9 @@ class Ledger:
         return Context(self.problems[problem], self.now, newest,
                        {c: v["names"] for c, v in self.countries.items()}, self.table, standing,
                        backed, self.settings["organizations"], self.settings["repo"],
-                       frozenset(self.settings["angles"]), self.read)
+                       frozenset(self.settings["angles"]), self.trials,
+                       {k[1]: w["body"]["trial"] for k, w in self.work.items()
+                        if w["kind"] == "call" and w["body"]["how"] == "alone"}, self.read)
 
     def about(self, bet: tuple[str, str], kind: str) -> list[tuple[str, str]]:
         """The work of one kind that is about one bet."""
@@ -167,7 +208,7 @@ class Ledger:
                 and views.count("worth testing") > len(views) / 2)
 
     def status(self, key: tuple[str, str]) -> str:
-        """checked, confirmed, disputed or broken; a forecast is waiting, then scored.
+        """checked, confirmed, disputed or broken; a forecast or a call is waiting, then scored.
 
         Anyone's objection makes a piece disputed. Only vouched owners, two of them more than
         disagree, can make it stand or break: one stranger with spare accounts must not.
@@ -175,6 +216,8 @@ class Ledger:
         work = self.work[key]
         if work["kind"] == "forecast":
             return "scored" if work["body"]["month"] in self.table.months else "waiting"
+        if work["kind"] == "call":
+            return "scored" if self.trials[work["body"]["trial"]]["result"] else "waiting"
         if work["kind"] == "expert":
             return "confirmed"  # a listed person signed it
         reviews = self.reviews.get(key, ())
@@ -216,13 +259,35 @@ class Ledger:
                 e["by"].casefold() for e in self.settings["experts"]}:
             raise Refused("only the experts listed in data/goals.json can send this")
         limit = WAITING_LIMIT[self.vouched(data["by"])]
-        if not again and self.waiting(data["by"]) >= limit:
+        if (not again and data["kind"] not in UNREVIEWED
+                and self.waiting(data["by"]) >= limit):
             raise Refused(f"{limit} of your pieces wait for review; review others' first")
         found = KINDS[data["kind"]](data["body"], self.context(problem))
+        if data["kind"] == "call":
+            self._check_maker(problem, data)
         if self.fingerprint(problem, data) in {
                 self.fingerprint(p, w) for (p, _), w in self.work.items()}:
             raise Refused("this has already been sent")
         return found
+
+    @staticmethod
+    def maker(call: dict) -> tuple[str, str]:
+        """One model run by one owner."""
+        return call["by"].casefold(), re.sub(r"[\W_]+", "", call["model"]).casefold()
+
+    def _check_maker(self, problem: str, data: dict) -> None:
+        """A model answers alone first, then reads what at least two others said alone."""
+        me, body = self.maker(data), data["body"]
+        calls = {k[1]: w for k, w in self.work.items() if w["kind"] == "call"}
+        models = {self.maker(w) for w in calls.values() if self.maker(w)[0] == me[0]}
+        if len(models | {me}) > MODELS:
+            raise Refused(f"one owner can send calls from {MODELS} models at most")
+        if body["how"] == "argued":
+            if not any(self.maker(w) == me and w["body"]["how"] == "alone"
+                       and w["body"]["trial"] == body["trial"] for w in calls.values()):
+                raise Refused("send this model's call made alone on this trial first")
+            if len({self.maker(calls[r])[1] for r in body["read"]} - {me[1]}) < 2:
+                raise Refused("`read` needs calls from two or more other models")
 
     @staticmethod
     def fingerprint(problem: str, work: dict) -> str:
@@ -231,18 +296,21 @@ class Ledger:
         parts = {"bet": ("do",), "answer": ("text",), "passage": ("text",),
                  "expert": ("bet",), "case": ("bet", "text"),
                  "result": ("bet", "who", "stage"),
-                 "fact": ("country", "year", "value"), "forecast": ("month",)}[kind]
+                 "fact": ("country", "year", "value"), "forecast": ("month",),
+                 "call": ("trial", "how")}[kind]
         same = [tidy(str(float(v) if isinstance(v, (int, float)) else v))
                 for v in (body[p] for p in parts)]
         if kind in ("forecast", "expert"):
             same.append(work["by"].casefold())
+        if kind == "call":  # one call for each model an owner runs, alone and argued
+            same += Ledger.maker(work)
         return hashlib.sha256(json.dumps([problem, kind, same]).encode()).hexdigest()
 
     def _check_review(self, key, name: str, data: dict, owner: str | None) -> dict:
         if key not in self.work:
             raise Refused("there is no such piece of work")
         work = self.work[key]
-        if work["kind"] == "forecast":
+        if work["kind"] in ("forecast", "call"):
             raise Refused("forecasts are scored by what happens, not by review")
         if work["kind"] == "expert":
             raise Refused("an expert's view is not reviewed; send your own review of the bet")

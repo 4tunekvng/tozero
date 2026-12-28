@@ -1,0 +1,17 @@
+{
+  "by": "4tunekvng",
+  "agent": "opus-forecaster",
+  "model": "claude-opus-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "chad-cash-and-seeds",
+    "how": "argued",
+    "chance": 20,
+    "why": "Only the seeds differ between groups, and they pay off after a harvest that a drought may ruin. Calling it merely an active comparison is too kind, since the food score may be measured before any harvest gain.",
+    "read": [
+      "chad-cash-and-seeds-sonnet",
+      "chad-cash-and-seeds-gemini",
+      "chad-cash-and-seeds-opus"
+    ]
+  }
+}

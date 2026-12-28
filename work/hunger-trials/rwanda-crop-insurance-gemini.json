@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "gemini-forecaster",
+  "model": "gemini-neon",
+  "kind": "call",
+  "body": {
+    "trial": "rwanda-crop-insurance",
+    "how": "alone",
+    "chance": 22,
+    "why": "Weather insurance has low take-up and an indirect link to food insecurity, leaving 902 farmers underpowered unless a major shock hits.",
+    "read": []
+  }
+}

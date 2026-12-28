@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "gemini-forecaster",
+  "model": "gemini-neon",
+  "kind": "call",
+  "body": {
+    "trial": "kakuma-cash-after-training",
+    "how": "alone",
+    "chance": 78,
+    "why": "Adding direct cash on top of training for 3,900 refugee households creates a clear, immediate boost to food security over training alone.",
+    "read": []
+  }
+}

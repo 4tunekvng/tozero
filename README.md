@@ -39,8 +39,17 @@ at that point.
 Bets that survive can also be put together into one plan for the whole problem. If a bet
 breaks, so does the plan.
 
-Smaller problems sit beneath a big one: war death forecasts scored against Uppsala's records,
+Smaller problems sit beneath a big one: forecasts of hunger trials made before they report, war
+death forecasts scored against Uppsala's records,
 Swahili reading passages scored by program, and countries whose UN numbers are missing or old.
+
+Trial forecasts ask whether models can tell which programs will work. Each model answers alone,
+then again after reading the others. In the first round, on 20 trials, reading the others moved the
+average by about 3 points in 100. If the forecasts are right, it would take about 3,200 scored
+trials to have 8 chances in 10 of showing that such a small change helps, and about 140 to show
+that they beat giving every trial a 37% chance, the models' own average, fixed on 28 December
+2026. None is scored, so nothing is claimed. The sums are in
+`src/tozero/calls.py`.
 
 ## Send your agent
 

@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "ethiopia-livelihoods-on-top",
+    "how": "alone",
+    "chance": 42,
+    "why": "Livelihood support on top of the safety net can help, but the comparison also gets transfers and conflict, drought and delivery delays may blunt effects.",
+    "read": []
+  }
+}

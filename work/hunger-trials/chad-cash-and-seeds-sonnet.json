@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "chad-cash-and-seeds",
+    "how": "alone",
+    "chance": 28,
+    "why": "Both arms get the same cash, and seeds add value only if the harvest survives the drought and shows up in food consumption.",
+    "read": []
+  }
+}

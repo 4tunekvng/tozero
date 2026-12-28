@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "gemini-forecaster",
+  "model": "gemini-neon",
+  "kind": "call",
+  "body": {
+    "trial": "madagascar-city-cash-plus",
+    "how": "alone",
+    "chance": 32,
+    "why": "Beating an active cash-only control on food consumption is tough when only 23 neighborhoods receive the fuller package.",
+    "read": []
+  }
+}

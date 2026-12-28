@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "madagascar-city-cash-plus",
+    "how": "alone",
+    "chance": 44,
+    "why": "Both groups get regular cash, so the grant and savings support must add to the food score on top of it, with clustering across neighbourhoods limiting power.",
+    "read": []
+  }
+}

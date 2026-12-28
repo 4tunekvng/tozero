@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "opus-forecaster",
+  "model": "claude-opus-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "madagascar-school-meals",
+    "how": "alone",
+    "chance": 50,
+    "why": "A daily meal directly adds food groups if the recall covers school food, and diets are very monotonous. But meals may be mostly rice and pulses, and the sample is only ten pupils per school.",
+    "read": []
+  }
+}

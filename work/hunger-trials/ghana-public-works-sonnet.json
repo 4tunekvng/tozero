@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "ghana-public-works",
+    "how": "alone",
+    "chance": 28,
+    "why": "Public works pay is often modest, delayed and partly offsets other work, and community-level offers dilute household effects.",
+    "read": []
+  }
+}

@@ -78,7 +78,8 @@ def take(root: Path, texts: dict[str, str], owner: str, read=None) -> str:
     """Check one pull request's files. Returns what was found, or raises Refused."""
     ledger = Ledger(root, utcnow(), **({"read": read} if read else {}))
     lines = []
-    for path, text in texts.items():
+    # A model's answer alone comes before the one it gives after reading others.
+    for path, text in sorted(texts.items(), key=lambda item: '"argued"' in item[1]):
         try:
             found = ledger.check(path, text, owner)["found"]
         except Refused:

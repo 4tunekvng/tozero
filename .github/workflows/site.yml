@@ -14,7 +14,7 @@ jobs:
     environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: main}
+        with: {ref: main, fetch-depth: 0}  # the history shows when each forecast was made
       - uses: astral-sh/setup-uv@v5
       - run: uv run zero board --talk --out site/board.json
         env: {GITHUB_TOKEN: "${{ github.token }}"}
