@@ -427,14 +427,51 @@ def test_backing_does_not_carry_over_to_new_words(root):
     save(root, "work/end-hunger/prof-meals.json", view())
     save(root, "work/end-hunger/case-meals.json", CASE)
     new = json.loads(bet(ask="Hand out one biscuit a week in the richest countries."))["body"]
-    revise(expert_ledger(root), "end-hunger/meals", new, "Someone had a worse idea than before.")
+    revise(expert_ledger(root), "end-hunger/meals", new, "Someone had a worse idea than before.", "ada")
     agree(root, "meals")
     made = expert_ledger(root)
     assert made.status(("end-hunger", "meals")) == "confirmed"
     assert not made.backed(("end-hunger", "meals"))
     past = made.history["end-hunger/meals"]
-    assert [w["kind"] for w in past["set_aside"]] == ["expert", "case"]
+    assert {w["kind"] for w in past["set_aside"]} == {"expert", "case"}
     assert {c["model"] for c in past["challenges"]} == {"m"}
+
+
+def test_nothing_that_stood_on_the_old_words_counts_for_the_new(root):
+    standing(root)
+    save(root, "work/end-hunger/report.json", result())
+    agree(root, "report", grades=None)
+    save(root, "work/end-hunger/plan.json", sent("answer", {"text": ANSWER, "uses": ["meals", "cash"]}))
+    agree(root, "plan", url=None, quote=None, grades=None)
+    assert hunger_bets(root)["meals"]["leverage"]["outcome"] == 1
+    new = json.loads(bet(ask="Hand out one biscuit a week in the richest countries."))["body"]
+    revise(ledger(root), "end-hunger/meals", new, "Someone had a worse idea than before.", "ada")
+    agree(root, "meals")
+    assert hunger_bets(root)["meals"]["leverage"]["outcome"] == 0
+    assert [p["answer"] for p in board(ledger(root))["problems"] if p["id"] == "end-hunger"] == [None]
+    # A later piece that takes a freed name starts unread.
+    save(root, "work/end-hunger/report.json", bet(by="eve", do="Give every school a kitchen garden"))
+    assert ledger(root).status(("end-hunger", "report")) == "checked"
+
+
+def test_whoever_rewrote_a_bet_cannot_review_it(root):
+    save(root, BET, bet())
+    new = json.loads(bet(ask="Put it in next year's budget for the five poorest districts."))["body"]
+    revise(ledger(root), "end-hunger/meals", new, "It asked for more than one ministry could pay.", "bo")
+    with pytest.raises(Refused, match="your own work"):
+        ledger(root).check(REVIEW, review())
+    assert next_task(ledger(root), "bo")["do"] != "review"
+
+
+def test_an_unsettled_attack_is_not_called_a_break(root):
+    save(root, BET, bet())
+    save(root, "reviews/end-hunger/meals/eve.json", review("eve", verdict="breaks"))
+    new = json.loads(bet(ask="Put it in next year's budget for the five poorest districts."))["body"]
+    with pytest.raises(Refused, match="only accept"):
+        revise(ledger(root), "end-hunger/meals", new, "It asked for more than we could pay.", "ada", ["bo"])
+    revise(ledger(root), "end-hunger/meals", new, "It asked for more than we could pay.", "ada")
+    old = hunger_bets(root)["meals"]["history"]["challenges"][0]
+    assert not old["settled"] and old["findings"][0]["weight"] == "serious"
 
 
 def test_a_changed_bet_keeps_its_past(root):
@@ -444,15 +481,15 @@ def test_a_changed_bet_keeps_its_past(root):
     save(root, REVIEW, review(verdict="breaks"))
     new = json.loads(bet(ask="Put it in next year's budget for the five poorest districts."))["body"]
     with pytest.raises(Refused, match="nothing changed"):
-        revise(ledger(root), "end-hunger/meals", json.loads(bet())["body"], "It reached too few of them.")
-    revise(ledger(root), "end-hunger/meals", new, "It asked for more than one ministry could pay.")
+        revise(ledger(root), "end-hunger/meals", json.loads(bet())["body"], "It reached too few of them.", "ada")
+    revise(ledger(root), "end-hunger/meals", new, "It asked for more than one ministry could pay.", "ada", ["BO"])
     item = hunger_bets(root)["meals"]
     assert item["body"] == new and item["reviews"] == [] and item["status"] == "checked"
     past = item["history"]
     assert "ten poorest" in past["versions"][0]["body"]["ask"] and past["versions"][0]["score"] == 12
     assert past["challenges"][0]["findings"][0]["weight"] == "broke it"
     revise(ledger(root), "end-hunger/meals", {**new, "test": "Run it in two places for one year."},
-           "The test was too large to be cheap.")
+           "The test was too large to be cheap.", "ada")
     past = hunger_bets(root)["meals"]["history"]
     assert past["versions"][1]["why"] == "It asked for more than one ministry could pay."
 
@@ -461,13 +498,15 @@ def test_questions_are_tied_to_their_point_and_can_be_hidden():
     def issue(title, labels=(), kind="User", **more):
         return {"title": title, "labels": [{"name": n} for n in labels], "comments": 2,
                 "user": {"login": "kim", "type": kind}, "created_at": "2027-01-01T00:00:00Z",
-                "html_url": "https://github.com/x/1", "state": "open", **more}
+                "html_url": "https://github.com/x/1", "state": "open", "body": None, **more}
 
     every = [issue("[end-hunger/meals/ask] Who pays for the cooks?"), issue("Typo in the README"),
              issue("[end-hunger/meals] Buy my coin", ["hide"]), issue("[end-hunger] x", kind="Bot"),
              issue("[end-hunger] Not a question", pull_request={})]
     every.append({**issue("[end-hunger/cash] From a deleted account"), "user": None})
+    every.append(issue("[end-hunger/school/ask]", body="> The point\n\nWho cooks?"))
     found = talk(None, lambda api, path: every)
+    assert found.pop("end-hunger/school/ask")[0]["title"] == "Who cooks?"
     assert found.pop("end-hunger/cash")[0]["by"] == "ghost"
     assert list(found) == ["end-hunger/meals/ask"]
     assert found["end-hunger/meals/ask"][0]["title"] == "Who pays for the cooks?"

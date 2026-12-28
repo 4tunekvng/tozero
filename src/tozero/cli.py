@@ -30,6 +30,9 @@ def main() -> None:
     r.add_argument("bet", help="such as end-hunger/fortify-staple-foods")
     r.add_argument("new", type=Path, help="a file with the bet's new body")
     r.add_argument("--why", required=True, help="what was wrong with the last version")
+    r.add_argument("--as", dest="owner", required=True, help="the GitHub username that answers for it")
+    r.add_argument("--accept", nargs="*", default=[], metavar="OWNER",
+                   help="owners whose attack you agree broke the last version")
     args = parser.parse_args()
     ledger = Ledger(args.root, utcnow())
 
@@ -39,7 +42,8 @@ def main() -> None:
         said = talk(api, pages) if args.talk else {}
         args.out.write_text(json.dumps(board(ledger, said), ensure_ascii=False, indent=0), "utf-8")
     elif args.command == "revise":
-        revise(ledger, args.bet, json.loads(args.new.read_text("utf-8")), args.why)
+        revise(ledger, args.bet, json.loads(args.new.read_text("utf-8")), args.why,
+               args.owner, args.accept)
     else:
         failed = False
         for name in args.files:

@@ -165,7 +165,7 @@ def next_task(ledger: Ledger, owner: str, goal: int | None = None) -> dict:
 
     waiting = [k for k, w in here.items() if w["kind"] != "expert"
                and ledger.status(k) in ("checked", "disputed")
-               and w["by"].casefold() != me
+               and me not in ledger.authors(k)
                and all(r["by"].casefold() != me for r in ledger.reviews.get(k, ()))]
     if waiting:
         key = min(waiting, key=lambda k: (here[k]["kind"] != "answer", order(*k)))
