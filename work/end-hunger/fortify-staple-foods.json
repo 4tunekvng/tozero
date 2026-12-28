@@ -9,7 +9,7 @@
     "ask": "Enforce the rule already on the books: test every large mill, publish the results mill by mill, and set fines above the cost of complying.",
     "gap": "Most countries have a rule, but testing is the weak part. In shops in Dakar and Thiès, Senegal, 26.8% of flour samples and 44.6% of oil had nothing added. Millers bear the cost, and buyers cannot see what is missing.",
     "test": "In one country, publish results by name for half the large mills and not for the other half, then test shop samples again after six months.",
-    "fails_when": "People eat what they grow or mill in the village, fines cost less than complying, or vitamins fade in storage. It treats missing vitamins, not missing calories, and the anaemia result is uncertain.",
+    "fails_when": "Vitamins in flour are proven better than the push to make mills comply. In Bangladesh, more inspections did not go with better compliance. Village milling is missed, and the anaemia result is uncertain. It treats missing vitamins, not missing calories.",
     "angle": "rule",
     "evidence": [
       {
@@ -19,8 +19,8 @@
       },
       {
         "shows": "cost",
-        "url": "https://www.gainhealth.org/blogs/doubling-down-food-fortification-fortify-future",
-        "quote": "The incremental cost per person per year is low, ranging from as USD.05 for iodised salt to USD.12 for wheat and maize fortified with iron and folic acid"
+        "url": "https://www.gainhealth.org/news-releases/food-fortification-prevents-7-billion-nutrient-gaps-annually-could-triple-its-impact",
+        "quote": "Improving compliance with existing standards to 90% would prevent an additional 6.1 billion nutrient gaps at a cost of $0.23 per person annually"
       },
       {
         "shows": "limit",
@@ -35,7 +35,7 @@
     ],
     "grades": {
       "reach": 3,
-      "proof": 3,
+      "proof": 2,
       "cost": 3,
       "ready": 2
     }
