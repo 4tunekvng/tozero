@@ -13,7 +13,7 @@ import json
 import re
 import subprocess
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from functools import cached_property
 from pathlib import Path
 
@@ -47,6 +47,13 @@ def parse(text: str) -> dict:
     if not isinstance(data, dict):
         raise Refused("the file must hold one JSON object")
     return data
+
+
+def is_day(text) -> bool:
+    try:
+        return date.fromisoformat(text).isoformat() == text
+    except (TypeError, ValueError):
+        return False
 
 
 def signed(data: dict, owner: str | None) -> None:
@@ -111,18 +118,19 @@ class Ledger:
         for name, t in found.items():
             if (r := t["result"]) and not (
                     type(r.get("yes")) is bool and str(r.get("url")).startswith("https://")
-                    and re.fullmatch(r"20\d\d-\d\d-\d\d", str(r.get("published")))):
+                    and is_day(r.get("published"))):
                 raise ValueError(f"{name}: a result needs `yes`, `url` and the day it was `published`")
         return found
 
     @cached_property
     def arrived(self) -> dict[tuple[str, str], str]:
-        """The UTC day each piece of work was last committed, by GitHub's clock once it is merged.
+        """The UTC day each piece of work last changed on this branch, by the commit's clock.
 
-        A shallow copy of the repository makes old work look new, never the other way round.
+        That clock is GitHub's when GitHub merges, as intake does. A shallow copy of the repository makes old work look new, never the other way round.
         """
         log = subprocess.run(
-            ["git", "-C", str(self.root), "log", "--diff-filter=AM", "--no-renames", "--relative",
+            ["git", "-C", str(self.root), "log", "--first-parent", "-m", "--diff-filter=AM",
+             "--no-renames", "--relative",
              "--format=@%ct", "--name-only", "--", "work"],
             capture_output=True, text=True, check=True).stdout
         found, day = {}, ""
@@ -265,7 +273,7 @@ class Ledger:
     @staticmethod
     def maker(call: dict) -> tuple[str, str]:
         """One model run by one owner."""
-        return call["by"].casefold(), call["model"].casefold()
+        return call["by"].casefold(), re.sub(r"[\W_]+", "", call["model"]).casefold()
 
     def _check_maker(self, problem: str, data: dict) -> None:
         """A model answers alone first, then reads what at least two others said alone."""
@@ -278,7 +286,7 @@ class Ledger:
             if not any(self.maker(w) == me and w["body"]["how"] == "alone"
                        and w["body"]["trial"] == body["trial"] for w in calls.values()):
                 raise Refused("send this model's call made alone on this trial first")
-            if len({self.maker(calls[r]) for r in body["read"]} - {me}) < 2:
+            if len({self.maker(calls[r])[1] for r in body["read"]} - {me[1]}) < 2:
                 raise Refused("`read` needs calls from two or more other models")
 
     @staticmethod

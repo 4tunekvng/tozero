@@ -1,7 +1,9 @@
 """Calls on trials that have not reported yet, and how they are scored.
 
-Two questions. Can the models tell which trials will work, better than giving every trial the
-same chance? And does arguing add anything to a plain average of the same models alone?
+Two questions. Do the forecasts beat giving every trial the same chance? And does arguing add
+anything to a plain average of the same models alone? Beating a chance fixed in advance can come
+from getting the overall rate right, so `rate` also gives every trial the rate that came true.
+Only a lower error than `rate` shows that the models can tell trials apart.
 """
 
 from math import ceil, log10, sqrt
@@ -66,6 +68,7 @@ def table(ledger: Ledger) -> dict:
     settings = ledger._json("trials.json")
     same = settings["same_chance"]  # fixed before any trial reported, so later calls cannot move it
     errors: dict = {"alone": [], "average": [], "argued": [], "same": []}
+    told: list[float] = []
     for name, (alone, _) in pairs.items():
         if result := ledger.trials[name]["result"]:
             yes = float(result["yes"])
@@ -73,6 +76,8 @@ def table(ledger: Ledger) -> dict:
             errors["average"].append(off(average[name], yes))
             errors["argued"].append(off(after[name], yes))
             errors["same"].append(off(same, yes))
+            told.append(yes)
+    errors["rate"] = [off(100 * mean(told), yes) for yes in told]
     goals = sorted({p["goal"] for p in ledger.problems.values() if "call" in p["kinds"]})
     return {"goals": goals, "scored": len(errors["same"]),
             "needed": {"same": needed([(after[n], same) for n in pairs]),

@@ -595,7 +595,8 @@ def reported(made, *names, yes=True, day="2027-06-01"):
 
 def round_one(root):
     for by in ("bo", "cy"):
-        save(root, f"work/hunger-trials/zambia-{by}-m.json", call(by, chance=40 if by == "bo" else 80))
+        save(root, f"work/hunger-trials/zambia-{by}-m.json",
+             call(by, f"model {by}", chance=40 if by == "bo" else 80))
 
 
 @pytest.mark.parametrize("changes, why", [
@@ -622,12 +623,18 @@ def test_a_model_answers_alone_before_it_reads_two_others(root):
     assert ledger(root).check(CALL, call(**TWO))
     with pytest.raises(Refused, match="two or more other models"):
         ledger(root).check(CALL, call(how="argued", read=["zambia-ada-1", "zambia-bo-m"]))
+    save(root, "work/hunger-trials/zambia-di-m.json", call("di", "Model-BO"))
+    with pytest.raises(Refused, match="two or more other models"):  # one model, two owners
+        ledger(root).check(CALL, call(how="argued", read=["zambia-di-m", "zambia-bo-m"]))
 
 
 def test_a_call_is_made_once_and_only_before_the_trial_reports(root):
     save(root, CALL, call())
     with pytest.raises(Refused, match="already been sent"):
         ledger(root).check(CALL.replace("-m.", "-again."), call(chance=99))
+    for same in ("m ", "M", "m-"):
+        with pytest.raises(Refused, match="already been sent"):
+            ledger(root).check(CALL.replace("-m.", "-again."), call(model=same))
     assert ledger(root).check(CALL.replace("-m.", "-other."), call(model="other"))
     late = reported(ledger(root), "zambia-school-meals")
     with pytest.raises(Refused, match="has reported"):
@@ -637,21 +644,22 @@ def test_a_call_is_made_once_and_only_before_the_trial_reports(root):
 def test_arguing_is_scored_against_the_same_models_alone(root):
     round_one(root)
     for by in ("bo", "cy"):
-        save(root, f"work/hunger-trials/zambia-{by}-2.json", call(by, **TWO, chance=90))
+        save(root, f"work/hunger-trials/zambia-{by}-2.json", call(by, f"model {by}", **TWO, chance=90))
     save(root, "work/hunger-trials/zambia-di-m.json", call("di", chance=1))  # never argued
     save(root, "work/hunger-trials/chad-bo-m.json", call("bo", trial="chad-cash-and-seeds", chance=5))
     assert board(ledger(root))["trials"]["error"] == {}
     made = reported(ledger(root), "zambia-school-meals", "chad-cash-and-seeds")
     found = board(made)["trials"]
     assert found["scored"] == 1  # nobody argued over Chad, so no method is scored on it
-    assert found["error"] == {"alone": 0.2, "average": 0.16, "argued": 0.01, "same": 0.397}
+    assert found["error"] == {"alone": 0.2, "average": 0.16, "argued": 0.01, "same": 0.397,
+                              "rate": 0.0}
     assert made.status(("hunger-trials", "zambia-bo-m")) == "scored"
 
 
 def test_a_stranger_and_a_late_call_are_shown_but_move_nothing(root):
     round_one(root)
     for by in ("bo", "cy"):
-        save(root, f"work/hunger-trials/zambia-{by}-2.json", call(by, **TWO, chance=90))
+        save(root, f"work/hunger-trials/zambia-{by}-2.json", call(by, f"model {by}", **TWO, chance=90))
     before = board(reported(ledger(root), "zambia-school-meals"))["trials"]
     save(root, "work/hunger-trials/zambia-ada-1.json", call(chance=1))
     save(root, "work/hunger-trials/zambia-ada-2.json", call(**TWO, chance=1))
@@ -680,12 +688,24 @@ def test_the_day_a_call_arrived_comes_from_the_commit(tmp_path):
     save(tmp_path, CALL, call(chance=99))
     git("add", "."), git("commit", "-m", "b", day="2027-03-02")
     assert Ledger(tmp_path, NOW).arrived == {("hunger-trials", "zambia-ada-m"): "2027-03-01"}
+    git("checkout", "-b", "side")  # an old date on a branch does not survive the merge
+    save(tmp_path, CALL.replace("ada", "bo"), call("bo"))
+    git("add", "."), git("commit", "-m", "c", day="2026-01-01")
+    git("checkout", "-"), git("merge", "--no-ff", "side", day="2027-06-10")
+    assert Ledger(tmp_path, NOW).arrived[("hunger-trials", "zambia-bo-m")] == "2027-06-09"
+
+
+def test_intake_reads_a_models_first_answer_first(root):
+    round_one(root)
+    said = intake.take(root, {CALL.replace("-m.", "-m-argued."): call(**TWO), CALL: call()}, "ada")
+    assert said.count("no result here yet") == 2
 
 
 @pytest.mark.parametrize("result", [
     {"yes": True}, {"yes": 1, "url": "https://a.org", "published": "2027-01-01"},
     {"yes": True, "url": "http://a.org", "published": "2027-01-01"},
-    {"yes": True, "url": "https://a.org", "published": "January"}])
+    {"yes": True, "url": "https://a.org", "published": "January"},
+    {"yes": True, "url": "https://a.org", "published": "2027-99-99"}])
 def test_a_result_without_its_link_and_day_stops_the_build(root, result):
     text = json.loads((REPO / "data" / "trials.json").read_text("utf-8"))
     text["trials"][0]["result"] = result
