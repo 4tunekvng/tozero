@@ -1,10 +1,11 @@
 name: site
 # A merge made by the intake does not start other workflows, so this also runs after it.
 on:
+  issues: {types: [opened, edited, deleted, closed, reopened, labeled, unlabeled]}
   push: {branches: [main]}
   workflow_run: {workflows: [intake], types: [completed]}
   workflow_dispatch:
-permissions: {contents: read, pages: write, id-token: write}
+permissions: {contents: read, issues: read, pages: write, id-token: write}
 concurrency: {group: site, cancel-in-progress: true}
 jobs:
   site:
@@ -15,7 +16,8 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: main}
       - uses: astral-sh/setup-uv@v5
-      - run: uv run zero board --out site/board.json
+      - run: uv run zero board --talk --out site/board.json
+        env: {GITHUB_TOKEN: "${{ github.token }}"}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}

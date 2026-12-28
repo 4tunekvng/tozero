@@ -14,6 +14,8 @@ from . import deaths
 from .sources import Refused, host, numbers, read_page, tidy, written_numbers
 
 GRADES = {
+    "aim": "does it move the big number itself: 3 shown to cut it, 2 shown to give the same people "
+           "more food, income, safety or schooling, 1 helps in another way or is not shown",
     "reach": "people who would get it: 3 over 100 million, 2 over 10 million, 1 fewer",
     "proof": "3 several trials or a review of them, 2 one trial or measured at scale, 1 a model",
     "cost": "a person a year: 3 under $10 or no more than now, 2 under $100, 1 more or unknown",
@@ -64,7 +66,7 @@ def words(text: str, name: str, low: int, high: int) -> None:
 
 
 def grades(data: dict) -> None:
-    """Four grades of 1 to 3. Their product, up to 81, is a bet's leverage."""
+    """Five grades of 1 to 3. Their product, up to 243, is a bet's leverage."""
     need(data, **dict.fromkeys(GRADES, int))
     for name, value in data.items():
         if value not in (1, 2, 3):

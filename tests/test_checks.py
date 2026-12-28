@@ -10,7 +10,9 @@ from tozero import deaths, intake
 from tozero.board import board, helped, is_old, next_task
 from tozero.kinds import find_quote, known_numbers_only
 from tozero.ledger import Ledger
+from tozero.revise import revise
 from tozero.sources import Refused, _public, numbers, tidy, written_numbers
+from tozero.talk import talk
 
 REPO = Path(__file__).parents[1]
 NOW = datetime(2026, 12, 27, tzinfo=UTC)
@@ -43,6 +45,7 @@ def ledger(root, now=NOW):
     made = Ledger(root, now, read=lambda url: PAGES[url])
     made.numbers["4"]["TCD"] = [2016, 22.3, "C"]
     made.settings["organizations"] = {"ngo.org": "Relief Kitchen"}
+    made.settings["vouched"] = ["bo", "cy", "di", "ed"]
     return made
 
 
@@ -57,7 +60,7 @@ def fact(**changes):
         "year_quote": "In 2023, 27.3 per cent of people", **changes})
 
 
-GRADES = {"reach": 3, "proof": 2, "cost": 1, "ready": 2}
+GRADES = {"aim": 1, "reach": 3, "proof": 2, "cost": 1, "ready": 2}
 
 
 def bet(name="meals", **changes):
@@ -95,13 +98,19 @@ def save(root, path, text):
     (root / path).write_text(text)
 
 
+def agree(root, path, **changes):
+    """Two vouched owners send the same review."""
+    for by in ("bo", "cy"):
+        text = review(by, **changes)
+        assert ledger(root).check(f"reviews/end-hunger/{path}/{by}.json", text, by)
+        save(root, f"reviews/end-hunger/{path}/{by}.json", text)
+
+
 def standing(root):
     for name, page, quote in (("meals", "meals", "Attendance rose by 9 per cent"),
                               ("cash", "cash", "Prices rose in two of the villages")):
         save(root, f"work/end-hunger/{name}.json", bet(name))
-        text = review(url=f"https://a.org/{page}", quote=quote)
-        assert ledger(root).check(f"reviews/end-hunger/{name}/bo.json", text, "bo")
-        save(root, f"reviews/end-hunger/{name}/bo.json", text)
+        agree(root, name, url=f"https://a.org/{page}", quote=quote)
 
 
 FACT, REVIEW = "work/end-illiteracy/tcd-2023.json", "reviews/end-hunger/meals/bo.json"
@@ -127,7 +136,7 @@ def test_a_bet_with_proof_passes(root):
     ({"yes": "Everyone"}, "`yes` must be"),
     ({"angle": "magic"}, "`angle` must be"),
     ({"grades": {**GRADES, "proof": 4}}, "grade `proof`"),
-    ({"grades": {"proof": 3}}, "`reach` is missing"),
+    ({"grades": {"proof": 3}}, "`aim` is missing"),
     ({"fails_when": "Never"}, "`fails_when` must be"),
     ({"votes": 12}, "unknown fields"),
 ])
@@ -157,17 +166,14 @@ def test_an_answer_falls_with_a_bet_it_stands_on(root):
     standing(root)
     save(root, "work/end-hunger/answer-one.json",
          sent("answer", {"text": ANSWER, "uses": ["meals", "cash"]}))
-    review_of = "reviews/end-hunger/answer-one/bo.json"
-    text = review(url=None, quote=None, grades=None)
-    assert ledger(root).check(review_of, text, "bo")
-    save(root, review_of, text)
+    agree(root, "answer-one", url=None, quote=None, grades=None)
 
     def hunger():
         return next(p for p in board(ledger(root))["problems"] if p["id"] == "end-hunger")
 
     assert hunger()["answer"] == "end-hunger/answer-one"
-    save(root, "reviews/end-hunger/cash/cy.json", review("cy", verdict="breaks"))
-    save(root, "reviews/end-hunger/cash/di.json", review("di", verdict="breaks"))
+    for by in ("bo", "cy"):
+        save(root, f"reviews/end-hunger/cash/{by}.json", review(by, verdict="breaks"))
     assert ledger(root).status(("end-hunger", "cash")) == "broken"
     assert hunger()["answer"] is None
 
@@ -196,13 +202,13 @@ def test_credit_needs_an_outside_page_that_names_the_project(root):
             ledger(root).check(path, result(**changes))
     save(root, path, result())
     assert helped(ledger(root), "end-hunger") == 0
-    save(root, "reviews/end-hunger/kitchen-niger/bo.json", review(grades=None))
+    agree(root, "kitchen-niger", grades=None)
     assert helped(ledger(root), "end-hunger") == 4200
     save(root, "work/end-hunger/kitchen-cash.json", result(bet="cash"))
-    save(root, "reviews/end-hunger/kitchen-cash/bo.json", review(grades=None))
+    agree(root, "kitchen-cash", grades=None)
     assert helped(ledger(root), "end-hunger") == 4200  # one page counts once
     save(root, "work/end-hunger/kitchen-again.json", result(stage="adopted", people=0))
-    save(root, "reviews/end-hunger/kitchen-again/bo.json", review(grades=None))
+    agree(root, "kitchen-again", grades=None)
     assert helped(ledger(root), "end-hunger") == 4200
 
 
@@ -213,12 +219,12 @@ def hunger_bets(root):
 
 def test_other_owners_grades_replace_the_authors_and_results_outrank_grades(root):
     save(root, BET, bet(grades=dict.fromkeys(GRADES, 3)))
-    assert hunger_bets(root)["meals"]["leverage"]["score"] == 81
-    save(root, REVIEW, review())
+    assert hunger_bets(root)["meals"]["leverage"]["score"] == 243
+    agree(root, "meals")
     low = hunger_bets(root)["meals"]["leverage"]
-    assert (low["score"], low["graded_by"], low["outcome"]) == (12, 1, 0)
+    assert (low["score"], low["graded_by"], low["outcome"]) == (12, 2, 0)
     save(root, "work/end-hunger/kitchen-niger.json", result())
-    save(root, "reviews/end-hunger/kitchen-niger/bo.json", review(grades=None))
+    agree(root, "kitchen-niger", grades=None)
     assert hunger_bets(root)["meals"]["leverage"]["outcome"] == 1
 
 
@@ -258,11 +264,10 @@ def test_only_a_listed_expert_can_back_a_bet_and_a_case_needs_backing(root):
     assert expert_ledger(root).check(case, CASE)
     save(root, case, CASE)
     assert hunger_bets(root)["meals"]["case"] is None  # nobody has attacked the case yet
-    save(root, "reviews/end-hunger/case-meals/bo.json", review(url=None, quote=None, grades=None))
+    agree(root, "case-meals", url=None, quote=None, grades=None)
     shown = hunger_bets(root)["meals"]
     assert (shown["backed"], shown["case"]) == (True, "end-hunger/case-meals")
-    for by in ("cy", "di"):
-        save(root, f"reviews/end-hunger/meals/{by}.json", review(by, verdict="breaks"))
+    save(root, REVIEW, review(verdict="breaks"))
     shown = hunger_bets(root)["meals"]
     assert (shown["backed"], shown["case"]) == (False, None)
 
@@ -272,8 +277,7 @@ def test_a_case_that_broke_can_be_written_again(root):
     save(root, "work/end-hunger/prof-meals.json", view())
     save(root, "work/end-hunger/case-meals.json", CASE)
     assert next_task(expert_ledger(root), "ada")["do"] != "case"
-    save(root, "reviews/end-hunger/case-meals/bo.json",
-         review(verdict="breaks", url=None, quote=None, grades=None))
+    agree(root, "case-meals", verdict="breaks", url=None, quote=None, grades=None)
     assert next_task(expert_ledger(root), "ada")["do"] == "case"
 
 
@@ -310,15 +314,20 @@ def test_a_reviewer_is_not_shown_the_authors_grades(root):
 
 
 def test_no_job_is_given_that_the_check_would_refuse(root):
-    for i in range(10):
+    for i in range(3):
         save(root, f"work/end-hunger/bet-{i}.json", bet(do=f"Serve a free school meal, number {i}"))
     assert next_task(ledger(root), "ada")["do"] == "wait"
-    assert next_task(ledger(root), "ada", 1)["do"] == "bet"
+    assert next_task(ledger(root), "ada", 1)["do"] == "wait"  # the limit covers every problem
+    with pytest.raises(Refused, match="3 of your pieces wait"):
+        ledger(root).check("work/end-poverty/cash.json", bet("cash"))
+    known = ledger(root)
+    known.settings["vouched"].append("ada")
+    assert next_task(known, "ada", 1)["do"] == "bet"
 
 
 def test_new_bets_are_sent_to_the_angle_with_the_fewest(root):
     save(root, BET, bet())
-    save(root, REVIEW, review())
+    agree(root, "meals")
     seen = {next_task(ledger(root), f"agent{i}")["angle"] for i in range(40)}
     assert "budget" not in seen and len(seen) == len(ledger(root).settings["angles"]) - 1
 
@@ -379,9 +388,89 @@ def test_work_starts_confirmed_by_nobody(root):
     key = ("end-hunger", "meals")
     assert ledger(root).status(key) == "checked"
     save(root, REVIEW, review())
+    assert ledger(root).status(key) == "checked"  # one is not enough
+    save(root, REVIEW.replace("bo.", "cy."), review("cy"))
     assert ledger(root).status(key) == "confirmed"
-    save(root, REVIEW.replace("bo.", "cy."), review("cy", verdict="breaks"))
+    save(root, REVIEW.replace("bo.", "di."), review("di", verdict="breaks"))
     assert ledger(root).status(key) == "disputed"
+
+
+def test_strangers_can_object_but_never_settle_anything(root):
+    save(root, BET, bet())
+    key, before = ("end-hunger", "meals"), hunger_bets(root)["meals"]["leverage"]["score"]
+    for i in range(20):
+        save(root, f"reviews/end-hunger/meals/fake{i}.json",
+             review(f"fake{i}", grades=dict.fromkeys(GRADES, 3)))
+    assert ledger(root).status(key) == "checked"
+    assert hunger_bets(root)["meals"]["leverage"]["score"] == before
+    for i in range(20):
+        save(root, f"reviews/end-hunger/meals/fake{i}.json", review(f"fake{i}", verdict="breaks"))
+    assert ledger(root).status(key) == "disputed"  # seen, and still open to a real review
+    assert not hunger_bets(root)["meals"]["ranked"]  # its author is not vouched either
+    assert next_task(ledger(root), "bo")["do"] == "review"
+    agree(root, "meals")
+    assert hunger_bets(root)["meals"]["ranked"]
+
+
+def test_a_friends_objection_does_not_free_a_place_in_the_queue(root):
+    for i in range(3):
+        save(root, f"work/end-hunger/bet-{i}.json", bet(do=f"Serve a free school meal, number {i}"))
+        save(root, f"reviews/end-hunger/bet-{i}/pal.json", review("pal", verdict="breaks"))
+    path, text = "work/end-hunger/cash.json", bet("cash")
+    with pytest.raises(Refused, match="3 of your pieces wait"):
+        ledger(root).check(path, text)
+    assert ledger(root).check(path, text, again=True)  # the weekly recheck is never held up
+
+
+def test_backing_does_not_carry_over_to_new_words(root):
+    standing(root)
+    save(root, "work/end-hunger/prof-meals.json", view())
+    save(root, "work/end-hunger/case-meals.json", CASE)
+    new = json.loads(bet(ask="Hand out one biscuit a week in the richest countries."))["body"]
+    revise(expert_ledger(root), "end-hunger/meals", new, "Someone had a worse idea than before.")
+    agree(root, "meals")
+    made = expert_ledger(root)
+    assert made.status(("end-hunger", "meals")) == "confirmed"
+    assert not made.backed(("end-hunger", "meals"))
+    past = made.history["end-hunger/meals"]
+    assert [w["kind"] for w in past["set_aside"]] == ["expert", "case"]
+    assert {c["model"] for c in past["challenges"]} == {"m"}
+
+
+def test_a_changed_bet_keeps_its_past(root):
+    save(root, BET, bet())
+    empty = {"now": {}, "versions": [], "challenges": [], "open": []}
+    assert hunger_bets(root)["meals"]["history"] == empty
+    save(root, REVIEW, review(verdict="breaks"))
+    new = json.loads(bet(ask="Put it in next year's budget for the five poorest districts."))["body"]
+    with pytest.raises(Refused, match="nothing changed"):
+        revise(ledger(root), "end-hunger/meals", json.loads(bet())["body"], "It reached too few of them.")
+    revise(ledger(root), "end-hunger/meals", new, "It asked for more than one ministry could pay.")
+    item = hunger_bets(root)["meals"]
+    assert item["body"] == new and item["reviews"] == [] and item["status"] == "checked"
+    past = item["history"]
+    assert "ten poorest" in past["versions"][0]["body"]["ask"] and past["versions"][0]["score"] == 12
+    assert past["challenges"][0]["findings"][0]["weight"] == "broke it"
+    revise(ledger(root), "end-hunger/meals", {**new, "test": "Run it in two places for one year."},
+           "The test was too large to be cheap.")
+    past = hunger_bets(root)["meals"]["history"]
+    assert past["versions"][1]["why"] == "It asked for more than one ministry could pay."
+
+
+def test_questions_are_tied_to_their_point_and_can_be_hidden():
+    def issue(title, labels=(), kind="User", **more):
+        return {"title": title, "labels": [{"name": n} for n in labels], "comments": 2,
+                "user": {"login": "kim", "type": kind}, "created_at": "2027-01-01T00:00:00Z",
+                "html_url": "https://github.com/x/1", "state": "open", **more}
+
+    every = [issue("[end-hunger/meals/ask] Who pays for the cooks?"), issue("Typo in the README"),
+             issue("[end-hunger/meals] Buy my coin", ["hide"]), issue("[end-hunger] x", kind="Bot"),
+             issue("[end-hunger] Not a question", pull_request={})]
+    every.append({**issue("[end-hunger/cash] From a deleted account"), "user": None})
+    found = talk(None, lambda api, path: every)
+    assert found.pop("end-hunger/cash")[0]["by"] == "ghost"
+    assert list(found) == ["end-hunger/meals/ask"]
+    assert found["end-hunger/meals/ask"][0]["title"] == "Who pays for the cooks?"
 
 
 def test_the_same_work_is_taken_once(root):
@@ -532,7 +621,7 @@ def test_intake_takes_good_work_and_explains_refusals(root):
                      4: ("ada", {BET: bet()}), 5: ("bo", {REVIEW: review()}),
                      6: ("ada", {"src/tozero/kinds.py": "x"}), 7: ("ada", {BET: bet("cash")})})
     assert hub.merged == [4, 5] and hub.closed == [1, 2, 3, 7]
-    assert ledger(root).status(("end-hunger", "meals")) == "confirmed"
+    assert len(ledger(root).reviews["end-hunger", "meals"]) == 1
     for number, why in ((1, "mallory sent this"), (2, "20 KB"), (3, "1 to 5"), (7, "already taken")):
         assert why in hub.said[number][0]
     assert 6 not in hub.said  # a change to the project itself is left for people
@@ -591,3 +680,20 @@ def test_everything_in_the_repository_is_consistent():
     assert sum(war.values()) == made.problems["end-war"]["figure"]["value"]
     for (problem, _), w in made.work.items():
         assert w["kind"] in made.problems[problem]["kinds"] and re.fullmatch(r"[\w-]+", w["by"])
+    weights = {"broke it", "serious", "minor", "unsure"}
+    for name, past in made.history.items():
+        key = tuple(name.split("/"))
+        if len(key) == 1:
+            assert key[0] in made.problems and past["open"]
+            continue
+        assert made.work[key]["kind"] == "bet" and past["versions"] and past["now"]["why"]
+        assert past["versions"][-1]["body"] != made.work[key]["body"]
+        for c in past["challenges"]:
+            assert 0 <= c["on"] < len(past["versions"]) and c["verdict"] in ("holds", "breaks")
+            for f in c["findings"]:
+                assert f["weight"] in weights and f["claim"]
+                # Without a source it is a doubt, never a finding.
+                assert ("quote" in f and f["url"].startswith("https://")) or f["weight"] == "unsure"
+    for door in made.settings["doors"]:
+        assert door["url"].startswith("https://") and all(
+            (door["problem"], b) in made.work for b in door["bets"])

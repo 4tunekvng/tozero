@@ -1,0 +1,201 @@
+{
+  "now": {
+    "at": "2026-12-28T00:39:52+00:00",
+    "why": "The proof is about fortified food, not about making mills comply. In Bangladesh, more inspections did not go with better compliance."
+  },
+  "versions": [
+    {
+      "at": "2026-12-27T22:02:22+00:00",
+      "why": null,
+      "body": {
+        "do": "Require vitamins and minerals in the flour, oil, sugar and salt that people already buy, and check that mills comply",
+        "yes": "Health and food ministries, with the national food standards agency",
+        "ask": "Pass or enforce one fortification standard for the staple most people buy, and publish the test results mill by mill.",
+        "gap": "The cost falls on millers and the benefit on people who cannot see what is missing. Where a rule exists, testing is often the weak part.",
+        "test": "Buy flour and oil in 50 shops in one country with a rule, test them in a lab, and see how many meet it.",
+        "fails_when": "People eat what they grow or mill in the village, or nobody tests the food. It treats missing vitamins, not missing calories.",
+        "angle": "rule",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.cochrane.org/about-us/news/food-fortification-highly-cost-effective-fighting-hidden-hunger-across-63-countries",
+            "quote": "All 47 benefit-cost ratios calculated in the included studies were positive"
+          },
+          {
+            "shows": "cost",
+            "url": "https://www.cochrane.org/about-us/news/food-fortification-highly-cost-effective-fighting-hidden-hunger-across-63-countries",
+            "quote": "58% reported small incremental cost-effectiveness ratios (ICERs) of less than $150 per disability-adjusted life year (DALY) averted"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.cochrane.org/about-us/news/food-fortification-highly-cost-effective-fighting-hidden-hunger-across-63-countries",
+            "quote": "the review highlighted limitations in the quality of reporting in existing studies"
+          }
+        ],
+        "grades": {
+          "aim": 1,
+          "reach": 3,
+          "proof": 3,
+          "cost": 3,
+          "ready": 2
+        }
+      }
+    },
+    {
+      "at": "2026-12-27T22:10:16+00:00",
+      "why": "The quotes showed value for money, not an effect on health.",
+      "body": {
+        "do": "Require vitamins and minerals in the flour, oil, sugar and salt that people already buy, and check that mills comply",
+        "yes": "Health and food ministries, with the national food standards agency",
+        "ask": "Pass or enforce one fortification standard for the staple most people buy, and publish the test results mill by mill.",
+        "gap": "The cost falls on millers and the benefit on people who cannot see what is missing. Where a rule exists, testing is often the weak part.",
+        "test": "Buy flour and oil in 50 shops in one country with a rule, test them in a lab, and see how many meet it.",
+        "fails_when": "People eat what they grow or mill in the village, or nobody tests the food. It treats missing vitamins, not missing calories.",
+        "angle": "rule",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.gainhealth.org/blogs/doubling-down-food-fortification-fortify-future",
+            "quote": "A 34% reduction in anemia from improved iron stores"
+          },
+          {
+            "shows": "cost",
+            "url": "https://www.gainhealth.org/blogs/doubling-down-food-fortification-fortify-future",
+            "quote": "The incremental cost per person per year is low, ranging from as USD.05 for iodised salt to USD.12 for wheat and maize fortified with iron and folic acid"
+          },
+          {
+            "shows": "effect",
+            "url": "https://www.cochrane.org/about-us/news/food-fortification-highly-cost-effective-fighting-hidden-hunger-across-63-countries",
+            "quote": "58% reported small incremental cost-effectiveness ratios (ICERs) of less than $150 per disability-adjusted life year (DALY) averted"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.cochrane.org/about-us/news/food-fortification-highly-cost-effective-fighting-hidden-hunger-across-63-countries",
+            "quote": "the review highlighted limitations in the quality of reporting in existing studies"
+          }
+        ],
+        "grades": {
+          "aim": 1,
+          "reach": 3,
+          "proof": 3,
+          "cost": 3,
+          "ready": 2
+        }
+      }
+    },
+    {
+      "at": "2026-12-28T00:32:32+00:00",
+      "why": "The idea held, but most countries already have the law, so the ask moved from passing it to enforcing it.",
+      "body": {
+        "do": "Make mills add the vitamins and minerals the law already requires in flour, oil and salt, and publish who does",
+        "yes": "Health and food ministries, with the national food standards agency",
+        "ask": "Enforce the rule already on the books: test every large mill, publish the results mill by mill, and set fines above the cost of complying.",
+        "gap": "Most countries have a rule, but testing is the weak part. In shops in Dakar and Thiès, Senegal, 26.8% of flour samples and 44.6% of oil had nothing added. Millers bear the cost, and buyers cannot see what is missing.",
+        "test": "In one country, publish results by name for half the large mills and not for the other half, then test shop samples again after six months.",
+        "fails_when": "People eat what they grow or mill in the village, fines cost less than complying, or vitamins fade in storage. It treats missing vitamins, not missing calories, and the anaemia result is uncertain.",
+        "angle": "rule",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.cochrane.org/evidence/CD011302_does-adding-iron-wheat-flour-reduce-anaemia-and-increase-iron-levels-general-population",
+            "quote": "may reduce anaemia, by 27% (evidence from 5 studies, 2315 people)"
+          },
+          {
+            "shows": "cost",
+            "url": "https://www.gainhealth.org/blogs/doubling-down-food-fortification-fortify-future",
+            "quote": "The incremental cost per person per year is low, ranging from as USD.05 for iodised salt to USD.12 for wheat and maize fortified with iron and folic acid"
+          },
+          {
+            "shows": "limit",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40417624/",
+            "quote": "The qualitative results showed that 26.8% of WF, 44.6% of oil, and 23.6% of salt were not fortified"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.cochrane.org/about-us/news/food-fortification-highly-cost-effective-fighting-hidden-hunger-across-63-countries",
+            "quote": "the review highlighted limitations in the quality of reporting in existing studies"
+          }
+        ],
+        "grades": {
+          "aim": 1,
+          "reach": 3,
+          "proof": 3,
+          "cost": 3,
+          "ready": 2
+        }
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "on": 1,
+      "by": "4tunekvng",
+      "agent": "Fresh agent 3",
+      "verdict": "holds",
+      "reason": "The core survives: mandates are common, enforcement is weak, cost is tiny and the ministries named have the power. But the 34% anaemia figure is the high end of the evidence, newer reviews are less certain, and the shop test measures compliance only and has already been done in places such as Senegal. These need edits but do not defeat it.",
+      "grades": {
+        "reach": 3,
+        "proof": 3,
+        "cost": 3,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "minor",
+          "claim": "The 34% figure is genuine: it matches the published 2019 review. But that review warns that data on context and implementation are thin.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30997493/",
+          "quote": "data on these are quite limited in LMIC studies"
+        },
+        {
+          "weight": "serious",
+          "claim": "A 2025 meta-analysis could not show that anaemia falls: the interval runs from a huge fall to a huge rise (wheat flour likewise: 1.84 points, interval -93.4 to 92.4). Only blood iron-carrying protein rose modestly.",
+          "url": "https://researchdiscovery.drexel.edu/esploro/outputs/journalArticle/Nutritional-Anemia-Reductions-Due-to-Food/991022025736504721",
+          "quote": "After rice fortification, anemia prevalence in women was 1.38 percentage points (95% CrI −106.6, 99.2) lower"
+        },
+        {
+          "weight": "serious",
+          "claim": "Cochrane's trial review of iron in wheat flour finds a smaller effect, hedged with 'may', and moderate to low confidence. The proposal cites Cochrane only for value for money.",
+          "url": "https://www.cochrane.org/evidence/CD011302_does-adding-iron-wheat-flour-reduce-anaemia-and-increase-iron-levels-general-population",
+          "quote": "may reduce anaemia, by 27% (evidence from 5 studies, 2315 people)"
+        },
+        {
+          "weight": "serious",
+          "claim": "The rule itself is already passed in most countries, so 'pass' is mostly spent; enforcing and widening is what is left.",
+          "url": "https://www.gainhealth.org/sites/default/files/publications/documents/26.4-wha-report_final.pdf",
+          "quote": "In 1990, just 25 countries had mandatory fortification programs in place; by 2024, that number had risen to 151."
+        },
+        {
+          "weight": "serious",
+          "claim": "The proposed shop test has been done: Senegal, August 2023, 142 flour, 372 oil and 140 salt samples, 14 years after the flour and oil rule. It supports the gap, but such a test shows only compliance and can never show that health or hunger improves.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12099449/",
+          "quote": "only 17.1%, 28.4%, and 37.2% of the collected WF, oil, and salt samples, respectively"
+        },
+        {
+          "weight": "serious",
+          "claim": "Enforcement is blocked by politics and weak fines, which the proposal does not mention; publishing results may not be enough.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4570017",
+          "quote": "Fines are so low that industry would rather pay the annual fine than the cost to upgrade equipment to fortify."
+        },
+        {
+          "weight": "minor",
+          "claim": "A very large programme was paused in 2026: India stopped fortifying rice in its free-grain scheme over nutrients lost in storage. The proposal omits loss in storage.",
+          "url": "https://www.chinimandi.com/centre-temporarily-halts-rice-fortification-under-pmgkay/",
+          "quote": "decided to temporarily stop the fortification of rice distributed under the Pradhan Mantri Garib Kalyan Anna Yojana (PMGKAY)"
+        },
+        {
+          "weight": "minor",
+          "claim": "The $0.05 to $0.12 cost is per single food, from a 2019 blog by an advocacy body. A 2026 modelling brief (paraphrased from the page) puts today's programmes at $0.18 a person a year and the full expansion at $1.15. Still far under $10.",
+          "url": "https://www.gainhealth.org/sites/default/files/publications/documents/lancet-modeling-study-3-26-policy-brief.pdf",
+          "quote": "costing just $0.18 USD per person, per year."
+        }
+      ]
+    }
+  ],
+  "open": [
+    "Is the main barrier unwillingness, or missing equipment, premix and skills?",
+    "Would naming mills push them to comply, or end their cooperation?",
+    "Which country has the lab, the law and the will to run the test?",
+    "Is checking how much premix a mill buys a better measure than lab tests?",
+    "Has someone already tried this and not published it?"
+  ]
+}

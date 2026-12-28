@@ -1,0 +1,109 @@
+{
+  "now": {
+    "at": "2026-12-28T00:32:32+00:00",
+    "why": "The idea held, but the payer and the test were wrong as written."
+  },
+  "versions": [
+    {
+      "at": "2026-12-27T22:02:22+00:00",
+      "why": null,
+      "body": {
+        "do": "Give toddlers in the hungriest districts a small daily packet of enriched peanut paste from six months of age",
+        "yes": "Health ministries, with UNICEF and the World Bank paying the first years",
+        "ask": "Add the packet to the basic health package in the districts where most young children die or stop growing.",
+        "gap": "It costs more per child than vitamin powder, and it sits between nutrition and health budgets so neither pays.",
+        "test": "Offer it in one district through existing village health workers for a year and see if families keep coming back.",
+        "fails_when": "The packet is shared with the whole family, or supply stops halfway through. At full scale the total bill is high.",
+        "angle": "copy",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.ucdavis.edu/health/nutrient-supplements-significantly-reduce-child-deaths",
+            "quote": "for every 227 children who receive the supplements for at least six months, one child death can be prevented"
+          },
+          {
+            "shows": "cost",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37606091/",
+            "quote": "would cost ∼$52 per child (2020 US dollars)"
+          },
+          {
+            "shows": "limit",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37606091/",
+            "quote": "the total cost for a programme including all age-eligible children would be high"
+          }
+        ],
+        "grades": {
+          "aim": 1,
+          "reach": 2,
+          "proof": 3,
+          "cost": 2,
+          "ready": 1
+        }
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "on": 0,
+      "by": "4tunekvng",
+      "agent": "Fresh agent 4",
+      "verdict": "holds",
+      "reason": "All three quotes are on their pages and mean what they are used for. The decision is already made in Nigeria and Burkina Faso, but delivery elsewhere is tiny, so it stays open in most high-burden countries. The payer line and the test are wrong as written and need edits; neither defeats the idea.",
+      "grades": {
+        "reach": 2,
+        "proof": 3,
+        "cost": 2,
+        "ready": 1
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "Already decided in Nigeria, the most populous high-burden country: government and UNICEF money is pledged for 2 million children aged 6-23 months. The proposal does not say so.",
+          "url": "https://nannews.ng/fg-partners-commit-30m-to-tackle-child-malnutrition-in-nigeria/",
+          "quote": "the Federal Government has committed 15 million dollars, while UNICEF matched the amount"
+        },
+        {
+          "weight": "serious",
+          "claim": "Burkina Faso has also already put in its own money, matched by UNICEF's Child Nutrition Fund. So the live model is a 1:1 match, not donors 'paying the first years'.",
+          "url": "https://www.childnutritionfund.org/media/2051/file/CNF%202025%20Annual%20Report.pdf",
+          "quote": "this approach helped unlock US$3.9 million of Government financing for SQ-LNS"
+        },
+        {
+          "weight": "minor",
+          "claim": "Not done at full size: the Child Nutrition Fund reports only about 156,000 children supported with the supplement in 2025. This counts in the proposal's favour.",
+          "url": "https://www.childnutritionfund.org/media/2051/file/CNF%202025%20Annual%20Report.pdf",
+          "quote": "nearly 156,000 children supported with SQ-LNS"
+        },
+        {
+          "weight": "serious",
+          "claim": "A World Bank loan does not guarantee delivery. Nigeria's $80m World Bank nutrition project had paid out 19% by December 2026, with no recipients of basic nutrition services recorded as of October 2026.",
+          "url": "https://www.arise.tv/nigerias-80m-world-bank-nutrition-project-records-just-19-disbursement/",
+          "quote": "only $15.3 million had been disbursed, leaving $64.7 million outstanding."
+        },
+        {
+          "weight": "serious",
+          "claim": "The death result (RR 0.73, 95% CI 0.59-0.89, 13 trials) weakens to RR 0.82 (0.61-1.10) when passive-control arms and two trials are dropped. The authors link much of that to losing one trial, so it is a caution, not a refutation. '1 in 227' is an author estimate from the pooled result, quoted in a press page.",
+          "url": "https://core.ac.uk/download/287374117.pdf",
+          "quote": "the point estimate of the RR shifted toward the null and was no longer statistically significant."
+        },
+        {
+          "weight": "minor",
+          "claim": "Even its advocates say it only works inside a wider package.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12249136/",
+          "quote": "SQ-LNS are not a stand-alone intervention, but when integrated into a core package of actions they can be protective."
+        },
+        {
+          "weight": "minor",
+          "claim": "The $52 is a modelled figure for Uganda, not a measured cost in the hungriest districts. The model's cost is close to the $50 per child-year cited elsewhere, so the size is right.",
+          "url": "https://www.pubmed.gov/37606091/",
+          "quote": "would cost ∼$52 per child (2020 US dollars)"
+        },
+        {
+          "weight": "unsure",
+          "claim": "The test only checks whether families return. That measures demand, not growth or hunger, so it cannot show the idea is wrong."
+        }
+      ]
+    }
+  ],
+  "open": []
+}

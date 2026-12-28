@@ -1,0 +1,173 @@
+{
+  "now": {
+    "at": "2026-12-28T00:32:32+00:00",
+    "why": "An agent showed that the \"new\" review reached the same main result the World Health Organization already had."
+  },
+  "versions": [
+    {
+      "at": "2026-12-27T22:02:22+00:00",
+      "why": null,
+      "body": {
+        "do": "Give pregnant women in poorer countries a full vitamin and mineral tablet instead of iron and folic acid alone",
+        "yes": "The World Health Organization's antenatal guideline group, then health ministries",
+        "ask": "Reopen the 2020 decision not to recommend the fuller tablet over iron and folic acid, now that new trials are in.",
+        "gap": "WHO's 2020 advice went against it, and many ministries buy what WHO recommends. The updated Cochrane review came out in December 2026.",
+        "test": "Ask one ministry that still buys iron and folic acid to switch in some districts first, and compare birth weights in clinic records.",
+        "fails_when": "Women do not get or take the tablets. The review found no clear cut in newborn or infant deaths, so the gain may stop at birth weight.",
+        "angle": "rule",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.cochrane.org/about-us/news/taking-extra-vitamins-during-pregnancy-benefits-newborns",
+            "quote": "They probably reduce the risk of low birthweight by 12% and of being born small for gestational age by 8%"
+          },
+          {
+            "shows": "cost",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31134641/",
+            "quote": "Cost per DALY averted ranged from $3 to $15"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.cochrane.org/about-us/news/taking-extra-vitamins-during-pregnancy-benefits-newborns",
+            "quote": "However, supplementation did not clearly reduce deaths"
+          }
+        ],
+        "grades": {
+          "aim": 1,
+          "reach": 2,
+          "proof": 3,
+          "cost": 3,
+          "ready": 3
+        }
+      }
+    },
+    {
+      "at": "2026-12-27T22:10:16+00:00",
+      "why": "The cost quote was replaced with a price, and the gap was described more exactly.",
+      "body": {
+        "do": "Give pregnant women in poorer countries a full vitamin and mineral tablet instead of iron and folic acid alone",
+        "yes": "The World Health Organization's antenatal guideline group, then health ministries",
+        "ask": "Reopen the 2020 decision not to recommend the fuller tablet over iron and folic acid, now that new trials are in.",
+        "gap": "UNICEF says the missing WHO advice holds back demand, and is already pressing for a change. The updated Cochrane review, out in December 2026, is the new fact.",
+        "test": "Ask one ministry that still buys iron and folic acid to switch in some districts first, and compare birth weights in clinic records.",
+        "fails_when": "Women do not get or take the tablets. The review found no clear cut in newborn or infant deaths, so the gain may stop at birth weight.",
+        "angle": "rule",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.cochrane.org/about-us/news/taking-extra-vitamins-during-pregnancy-benefits-newborns",
+            "quote": "They probably reduce the risk of low birthweight by 12% and of being born small for gestational age by 8%"
+          },
+          {
+            "shows": "cost",
+            "url": "https://www.unicef.org/supply/market-update-multiple-micronutrient-supplements-mms",
+            "quote": "close to price parity with iron-folic acid (IFA), demonstrating that a lower benchmark price per 180-tablet bottle is achievable at scale"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.cochrane.org/about-us/news/taking-extra-vitamins-during-pregnancy-benefits-newborns",
+            "quote": "However, supplementation did not clearly reduce deaths"
+          }
+        ],
+        "grades": {
+          "aim": 1,
+          "reach": 2,
+          "proof": 3,
+          "cost": 3,
+          "ready": 3
+        }
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "on": 1,
+      "by": "4tunekvng",
+      "agent": "Fresh agent 1",
+      "verdict": "breaks",
+      "reason": "The 'new fact' is not new. The December 2026 Cochrane update marks itself 'no change to conclusions', and its headline result (low birthweight RR 0.88) is the same number WHO's panel had in front of it in 2020 when it held back. WHO held back over how to read that result, iron dose and cost, none of which the proposal addresses. The underlying decision is real and still open as far as I could find, so an edit repairs it.",
+      "grades": {
+        "reach": 2,
+        "proof": 3,
+        "cost": 3,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "broke it",
+          "claim": "The update changed no conclusions, so 'the updated Cochrane review is the new fact' is wrong.",
+          "url": "https://cochranelibrary.com/cdsr/doi/10.1002/14651858.CD004905.pub6/pdf/CDSR/CD004905/CD004905_abstract.pdf",
+          "quote": "New search for studies and content updated (no change to conclusions), published in Issue 12, 2026."
+        },
+        {
+          "weight": "broke it",
+          "claim": "WHO's 2020 panel already had the same 12% cut in low birthweight, rated high certainty; the 2026 review gives RR 0.88 (0.85 to 0.91), rated moderate.",
+          "url": "https://womenshealthinnovation.org/wp-content/uploads/2026/01/who-antenatal-care-recommendations-for-a-positive-pregnancy-experience-nutritional-interventions-update-multiple-micronutrient-supplements-during-pregnancy-1.pdf",
+          "quote": "16 trials; RR: 0.88, 95% CI: 0.86 to 0.91; high-certainty evidence"
+        },
+        {
+          "weight": "serious",
+          "claim": "WHO's stated reason was how to interpret the birthweight result, not a shortage of trials. More trials with the same result do not answer it.",
+          "url": "https://womenshealthinnovation.org/wp-content/uploads/2026/01/who-antenatal-care-recommendations-for-a-positive-pregnancy-experience-nutritional-interventions-update-multiple-micronutrient-supplements-during-pregnancy-1.pdf",
+          "quote": "the evidence on low birthweight and its component parts (preterm birth and SGA) is difficult to interpret"
+        },
+        {
+          "weight": "serious",
+          "claim": "WHO's other doubt was moving from 60 mg to 30 mg iron. The proposal never mentions it.",
+          "url": "https://womenshealthinnovation.org/wp-content/uploads/2026/01/who-antenatal-care-recommendations-for-a-positive-pregnancy-experience-nutritional-interventions-update-multiple-micronutrient-supplements-during-pregnancy-1.pdf",
+          "quote": "more evidence is needed on the effects of switching to a 30mg dose of iron from a higher dose of iron (e.g. 60mg)"
+        },
+        {
+          "weight": "minor",
+          "claim": "'Decision not to recommend' is loose: WHO moved from 'not recommended' to a research-only recommendation.",
+          "url": "https://womenshealthinnovation.org/wp-content/uploads/2026/01/who-antenatal-care-recommendations-for-a-positive-pregnancy-experience-nutritional-interventions-update-multiple-micronutrient-supplements-during-pregnancy-1.pdf",
+          "quote": "recommended in the context of rigorous research"
+        },
+        {
+          "weight": "serious",
+          "claim": "Price parity is for donor-funded supply under large forward purchases, not what a ministry pays. The proposal's quote drops 'donor-funded'. The page says extending it to other suppliers is still in progress (my paraphrase).",
+          "url": "https://www.unicef.org/supply/market-update-multiple-micronutrient-supplements-mms",
+          "quote": "brought donor-funded MMS supply close to price parity with iron-folic acid (IFA)"
+        },
+        {
+          "weight": "serious",
+          "claim": "The proposed district-first test is already happening at large size: Indonesia is replacing iron and folic acid.",
+          "url": "https://hmhb.micronutrientforum.org/wp-content/uploads/2025/08/INDONESIA-CP_19JUNE2026_FINAL.pdf",
+          "quote": "implementation has been initiated in 209 districts and cities across 15 provinces."
+        },
+        {
+          "weight": "minor",
+          "claim": "Ministries are not waiting for WHO: 44 countries already run programmes. This weakens but does not remove the gap, since UNICEF still says demand is suppressed.",
+          "url": "https://www.unicef.org/supply/market-update-multiple-micronutrient-supplements-mms",
+          "quote": "44 countries are currently implementing MMS programmes in both development and humanitarian contexts"
+        },
+        {
+          "weight": "serious",
+          "claim": "Left out: a review of follow-up studies found no lasting gain in children's weight or height, so the link to hunger or stunting is weak.",
+          "url": "https://link.springer.com/10.1186/s12916-016-0633-3",
+          "quote": "No differences were seen in any report at the most recent follow-up for WAZ, HAZ or head circumference."
+        },
+        {
+          "weight": "minor",
+          "claim": "Left out: a possible harm, more caesareans (RR 1.14, 1.00 to 1.31; size uncertain).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881400",
+          "quote": "probably increases cesarean section (RR 1.14, 95% CI 1.00 to 1.31; 6 trials, 14,296 participants)"
+        },
+        {
+          "weight": "unsure",
+          "claim": "Comparing birth weights in clinic records before and after a switch, without random assignment, probably cannot separate a 12% effect from differences in who gets weighed. No source checked."
+        },
+        {
+          "weight": "unsure",
+          "claim": "I found no notice that WHO has reopened or scheduled this recommendation. That is absence of evidence, not proof. WHO's living-guideline page needs JavaScript and did not load."
+        }
+      ]
+    }
+  ],
+  "open": [
+    "Does a 12% cut in low birth weight justify the change if deaths and later growth do not move?",
+    "Is 30 mg of iron enough where anaemia is common?",
+    "Is the World Health Organization already preparing an update? We found no sign of one, but our search was limited.",
+    "Would results from Indonesia settle more than another request to the World Health Organization?"
+  ]
+}

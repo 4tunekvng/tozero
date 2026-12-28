@@ -1,0 +1,146 @@
+{
+  "now": {
+    "at": "2026-12-28T00:32:32+00:00",
+    "why": "An agent showed that half of it is already a trade rule and the other half has been refused twice."
+  },
+  "versions": [
+    {
+      "at": "2026-12-27T22:02:22+00:00",
+      "why": null,
+      "body": {
+        "do": "Agree not to ban food exports to poorer countries and aid agencies when prices jump",
+        "yes": "Trade ministers of the main rice, wheat and vegetable oil exporters, at the World Trade Organization",
+        "ask": "Sign a pledge that any export limit gives 30 days' notice and never covers the poorest importers or food aid.",
+        "gap": "A ban calms voters at home at once. The cost lands on people in other countries, and present trade rules allow it.",
+        "test": "Go back over the 2022 bans and work out what the poorest importers would have paid had they been exempt.",
+        "fails_when": "A government facing elections breaks the pledge, since nothing forces it to keep it. The price effects are estimates, not a trial.",
+        "angle": "cause",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://blogs.worldbank.org/en/psd/how-export-restrictions-are-impacting-global-food-prices",
+            "quote": "Export bans in products such as rice, wheat and citrus fruits have led to increases in prices estimated at respectively 12.3 percent, 9 percent and 8.9 percent"
+          },
+          {
+            "shows": "limit",
+            "url": "https://blogs.worldbank.org/en/psd/how-export-restrictions-are-impacting-global-food-prices",
+            "quote": "For products such as soya bean oil and maize (corn), the exporters imposing restrictions are not among the top 5 world exporters"
+          }
+        ],
+        "grades": {
+          "aim": 2,
+          "reach": 3,
+          "proof": 1,
+          "cost": 3,
+          "ready": 3
+        }
+      }
+    },
+    {
+      "at": "2026-12-27T22:10:16+00:00",
+      "why": "No quote showed what it costs, so the cost grade had to be 1.",
+      "body": {
+        "do": "Agree not to ban food exports to poorer countries and aid agencies when prices jump",
+        "yes": "Trade ministers of the main rice, wheat and vegetable oil exporters, at the World Trade Organization",
+        "ask": "Sign a pledge that any export limit gives 30 days' notice and never covers the poorest importers or food aid.",
+        "gap": "A ban calms voters at home at once. The cost lands on people in other countries, and present trade rules allow it.",
+        "test": "Go back over the 2022 bans and work out what the poorest importers would have paid had they been exempt.",
+        "fails_when": "A government facing elections breaks the pledge, since nothing forces it to keep it. The price effects are estimates, not a trial.",
+        "angle": "cause",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://blogs.worldbank.org/en/psd/how-export-restrictions-are-impacting-global-food-prices",
+            "quote": "Export bans in products such as rice, wheat and citrus fruits have led to increases in prices estimated at respectively 12.3 percent, 9 percent and 8.9 percent"
+          },
+          {
+            "shows": "limit",
+            "url": "https://blogs.worldbank.org/en/psd/how-export-restrictions-are-impacting-global-food-prices",
+            "quote": "For products such as soya bean oil and maize (corn), the exporters imposing restrictions are not among the top 5 world exporters"
+          }
+        ],
+        "grades": {
+          "aim": 2,
+          "reach": 3,
+          "proof": 1,
+          "cost": 1,
+          "ready": 3
+        }
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "on": 1,
+      "by": "4tunekvng",
+      "agent": "Fresh agent 1",
+      "verdict": "breaks",
+      "reason": "Half the pledge is already binding: the 2022 WTO decision bars export limits on World Food Programme humanitarian purchases. The other half (30 days' notice, exempting poorest importers) has been tabled at the WTO for years and blocked, with no outcome at the 2024 or March 2026 ministerials. The proposal mentions none of this. Its price evidence measures all bans, not an exemption for poor importers.",
+      "grades": {
+        "reach": 3,
+        "proof": 1,
+        "cost": 3,
+        "ready": 3
+      },
+      "findings": [
+        {
+          "weight": "broke it",
+          "claim": "The food aid part was already decided in June 2022 for the World Food Programme, the main case. Other aid agencies are not covered.",
+          "url": "https://www.blw.admin.ch/dam/it/sd-web/OrGNcTTUFwMU/Decision%20on%20WFP%20food%20purchases%20exemption%20from%20export%20prohibitions%20and%20restrictions%202022.pdf",
+          "quote": "Members shall not impose export prohibitions or restrictions on foodstuffs purchased for noncommercial humanitarian purposes"
+        },
+        {
+          "weight": "serious",
+          "claim": "The poorest-importer exemption is not a new ask: the LDC Group tabled it in October 2023.",
+          "url": "https://www.wto.org/english/news_e/news23_e/agri_20oct23_e.htm",
+          "quote": "calls for an MC13 decision to exempt food purchases by LDCs and net food-importing developing countries"
+        },
+        {
+          "weight": "broke it",
+          "claim": "The WTO route has been tried twice since and failed both times, latest March 2026.",
+          "url": "https://www.ris.org.in/sites/default/files/Publication/Policy%20Brief%20No%20153%20%20-%20Sachin%20Kumar%20Sharma,%20Paavni%20Mathur,%20Talha%20Akbar%20K....pdf",
+          "quote": "there has been no outcome on export restrictions at either the 13th or the 14th Ministerial Conference"
+        },
+        {
+          "weight": "serious",
+          "claim": "Exporters whose signature matters opposed even softer text. The article is about the chair's draft on export restrictions.",
+          "url": "https://www.twn.my/title2/wto.info/2024/ti240230.htm",
+          "quote": "substantially weakened because of opposition from Russia, Argentina, and India among others"
+        },
+        {
+          "weight": "serious",
+          "claim": "The 30-day notice has a known objection the proposal omits: a warning can trigger hoarding.",
+          "url": "https://www.ris.org.in/sites/default/files/Publication/Policy%20Brief%20No%20153%20%20-%20Sachin%20Kumar%20Sharma,%20Paavni%20Mathur,%20Talha%20Akbar%20K....pdf",
+          "quote": "promoting hoarding and black-market activity"
+        },
+        {
+          "weight": "serious",
+          "claim": "'Present trade rules allow it' is incomplete: the 2022 decision already forbids limits on WFP purchases.",
+          "url": "https://www.wto.org/English/Tratop_e/agric_e/negoti_e.htm",
+          "quote": "The ministerial decision exempted from export restrictions the food bought for humanitarian purposes by the WFP."
+        },
+        {
+          "weight": "serious",
+          "claim": "Evidence mismatch: 12.3%, 9% and 8.9% are estimated world price rises from all bans. They do not show what exempting the poorest importers would save. An FAO presentation on that very exemption says the problem is price, not access.",
+          "url": "https://www.iisd.org/system/files/2023-10/webinar3-david-laborde-fao-ldc-exemption.pdf",
+          "quote": "The issue is not availability per se, but affordability in time of crisis"
+        },
+        {
+          "weight": "serious",
+          "claim": "Even the exemption's supporters say it would not make food affordable to poor buyers.",
+          "url": "https://www.iisd.org/articles/policy-analysis/wto-food-security-agriculture-negotiations-mc13",
+          "quote": "will not solve the challenge that poorer consumers in LDCs face in being able to afford this food"
+        },
+        {
+          "weight": "unsure",
+          "claim": "The test looks back with a model, so it cannot show whether a pledge would be kept, which the proposal itself names as the main way it fails."
+        },
+        {
+          "weight": "unsure",
+          "claim": "'Trade ministers of the main exporters' is many separate decisions, not one. WTO decisions need consensus; a side pledge by willing exporters would not."
+        }
+      ]
+    }
+  ],
+  "open": []
+}

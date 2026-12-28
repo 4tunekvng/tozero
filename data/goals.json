@@ -3,6 +3,17 @@
  "open": false,
  "focus": "end-hunger",
  "experts": [],
+ "vouched": ["4tunekvng"],
+ "doors": [
+  {"problem": "end-hunger", "bets": [], "who": "The UN's expert panel on food security (HLPE-FSN)",
+   "what": "Asks everyone to comment on what its next reports should cover, and on their first drafts",
+   "state": "None open when last checked. In 2026 it held two, closing on 4 May and 15 June.",
+   "checked": "2026-12-28", "url": "https://www.fao.org/cfs/cfs-hlpe/consultations/en"},
+  {"problem": "end-hunger", "bets": ["fortify-staple-foods"], "who": "Kenya's National Treasury",
+   "what": "Has asked the public for ideas for the yearly Budget Statement, with food security among the topics",
+   "state": "The 2027 statement is due on 18 March. No call for ideas is open yet. In 2026 it closed on 8 May.",
+   "checked": "2026-12-28", "url": "https://www.treasury.go.ke/sites/default/files/Notices/Public%20Notice%20Requesting%20Budget%20Tips%20on%20the%20Budget%20Statement%20for%20the%20FY%202026-27_0.pdf"}
+ ],
  "organizations": {},
  "angles": {
   "copy": "Something proven in one place that others have not copied",

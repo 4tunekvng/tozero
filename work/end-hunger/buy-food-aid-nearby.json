@@ -34,6 +34,7 @@
       }
     ],
     "grades": {
+      "aim": 2,
       "reach": 1,
       "proof": 2,
       "cost": 3,
