@@ -7,7 +7,7 @@ from statistics import median_low
 
 from . import deaths
 from .kinds import GRADES, OLD_AFTER
-from .ledger import WAITING_LIMIT, Ledger
+from .ledger import NEEDED, WAITING_LIMIT, Ledger
 
 
 def is_old(year: int | None, this_year: int) -> bool:
@@ -57,13 +57,15 @@ def helped(ledger: Ledger, problem: str) -> int:
 
 
 def leverage(ledger: Ledger, key: tuple[str, str]) -> dict:
-    """People reached, strength of proof, cost and readiness, multiplied: 1 to 81.
+    """People reached, strength of proof, cost and readiness, multiplied, with whether it moves
+    the big number at all: 1 to 243.
 
-    The author's grades count only until someone else has graded the bet. What happened in the
+    The author's grades count only until enough vouched owners have graded the bet. What happened in the
     world then outranks any grade: a bet that worked goes first, one that was tried and failed
     goes last.
     """
-    given = [r["grades"] for r in ledger.reviews.get(key, ())]
+    given = [r["grades"] for r in ledger.reviews.get(key, ()) if ledger.vouched(r["by"])]
+    given = given if len(given) >= NEEDED else []
     grades = {g: median_low(one[g] for one in given or [ledger.work[key]["body"]["grades"]])
               for g in GRADES}
     stages = {ledger.work[k]["body"]["stage"] for k in ledger.about(key, "result")
@@ -81,7 +83,14 @@ def score(ledger: Ledger, work: dict) -> dict:
             "to_beat": round(deaths.error(guess, actual), 3)}
 
 
-def board(ledger: Ledger) -> dict:
+def past(ledger: Ledger, name: str) -> dict:
+    """A bet's history, with each earlier version's score."""
+    found = {"now": {}, "challenges": [], "open": [], **ledger.history.get(name, {})}
+    return {**found, "versions": [{**v, "score": prod(v["body"]["grades"].values())}
+                                  for v in found.get("versions", ())]}
+
+
+def board(ledger: Ledger, talk: dict | None = None) -> dict:
     year, people = ledger.now.year, defaultdict(lambda: {"confirmed": 0, "reviews": 0, "sent": 0})
     work = []
     for key, w in ledger.work.items():
@@ -92,6 +101,9 @@ def board(ledger: Ledger) -> dict:
             item["score"] = score(ledger, w)
         if w["kind"] == "bet":
             item["leverage"] = leverage(ledger, key)
+            item["history"] = past(ledger, item["id"])
+            # A stranger's grades for their own bet say nothing, so it is not ranked yet.
+            item["ranked"] = ledger.vouched(w["by"]) or item["leverage"]["graded_by"] > 0
             item["backed"] = ledger.backed(key)
             item["case"] = next(("/".join(k) for k in ledger.about(key, "case")
                                  if item["backed"] and ledger.status(k) == "confirmed"), None)
@@ -105,6 +117,7 @@ def board(ledger: Ledger) -> dict:
             people[r["by"].casefold()]["reviews"] += 1
     problems = []
     for name, p in ledger.problems.items():
+        p = {**p, "asking": ledger.history.get(name, {}).get("open", [])}
         if p["big"]:
             numbers, found = ledger.numbers[str(p["goal"])], filled(ledger, name)
             answer = current_answer(ledger, name)
@@ -120,6 +133,9 @@ def board(ledger: Ledger) -> dict:
         "repo": ledger.settings["repo"],
         "open": ledger.settings["open"],
         "experts": ledger.settings["experts"],
+        "vouched": ledger.settings["vouched"],
+        "doors": ledger.settings["doors"],
+        "talk": talk or {},
         "angles": ledger.settings["angles"],
         "countries": {c: [v["names"][0], v["un"]] for c, v in ledger.countries.items()},
         "problems": problems,
@@ -161,9 +177,10 @@ def next_task(ledger: Ledger, owner: str, goal: int | None = None) -> dict:
              if w["kind"] == "bet" and ledger.backed(k) and all(
                  ledger.status(c) == "broken" for c in ledger.about(k, "case"))]
     mine = [k for k, w in here.items() if w["by"].casefold() == me]
-    if sum(ledger.status(k) == "checked" for k in mine) >= WAITING_LIMIT:
-        return {"do": "wait", **task, "why": f"{WAITING_LIMIT} of your pieces here wait for "
-                "another owner's review. Come back later, or pick another problem with --goal."}
+    limit = WAITING_LIMIT[ledger.vouched(owner)]
+    if ledger.waiting(owner) >= limit:
+        return {"do": "wait", **task, "why": f"{limit} of your pieces wait for another owner's "
+                "review. Review someone else's work, or come back later."}
     if ready:
         key = max(ready, key=lambda k: (leverage(ledger, k)["score"], order(*k)))
         return {"do": "case", **task, "bet": key[1], "body": here[key]["body"]}

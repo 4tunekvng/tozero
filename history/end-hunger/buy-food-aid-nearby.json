@@ -1,0 +1,187 @@
+{
+  "now": {
+    "at": "2026-12-28T00:39:52+00:00",
+    "why": "We read the law itself. It names a different decision-maker and is silent on more than half the money."
+  },
+  "versions": [
+    {
+      "at": "2026-12-27T22:02:22+00:00",
+      "why": null,
+      "body": {
+        "do": "Buy United States food aid close to where it is needed instead of shipping it across the ocean",
+        "yes": "The United States Congress, through the farm bill and the yearly food aid budget",
+        "ask": "Drop the rule that food aid must be bought and shipped from the United States wherever buying nearby is cheaper.",
+        "gap": "American farm and shipping groups gain from the present rule, and the people who would eat sooner have no vote on it.",
+        "test": "Compare price and delivery time for the next ten shipments with a quote from the nearest market on the same day.",
+        "fails_when": "Local harvests fail or buying pushes up prices for neighbours. The figures are from 2001 to 2008, and the programme has changed since.",
+        "angle": "cheaper",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.gao.gov/assets/a290233.html",
+            "quote": "local procurement only took about 35 days and regional about 41 days"
+          },
+          {
+            "shows": "cost",
+            "url": "https://www.gao.gov/assets/a290233.html",
+            "quote": "local procurement in sub- Saharan Africa cost about 34 percent less than similar in-kind food aid"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.gao.gov/assets/a290233.html",
+            "quote": "The average cost of WFP local procurements in Latin America was 2 percent higher"
+          }
+        ],
+        "grades": {
+          "aim": 2,
+          "reach": 2,
+          "proof": 2,
+          "cost": 3,
+          "ready": 3
+        }
+      }
+    },
+    {
+      "at": "2026-12-27T22:10:16+00:00",
+      "why": "One quote gave a delivery time with nothing to compare it to.",
+      "body": {
+        "do": "Buy United States food aid close to where it is needed instead of shipping it across the ocean",
+        "yes": "The United States Congress, through the farm bill and the yearly food aid budget",
+        "ask": "Drop the rule that food aid must be bought and shipped from the United States wherever buying nearby is cheaper.",
+        "gap": "American farm and shipping groups gain from the present rule, and the people who would eat sooner have no vote on it.",
+        "test": "Compare price and delivery time for the next ten shipments with a quote from the nearest market on the same day.",
+        "fails_when": "Local harvests fail or buying pushes up prices for neighbours. The figures are from 2001 to 2008, and the programme has changed since.",
+        "angle": "cheaper",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.gao.gov/assets/a290233.html",
+            "quote": "in-kind international food aid delivery to 10 sub-Saharan African countries took an average of 147 days, while local procurement only took about 35 days"
+          },
+          {
+            "shows": "cost",
+            "url": "https://www.gao.gov/assets/a290233.html",
+            "quote": "local procurement in sub- Saharan Africa cost about 34 percent less than similar in-kind food aid"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.gao.gov/assets/a290233.html",
+            "quote": "The average cost of WFP local procurements in Latin America was 2 percent higher"
+          }
+        ],
+        "grades": {
+          "aim": 2,
+          "reach": 2,
+          "proof": 2,
+          "cost": 3,
+          "ready": 3
+        }
+      }
+    },
+    {
+      "at": "2026-12-28T00:32:32+00:00",
+      "why": "An agent showed that Congress had just decided the other way in the 2026 farm bill.",
+      "body": {
+        "do": "Buy grain for United States food aid close to where it is needed instead of shipping it across the ocean",
+        "yes": "The United States Congress, through the yearly food aid budget",
+        "ask": "In the next yearly budget, let the food aid programme buy grain nearby whenever that is cheaper, and put more money into the separate local buying programme.",
+        "gap": "The December 2026 farm bill reserves at least 45 percent for American-grown food, to 2031. Farm and shipping groups gain from that. How much of the rest can be spent nearby needs a lawyer's answer.",
+        "test": "Compare price and delivery time for the next ten shipments with a quote from the nearest market on the same day.",
+        "fails_when": "The whole programme is cut, local harvests fail, or buying pushes up prices for neighbours. Processed food is often no cheaper nearby. The figures are more than ten years old.",
+        "angle": "cheaper",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.gao.gov/assets/a290233.html",
+            "quote": "in-kind international food aid delivery to 10 sub-Saharan African countries took an average of 147 days, while local procurement only took about 35 days"
+          },
+          {
+            "shows": "cost",
+            "url": "https://ideas.repec.org/a/eee/wdevel/v49y2013icp9-18.html",
+            "quote": "Procuring grains locally saved over 50 percent, on average, while local procurement of processed commodities was not always cost-effective"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.gao.gov/assets/a290233.html",
+            "quote": "The average cost of WFP local procurements in Latin America was 2 percent higher"
+          }
+        ],
+        "grades": {
+          "aim": 2,
+          "reach": 1,
+          "proof": 2,
+          "cost": 3,
+          "ready": 2
+        }
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "on": 1,
+      "by": "4tunekvng",
+      "agent": "Fresh agent 2",
+      "verdict": "breaks",
+      "reason": "The named decision was just made, the other way. The 2026 farm bill, signed about 23 December 2026, runs to 2031 and reserves at least 45 percent for US-grown food. The proposal does not mention it. The underlying evidence that buying nearby is faster, and cheaper for grain, stands up.",
+      "grades": {
+        "reach": 1,
+        "proof": 2,
+        "cost": 3,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "broke it",
+          "claim": "Congress has just decided this in the farm bill the proposal names, and it is now law.",
+          "url": "https://www.whitehouse.gov/releases/2026/12/what-they-are-saying-president-trump-signs-historic-farm-bill-into-law/",
+          "quote": "President Donald J. Trump signed into law the Farm, Food, and National Security Act of 2026"
+        },
+        {
+          "weight": "broke it",
+          "claim": "The Senate committee's section-by-section of the negotiated text sets a floor for US-grown food (Sec. 3102). The page does not say what the 45 percent is a share of. The statute text itself could not be reached: the PDF is cut off before Title III.",
+          "url": "https://www.agriculture.senate.gov/imo/media/doc/new_section_farm_bill.pdf",
+          "quote": "no less than 45 percent be made available for the procurement of United States-grown agricultural commodities"
+        },
+        {
+          "weight": "serious",
+          "claim": "The committee's own title summary shows Congress chose against cash-based aid.",
+          "url": "https://www.agriculture.senate.gov/imo/media/doc/update_title_summary.pdf",
+          "quote": "Prioritizes U.S. commodities over unlimited cash-based assistance."
+        },
+        {
+          "weight": "serious",
+          "claim": "The farm bill route is closed for about five years. Only a yearly spending bill or an amendment is left.",
+          "url": "https://farmpolicynews.illinois.edu/2026/12/senate-passes-farm-bill-that-trump-says-he-will-sign-into-law/",
+          "quote": "will govern federal agriculture policy until it expires in 2031."
+        },
+        {
+          "weight": "serious",
+          "claim": "The yearly budget fight is over whether the programme survives: the administration asked for zero for 2027 and the House passed $900 million, against $1.2 billion in 2026.",
+          "url": "https://www.everycrsreport.com/reports/R49343.html",
+          "quote": "Food for Peace Title II international food aid grants (-$1.2 billion, -100.0%)"
+        },
+        {
+          "weight": "minor",
+          "claim": "The cost claim is too broad. A later nine-country matched comparison confirms grain savings but not savings on processed food.",
+          "url": "https://ideas.repec.org/a/eee/wdevel/v49y2013icp9-18.html",
+          "quote": "local procurement of processed commodities was not always cost-effective."
+        },
+        {
+          "weight": "minor",
+          "claim": "In the proposal's favour: the same newer study supports the main effect more strongly than the 2009 GAO report. It should be cited.",
+          "url": "https://ideas.repec.org/a/eee/wdevel/v49y2013icp9-18.html",
+          "quote": "Procuring grains locally saved over 50 percent, on average."
+        },
+        {
+          "weight": "minor",
+          "claim": "The three GAO quotes are accurate in context, but they measure speed and price, not hunger. GAO also warns of price rises, which the proposal admits.",
+          "url": "https://www.gao.gov/assets/a290233.html",
+          "quote": "LRP has the potential to make food more costly to consumers in areas where food is procured."
+        }
+      ]
+    }
+  ],
+  "open": [
+    "Do any other food aid rules limit how the unreserved share is spent? A lawyer has to answer this."
+  ]
+}

@@ -2,6 +2,7 @@
 
     work/<problem>/<id>.json
     reviews/<problem>/<id>/<owner>.json
+    history/<problem>/<id>.json   what a bet said before, what broke it, and why it changed
 
 A problem is one of the 17 big ones in data/goals.json, or a smaller one in problems/ that
 serves a big one. Status is worked out from these files every time. Nobody sets it by hand.
@@ -19,7 +20,8 @@ from . import deaths
 from .kinds import BIG, KINDS, Context, find_quote, grades, need, words
 from .sources import Refused, read_page, tidy
 
-WAITING_LIMIT = 10  # one owner's work on one problem that may wait for review at once
+NEEDED = 2  # vouched owners who must agree before a piece stands or breaks
+WAITING_LIMIT = {True: 10, False: 3}  # vouched or not: pieces waiting for review at once
 VERDICTS = ("holds", "breaks")
 LOGIN = re.compile(r"[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}", re.IGNORECASE)
 WORK = re.compile(r"work/([a-z0-9-]+)/([a-z0-9-]{4,60})\.json")
@@ -115,6 +117,22 @@ class Ledger:
             found.setdefault(key, []).append(json.loads(p.read_text("utf-8")))
         return found
 
+    @cached_property
+    def history(self) -> dict[str, dict]:
+        """A bet's or a problem's past, by its id. Only maintainers write it."""
+        folder = self.root / "history"
+        return {p.relative_to(folder).with_suffix("").as_posix(): json.loads(p.read_text("utf-8"))
+                for p in sorted(folder.rglob("*.json")) if not p.is_symlink()}
+
+    def vouched(self, owner: str) -> bool:
+        """A person the maintainers know. Anyone can make accounts, so only these settle things."""
+        return owner.casefold() in {v.casefold() for v in self.settings["vouched"]}
+
+    def waiting(self, owner: str) -> int:
+        """How many of this owner's pieces wait for review, on every problem."""
+        return sum(w["by"].casefold() == owner.casefold() and self.status(k) in ("checked", "disputed")
+                   for k, w in self.work.items())
+
     def context(self, problem: str) -> Context:
         newest = {g: {c: (one.get(c) or [None])[0] for c in self.countries}
                   for g, one in self.numbers.items()}
@@ -138,36 +156,42 @@ class Ledger:
                 and views.count("worth testing") > len(views) / 2)
 
     def status(self, key: tuple[str, str]) -> str:
-        """checked, confirmed, disputed or broken; a forecast is waiting, then scored."""
+        """checked, confirmed, disputed or broken; a forecast is waiting, then scored.
+
+        Anyone's objection makes a piece disputed. Only vouched owners, two of them more than
+        disagree, can make it stand or break: one stranger with spare accounts must not.
+        """
         work = self.work[key]
         if work["kind"] == "forecast":
             return "scored" if work["body"]["month"] in self.table.months else "waiting"
         if work["kind"] == "expert":
             return "confirmed"  # a listed person signed it
-        verdicts = [r["verdict"] for r in self.reviews.get(key, ())]
-        holds, breaks = verdicts.count("holds"), verdicts.count("breaks")
-        if not verdicts:
-            return "checked"
-        if holds == breaks:
-            return "disputed"
-        if breaks > holds:
+        reviews = self.reviews.get(key, ())
+        verdicts = [r["verdict"] for r in reviews if self.vouched(r["by"])]
+        lead = verdicts.count("holds") - verdicts.count("breaks")
+        if lead <= -NEEDED:
             return "broken"
+        if lead < NEEDED:
+            return "disputed" if any(r["verdict"] == "breaks" for r in reviews) else "checked"
         if work["kind"] == "answer":  # an answer falls with any bet it stands on
             for u in work["body"]["uses"]:
                 if (key[0], u) not in self.work or self.status((key[0], u)) != "confirmed":
                     return "disputed"
         return "confirmed"
 
-    def check(self, path: str, text: str, owner: str | None = None) -> dict:
-        """Check one new file. Returns what was found, or raises Refused."""
+    def check(self, path: str, text: str, owner: str | None = None, again: bool = False) -> dict:
+        """Check one new file, or one taken before if `again`. Returns what was found, or
+        raises Refused.
+        """
         data = parse(text)
         if m := WORK.fullmatch(path):
-            return self._check_work((m.group(1), m.group(2)), data, owner)
+            return self._check_work((m.group(1), m.group(2)), data, owner, again)
         if m := REVIEW.fullmatch(path):
             return self._check_review((m.group(1), m.group(2)), m.group(3), data, owner)
         raise Refused("only new files under work/ and reviews/ are taken here")
 
-    def _check_work(self, key: tuple[str, str], data: dict, owner: str | None) -> dict:
+    def _check_work(self, key: tuple[str, str], data: dict, owner: str | None,
+                    again: bool) -> dict:
         problem, name = key
         if problem not in self.problems:
             raise Refused(f"there is no problem called {problem}")
@@ -180,9 +204,9 @@ class Ledger:
         if data["kind"] == "expert" and data["by"].casefold() not in {
                 e["by"].casefold() for e in self.settings["experts"]}:
             raise Refused("only the experts listed in data/goals.json can send this")
-        mine = [k for k, w in self.work.items() if k[0] == problem and w["by"].casefold() == data["by"].casefold()]
-        if sum(self.status(k) == "checked" for k in mine) >= WAITING_LIMIT:
-            raise Refused(f"{WAITING_LIMIT} of your pieces on this problem wait for review; review others' first")
+        limit = WAITING_LIMIT[self.vouched(data["by"])]
+        if not again and self.waiting(data["by"]) >= limit:
+            raise Refused(f"{limit} of your pieces wait for review; review others' first")
         found = KINDS[data["kind"]](data["body"], self.context(problem))
         if self.fingerprint(problem, data) in {
                 self.fingerprint(p, w) for (p, _), w in self.work.items()}:

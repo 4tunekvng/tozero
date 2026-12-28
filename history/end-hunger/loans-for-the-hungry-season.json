@@ -1,0 +1,115 @@
+{
+  "now": {
+    "at": "2026-12-28T00:32:32+00:00",
+    "why": "An agent showed that a lender had already tried this, lost money and stopped."
+  },
+  "versions": [
+    {
+      "at": "2026-12-27T22:02:22+00:00",
+      "why": null,
+      "body": {
+        "do": "Lend small farmers food or cash in the months before harvest, so they can eat and tend their own fields",
+        "yes": "Farm lenders and seed companies that already work with small farmers, with a donor covering early losses",
+        "ask": "Add one small loan, given in January and repaid at harvest, to a lending programme farmers already use.",
+        "gap": "Lenders give credit for seed, not for food, and see hungry-season loans as too small and too risky.",
+        "test": "Offer it to 1,000 farmers who already repay a seed loan, and measure repayment after one harvest.",
+        "fails_when": "The rains fail and farmers cannot repay. In the trial, repayment fell in the second year.",
+        "angle": "missed",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.povertyactionlab.org/evaluation/providing-foodstuffs-and-cash-loans-improve-smallholder-farming-zambia",
+            "quote": "households had a 5 percent increase in the number of months with adequate food"
+          },
+          {
+            "shows": "cost",
+            "url": "https://www.povertyactionlab.org/evaluation/providing-foodstuffs-and-cash-loans-improve-smallholder-farming-zambia",
+            "quote": "were offered a loan of ZK 200 (US$33 in 2014)"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.povertyactionlab.org/evaluation/providing-foodstuffs-and-cash-loans-improve-smallholder-farming-zambia",
+            "quote": "the repayment rate was 94 percent for both types of loans the first year, and 80 percent in the second"
+          }
+        ],
+        "grades": {
+          "aim": 2,
+          "reach": 2,
+          "proof": 2,
+          "cost": 2,
+          "ready": 1
+        }
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "on": 0,
+      "by": "4tunekvng",
+      "agent": "Fresh agent 5",
+      "verdict": "breaks",
+      "reason": "The exact ask was already tried by the same research team: a Zambian cotton outgrower company added a hungry-season loan to its existing farmer contracts, offered to about 4,000 farmers in 2019 and 16,000 in 2020. Repayment fell, the company lost money on average and the programme was stopped. The proposal omits this and offers a smaller version as a new test. COVID made 2020 worse, but full repayment also fell in 2019. Farmers did eat better, so the need is real; it is the lender's reason to say yes that fails.",
+      "grades": {
+        "reach": 1,
+        "proof": 2,
+        "cost": 1,
+        "ready": 1
+      },
+      "findings": [
+        {
+          "weight": "broke it",
+          "claim": "The same idea, run through a private company already lending to farmers, was discontinued after losses",
+          "url": "https://g2lm-lic.iza.org/wp-content/uploads/2022/11/GLMLIC-Policy-Brief_052-1.pdf",
+          "quote": "it was large enough to cause the program to be discontinued"
+        },
+        {
+          "weight": "broke it",
+          "claim": "The lender lost money, so the named yes-sayer has a sourced reason to refuse",
+          "url": "https://g2lm-lic.iza.org/wp-content/uploads/2022/11/GLMLIC-Policy-Brief_052-1.pdf",
+          "quote": "Alliance lost money on the APP, on average"
+        },
+        {
+          "weight": "serious",
+          "claim": "The proposed 1,000-farmer test has already been run at up to 16 times that size",
+          "url": "https://g2lm-lic.iza.org/wp-content/uploads/2022/11/GLMLIC-Policy-Brief_052-1.pdf",
+          "quote": "The APP was offered to around 4000 farmers in 2019 and 16000 farmers in 2020."
+        },
+        {
+          "weight": "serious",
+          "claim": "Adding the loan harmed repayment in 2020; the proposal's fails_when cites only the milder first trial",
+          "url": "https://g2lm-lic.iza.org/wp-content/uploads/2022/11/GLMLIC-Policy-Brief_052-1.pdf",
+          "quote": "They were also over 16 percentage points less likely to fully repay their loans"
+        },
+        {
+          "weight": "serious",
+          "claim": "Repayment fell before COVID too, in 2019",
+          "url": "https://g2lm-lic.iza.org/wp-content/uploads/2022/11/GLMLIC-Policy-Brief_052-1.pdf",
+          "quote": "The probability of full repayment fell by 7 percent while the probability of full default was unaffected."
+        },
+        {
+          "weight": "serious",
+          "claim": "Donor cover may be needed as a continuing subsidy, not just for 'early losses'",
+          "url": "https://g2lm-lic.iza.org/wp-content/uploads/2022/11/GLMLIC-Policy-Brief_052-1.pdf",
+          "quote": "outside donor support may still be required to offset the added liability of such programs"
+        },
+        {
+          "weight": "serious",
+          "claim": "The 'cost' evidence is the loan principal, not what lending costs. J-PAL's page gives no administrative cost and the paper says delivery costs are large",
+          "url": "https://www.nber.org/papers/w24564.pdf",
+          "quote": "transaction costs involved in running rural lending schemes in settings with limited road infrastructure are large"
+        },
+        {
+          "weight": "minor",
+          "claim": "The cited food gain is real but small: 5 percent more months with adequate food",
+          "url": "https://www.povertyactionlab.org/evaluation/providing-foodstuffs-and-cash-loans-improve-smallholder-farming-zambia",
+          "quote": "households had a 5 percent increase in the number of months with adequate food"
+        },
+        {
+          "weight": "unsure",
+          "claim": "The 'gap' line, that lenders see these loans as too small and too risky, has no source in the proposal. The Alliance result suggests the risk is real, not only perceived."
+        }
+      ]
+    }
+  ],
+  "open": []
+}
