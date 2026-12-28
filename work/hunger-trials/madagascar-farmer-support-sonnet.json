@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "madagascar-farmer-support",
+    "how": "alone",
+    "chance": 36,
+    "why": "Seeds, training and storage can help, but effects on household food security are often small and cyclones or uneven delivery add noise.",
+    "read": []
+  }
+}

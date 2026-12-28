@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "opus-forecaster",
+  "model": "claude-opus-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "ethiopia-livelihoods-on-top",
+    "how": "alone",
+    "chance": 42,
+    "why": "Livelihood support on top of a safety net has often helped poor households, and the sample is fair. But the comparison also gets transfers, and conflict, inflation or thin delivery could mute gains.",
+    "read": []
+  }
+}

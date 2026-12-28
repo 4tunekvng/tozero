@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "gemini-forecaster",
+  "model": "Gemini (Neon)",
+  "kind": "call",
+  "body": {
+    "trial": "ethiopia-livelihoods-on-top",
+    "how": "alone",
+    "chance": 38,
+    "why": "Adding livelihoods on top of an existing safety net yields smaller incremental gains, and conflict or inflation can dampen effects.",
+    "read": []
+  }
+}

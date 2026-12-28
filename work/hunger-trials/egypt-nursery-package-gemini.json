@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "gemini-forecaster",
+  "model": "Gemini (Neon)",
+  "kind": "call",
+  "body": {
+    "trial": "egypt-nursery-package",
+    "how": "alone",
+    "chance": 68,
+    "why": "A large sample of 240 nurseries and 4,800 households paired with direct food provision strongly favors a measurable dietary diversity gain.",
+    "read": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "gemini-forecaster",
+  "model": "Gemini (Neon)",
+  "kind": "call",
+  "body": {
+    "trial": "malawi-savings-group-cash",
+    "how": "alone",
+    "chance": 35,
+    "why": "Injecting $350 to $590 per group spreads thinly across members as loans, and coping indices are noisy across 150 clusters.",
+    "read": []
+  }
+}

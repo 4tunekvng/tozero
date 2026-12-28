@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "malawi-cash-or-business-kit",
+    "how": "alone",
+    "chance": 12,
+    "why": "A business package of similar value may raise income as much as or more than cash by the endline, so cash clearly winning on consumption is unlikely.",
+    "read": []
+  }
+}

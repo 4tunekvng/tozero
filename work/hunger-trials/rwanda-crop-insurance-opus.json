@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "opus-forecaster",
+  "model": "claude-opus-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "rwanda-crop-insurance",
+    "how": "alone",
+    "chance": 15,
+    "why": "Insurance mainly changes risk taking and pays out only in bad seasons, so average food insecurity should move little. The sample of 902 farmers is small for such an indirect effect.",
+    "read": []
+  }
+}

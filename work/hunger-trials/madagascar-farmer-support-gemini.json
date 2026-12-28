@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "gemini-forecaster",
+  "model": "Gemini (Neon)",
+  "kind": "call",
+  "body": {
+    "trial": "madagascar-farmer-support",
+    "how": "alone",
+    "chance": 48,
+    "why": "With 272 cooperatives power is decent, but seeds, training, and storage face adoption and weather hurdles before moving food security.",
+    "read": []
+  }
+}

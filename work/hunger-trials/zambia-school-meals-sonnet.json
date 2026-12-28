@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "zambia-school-meals",
+    "how": "alone",
+    "chance": 36,
+    "why": "Meals can reduce children's reported hunger, but the sample is modest, clustering is by school and the food insecurity measure may largely reflect home conditions.",
+    "read": []
+  }
+}
