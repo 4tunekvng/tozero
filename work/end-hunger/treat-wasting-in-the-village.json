@@ -5,11 +5,11 @@
   "kind": "bet",
   "body": {
     "do": "Let community health workers treat malnourished children in their own village, not only at a health centre",
-    "yes": "Health ministries in the Sahel and Horn of Africa, with UNICEF supplying the food",
-    "ask": "Change the national treatment protocol so trained community health workers can admit, feed and discharge children.",
-    "gap": "Protocols keep treatment in clinics and split severe from moderate cases, so families far from a clinic go without.",
-    "test": "Run it for six months in one district that has health workers and food in stock, and count children treated against last year.",
-    "fails_when": "Health workers are unpaid or overloaded, or the therapeutic food runs out. The trial was in one region of Mali.",
+    "yes": "Niger's health ministry, or another that still limits this to emergencies, with UNICEF supplying the food",
+    "ask": "Let trained community health workers treat children in any village far from a clinic, not only in emergencies, using the simplified protocol.",
+    "gap": "Mali has allowed it since 2015 and Ethiopia does it in most health posts. Niger's protocol, as of 2023, allows it only in exceptional circumstances. That must be checked again before anyone asks.",
+    "test": "Run it for six months in one district and compare with similar districts: children treated, recovered and died.",
+    "fails_when": "Health workers are unpaid or the food runs out. The best result, 92.9%, needed the simplified protocol too. Across studies, care was similar to clinics or slightly worse.",
     "angle": "copy",
     "evidence": [
       {
@@ -21,11 +21,16 @@
         "shows": "cost",
         "url": "https://pubmed.ncbi.nlm.nih.gov/39833749/",
         "quote": "the cost per child treated was 272 US$, 179 US$ and 210US$ in the Control, Intervention 1 and 2 groups"
+      },
+      {
+        "shows": "limit",
+        "url": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD015311/abstract",
+        "quote": "compared with treatment by health professionals, may lead to similar or slightly poorer outcomes"
       }
     ],
     "grades": {
-      "reach": 2,
-      "proof": 2,
+      "reach": 1,
+      "proof": 3,
       "cost": 3,
       "ready": 2
     }

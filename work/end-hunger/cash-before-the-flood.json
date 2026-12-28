@@ -5,17 +5,17 @@
   "kind": "bet",
   "body": {
     "do": "Send cash to the poorest families when a flood is forecast, days before the water comes",
-    "yes": "The UN emergency fund and the World Food Programme, with national disaster agencies",
-    "ask": "Move a set share of disaster money to payments that a published forecast sets off by itself.",
-    "gap": "Money is released once a disaster is on the news. Paying early means accepting that some forecasts will be wrong.",
-    "test": "Pick one river with a good forecast, enrol families now, and pay half of them early and half at the usual time next season.",
-    "fails_when": "The forecast is wrong, families have no phone or account, or shops have no food left to buy.",
+    "yes": "The UN emergency relief chief, who runs the UN emergency fund",
+    "ask": "Set and publish the share of the fund that a flood forecast releases by itself, and raise it each year.",
+    "gap": "The fund already does this for some floods, but most of its money still moves after the disaster, and no target share is published that we could find.",
+    "test": "Next season, in one river basin already covered, check if the cash lands before the peak, how many alarms were false, and the full cost for each family.",
+    "fails_when": "The forecast is wrong, families have no phone or account, or shops are empty. The gain over paying later is small, and it closes once the later group is paid.",
     "angle": "early",
     "evidence": [
       {
         "shows": "effect",
-        "url": "https://www.cgdev.org/blog/cash-calamity-anticipatory-action-flood-resilience",
-        "quote": "They were 52 percent less likely to go a full day without eating during the floods"
+        "url": "https://bfi.uchicago.edu/insights/fast-action-for-floods-why-timing-matters-in-humanitarian-cash-transfers/",
+        "quote": "Households assigned to FbAA have a food consumption score that is 1.1 points (2.4%) higher"
       },
       {
         "shows": "cost",
@@ -24,13 +24,13 @@
       },
       {
         "shows": "limit",
-        "url": "https://www.cgdev.org/blog/cash-calamity-anticipatory-action-flood-resilience",
-        "quote": "we do not compare the impact of anticipatory cash to post-flood cash transfers"
+        "url": "https://bfi.uchicago.edu/insights/fast-action-for-floods-why-timing-matters-in-humanitarian-cash-transfers/",
+        "quote": "both groups have similar food security and coping strategy scores"
       }
     ],
     "grades": {
-      "reach": 2,
-      "proof": 2,
+      "reach": 1,
+      "proof": 3,
       "cost": 2,
       "ready": 2
     }

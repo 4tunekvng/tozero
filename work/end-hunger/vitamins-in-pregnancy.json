@@ -5,11 +5,11 @@
   "kind": "bet",
   "body": {
     "do": "Give pregnant women in poorer countries a full vitamin and mineral tablet instead of iron and folic acid alone",
-    "yes": "The World Health Organization's antenatal guideline group, then health ministries",
-    "ask": "Reopen the 2020 decision not to recommend the fuller tablet over iron and folic acid, now that new trials are in.",
-    "gap": "UNICEF says the missing WHO advice holds back demand, and is already pressing for a change. The updated Cochrane review, out in December 2026, is the new fact.",
-    "test": "Ask one ministry that still buys iron and folic acid to switch in some districts first, and compare birth weights in clinic records.",
-    "fails_when": "Women do not get or take the tablets. The review found no clear cut in newborn or infant deaths, so the gain may stop at birth weight.",
+    "yes": "The World Health Organization's guideline steering group, which picks what is reopened, then its antenatal guideline group",
+    "ask": "Reopen the 2020 decision to back the fuller tablet only in research, and rule on the doubts it named: iron dose, cost, and what the birth weight gain means.",
+    "gap": "UNICEF says missing WHO advice holds back demand. The 12% cut in low birth weight is what WHO saw in 2020. The 8% cut in small-for-age births is new, and donor-funded supply is now cheaper.",
+    "test": "Use a country already switching district by district, such as Indonesia: compare birth weight and anaemia where the change came early and where it came late.",
+    "fails_when": "Women do not get or take the tablets. There was no clear cut in deaths, caesareans may rise, and children followed up later were no taller or heavier, so the link to hunger is weak.",
     "angle": "rule",
     "evidence": [
       {
@@ -20,19 +20,24 @@
       {
         "shows": "cost",
         "url": "https://www.unicef.org/supply/market-update-multiple-micronutrient-supplements-mms",
-        "quote": "close to price parity with iron-folic acid (IFA), demonstrating that a lower benchmark price per 180-tablet bottle is achievable at scale"
+        "quote": "brought donor-funded MMS supply close to price parity with iron-folic acid (IFA), demonstrating that a lower benchmark price per 180-tablet bottle is achievable at scale"
       },
       {
         "shows": "limit",
         "url": "https://www.cochrane.org/about-us/news/taking-extra-vitamins-during-pregnancy-benefits-newborns",
         "quote": "However, supplementation did not clearly reduce deaths"
+      },
+      {
+        "shows": "limit",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27306908/",
+        "quote": "Six trials investigated anthropometry and found no difference at follow-up in weight-for-age z score"
       }
     ],
     "grades": {
       "reach": 2,
       "proof": 3,
       "cost": 3,
-      "ready": 3
+      "ready": 2
     }
   }
 }
