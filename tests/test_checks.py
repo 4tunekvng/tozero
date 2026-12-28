@@ -1,6 +1,8 @@
 import base64
 import json
+import os
 import re
+import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -579,6 +581,23 @@ def call(by="ada", model="m", **changes):
         "why": "Free meals at school usually cut the hunger that pupils report.", **changes}})
 
 
+TWO = {"how": "argued", "read": ["zambia-bo-m", "zambia-cy-m"]}
+
+
+def reported(made, *names, yes=True, day="2027-06-01"):
+    """Trials that have a result, and work that arrived the day before it came out."""
+    for name in names:
+        made.trials[name] = {**made.trials[name],
+                             "result": {"yes": yes, "url": "https://a.org/r", "published": day}}
+    made.arrived = {k: "2027-05-31" for k in made.work}
+    return made
+
+
+def round_one(root):
+    for by in ("bo", "cy"):
+        save(root, f"work/hunger-trials/zambia-{by}-m.json", call(by, chance=40 if by == "bo" else 80))
+
+
 @pytest.mark.parametrize("changes, why", [
     ({"trial": "made-up"}, "no such trial"),
     ({"chance": 100}, "1 to 99"),
@@ -588,11 +607,21 @@ def call(by="ada", model="m", **changes):
     ({"how": "argued", "read": ["zambia-bo-m", "chad-bo-m"]}, "two or more calls"),
 ])
 def test_a_careless_call_is_refused(root, changes, why):
-    save(root, "work/hunger-trials/zambia-bo-m.json", call("bo"))
+    round_one(root)
     save(root, "work/hunger-trials/chad-bo-m.json", call("bo", trial="chad-cash-and-seeds"))
     assert ledger(root).check(CALL, call())
     with pytest.raises(Refused, match=why):
         ledger(root).check(CALL, call(**changes))
+
+
+def test_a_model_answers_alone_before_it_reads_two_others(root):
+    round_one(root)
+    with pytest.raises(Refused, match="alone on this trial first"):
+        ledger(root).check(CALL, call(**TWO))
+    save(root, "work/hunger-trials/zambia-ada-1.json", call())
+    assert ledger(root).check(CALL, call(**TWO))
+    with pytest.raises(Refused, match="two or more other models"):
+        ledger(root).check(CALL, call(how="argued", read=["zambia-ada-1", "zambia-bo-m"]))
 
 
 def test_a_call_is_made_once_and_only_before_the_trial_reports(root):
@@ -600,39 +629,70 @@ def test_a_call_is_made_once_and_only_before_the_trial_reports(root):
     with pytest.raises(Refused, match="already been sent"):
         ledger(root).check(CALL.replace("-m.", "-again."), call(chance=99))
     assert ledger(root).check(CALL.replace("-m.", "-other."), call(model="other"))
-    late = ledger(root)
-    late.trials["zambia-school-meals"] = {**late.trials["zambia-school-meals"], "result": {"yes": True}}
+    late = reported(ledger(root), "zambia-school-meals")
     with pytest.raises(Refused, match="has reported"):
         late.check(CALL.replace("ada", "bo"), call("bo"))
 
 
-def test_arguing_is_scored_against_a_plain_average_of_the_same_trials(root):
-    names = [f"work/hunger-trials/zambia-{by}.json"
-             for by in ("ada-1", "bob-1", "ada-2", "bob-2")]
-    save(root, names[0], call("ada", chance=40))
-    save(root, names[1], call("bob", chance=80))
-    for name, by in zip(names[2:], ("ada", "bob"), strict=True):
-        save(root, name, call(by, how="argued", chance=90, read=["zambia-ada-1", "zambia-bob-1"]))
-    save(root, "work/hunger-trials/chad-ada-1.json", call(trial="chad-cash-and-seeds", chance=5))
-    made = ledger(root)
-    assert board(made)["trials"]["scored"] == 0 and board(made)["trials"]["error"] == {}
-    for name in ("zambia-school-meals", "chad-cash-and-seeds"):
-        made.trials[name] = {**made.trials[name], "result": {"yes": True}}
+def test_arguing_is_scored_against_the_same_models_alone(root):
+    round_one(root)
+    for by in ("bo", "cy"):
+        save(root, f"work/hunger-trials/zambia-{by}-2.json", call(by, **TWO, chance=90))
+    save(root, "work/hunger-trials/zambia-di-m.json", call("di", chance=1))  # never argued
+    save(root, "work/hunger-trials/chad-bo-m.json", call("bo", trial="chad-cash-and-seeds", chance=5))
+    assert board(ledger(root))["trials"]["error"] == {}
+    made = reported(ledger(root), "zambia-school-meals", "chad-cash-and-seeds")
     found = board(made)["trials"]
     assert found["scored"] == 1  # nobody argued over Chad, so no method is scored on it
-    assert found["error"] == {"alone": 0.2, "average": 0.16, "argued": 0.01, "same": 0.01}
-    assert made.status(("hunger-trials", "zambia-ada-1")) == "scored"
+    assert found["error"] == {"alone": 0.2, "average": 0.16, "argued": 0.01, "same": 0.397}
+    assert made.status(("hunger-trials", "zambia-bo-m")) == "scored"
 
 
-def test_a_model_that_did_not_argue_is_left_out_of_the_comparison(root):
-    save(root, "work/hunger-trials/zambia-ada-1.json", call("ada", chance=40))
-    save(root, "work/hunger-trials/zambia-bob-1.json", call("bob", chance=99))
-    save(root, "work/hunger-trials/zambia-ada-2.json",
-         call("ada", how="argued", chance=40, read=["zambia-ada-1", "zambia-bob-1"]))
-    made = ledger(root)
-    made.trials["zambia-school-meals"] = {**made.trials["zambia-school-meals"], "result": {"yes": True}}
-    error = board(made)["trials"]["error"]
-    assert error["alone"] == error["average"] == error["argued"] == 0.36
+def test_a_stranger_and_a_late_call_are_shown_but_move_nothing(root):
+    round_one(root)
+    for by in ("bo", "cy"):
+        save(root, f"work/hunger-trials/zambia-{by}-2.json", call(by, **TWO, chance=90))
+    before = board(reported(ledger(root), "zambia-school-meals"))["trials"]
+    save(root, "work/hunger-trials/zambia-ada-1.json", call(chance=1))
+    save(root, "work/hunger-trials/zambia-ada-2.json", call(**TWO, chance=1))
+    save(root, "work/hunger-trials/zambia-ed-1.json", call("ed", chance=99))
+    save(root, "work/hunger-trials/zambia-ed-2.json", call("ed", **TWO, chance=99))
+    made = reported(ledger(root), "zambia-school-meals")
+    made.arrived[("hunger-trials", "zambia-ed-1")] = "2027-06-01"
+    made.arrived.pop(("hunger-trials", "zambia-ed-2"))
+    after = board(made)["trials"]
+    for key in ("scored", "needed", "moved", "error"):
+        assert after[key] == before[key]
+    trial = next(t for t in after["trials"] if t["id"] == "zambia-school-meals")
+    assert [c["counts"] for c in trial["calls"]].count(False) == 4 and trial["argued"] == 90
+
+
+def test_the_day_a_call_arrived_comes_from_the_commit(tmp_path):
+    def git(*args, day="2027-01-05"):
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=a", "-c", "user.email=a@a.org",
+                        *args], check=True, capture_output=True,
+                       env={**os.environ, "GIT_COMMITTER_DATE": f"{day}T00:30:00+02:00",
+                            "GIT_AUTHOR_DATE": "2020-01-01T00:00:00Z"})
+    git("init")
+    save(tmp_path, CALL, call())
+    git("add", "."), git("commit", "-m", "a")
+    assert Ledger(tmp_path, NOW).arrived == {("hunger-trials", "zambia-ada-m"): "2027-01-04"}
+    save(tmp_path, CALL, call(chance=99))
+    git("add", "."), git("commit", "-m", "b", day="2027-03-02")
+    assert Ledger(tmp_path, NOW).arrived == {("hunger-trials", "zambia-ada-m"): "2027-03-01"}
+
+
+@pytest.mark.parametrize("result", [
+    {"yes": True}, {"yes": 1, "url": "https://a.org", "published": "2027-01-01"},
+    {"yes": True, "url": "http://a.org", "published": "2027-01-01"},
+    {"yes": True, "url": "https://a.org", "published": "January"}])
+def test_a_result_without_its_link_and_day_stops_the_build(root, result):
+    text = json.loads((REPO / "data" / "trials.json").read_text("utf-8"))
+    text["trials"][0]["result"] = result
+    (root / "data").unlink(), (root / "data").mkdir()
+    (root / "data" / "trials.json").write_text(json.dumps(text))
+    with pytest.raises(ValueError, match="a result needs"):
+        Ledger(root, NOW).trials  # noqa: B018
 
 
 def test_a_smaller_difference_takes_more_trials_to_see():

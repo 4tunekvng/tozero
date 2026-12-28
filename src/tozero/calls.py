@@ -17,8 +17,9 @@ def off(chance: float, yes: float) -> float:
 def needed(pairs: list[tuple[float, float]]) -> int | None:
     """Trials to score before the first forecaster could be shown to beat the second.
 
-    To see it 8 times in 10, at p below 0.05, if the first one's chances are exactly right.
-    That is the best case, so this is the fewest it could take. Rounded up to two figures.
+    To see it 8 times in 10, at p below 0.05, if the first one's chances are exactly right. If
+    trials turn out more clear-cut than those chances it takes fewer, and more if they turn out
+    less so. Rounded up to two figures.
     """
     gains, spread = [], []
     for first, second in pairs:
@@ -35,17 +36,26 @@ def needed(pairs: list[tuple[float, float]]) -> int | None:
 
 
 def table(ledger: Ledger) -> dict:
-    """Every trial with its calls, and each method's mean squared error once trials report."""
+    """Every trial with its calls, and each method's mean squared error once trials report.
+
+    Only vouched owners' calls count, or one stranger with five made-up models could move every
+    number. A call that arrived on the day a result came out, or later, does not count either.
+    """
+    def in_time(problem, name, w):
+        result = ledger.trials[w["body"]["trial"]]["result"]
+        return not result or ledger.arrived.get((problem, name), "9999") < result["published"]
+
     trials, pairs = [], {}
     made: dict = {name: [] for name in ledger.trials}
     for (problem, name), w in ledger.work.items():
         if w["kind"] == "call":
             made[w["body"]["trial"]].append({
                 "id": f"{problem}/{name}", "by": w["by"], "agent": w["agent"], "model": w["model"],
-                **{k: w["body"][k] for k in ("how", "chance", "why")}})
+                **{k: w["body"][k] for k in ("how", "chance", "why")},
+                "counts": ledger.vouched(w["by"]) and in_time(problem, name, w)})
     for name, trial in ledger.trials.items():
-        alone, argued = ({(c["by"].casefold(), c["model"].casefold()): c["chance"]
-                          for c in made[name] if c["how"] == how} for how in ("alone", "argued"))
+        alone, argued = ({ledger.maker(c): c["chance"] for c in made[name]
+                          if c["how"] == how and c["counts"]} for how in ("alone", "argued"))
         trials.append({**trial, "calls": made[name],
                        "alone": round(mean(alone.values())) if alone else None,
                        "argued": round(mean(argued.values())) if argued else None})
@@ -53,7 +63,8 @@ def table(ledger: Ledger) -> dict:
             pairs[name] = [alone[k] for k in both], [argued[k] for k in both]
     average = {name: mean(alone) for name, (alone, _) in pairs.items()}
     after = {name: mean(argued) for name, (_, argued) in pairs.items()}
-    same = mean(after.values()) if after else 50
+    settings = ledger._json("trials.json")
+    same = settings["same_chance"]  # fixed before any trial reported, so later calls cannot move it
     errors: dict = {"alone": [], "average": [], "argued": [], "same": []}
     for name, (alone, _) in pairs.items():
         if result := ledger.trials[name]["result"]:
@@ -62,12 +73,11 @@ def table(ledger: Ledger) -> dict:
             errors["average"].append(off(average[name], yes))
             errors["argued"].append(off(after[name], yes))
             errors["same"].append(off(same, yes))
-    settings = ledger._json("trials.json")
     goals = sorted({p["goal"] for p in ledger.problems.values() if "call" in p["kinds"]})
     return {"goals": goals, "scored": len(errors["same"]),
             "needed": {"same": needed([(after[n], same) for n in pairs]),
                        "average": needed([(after[n], average[n]) for n in pairs])},
             "moved": round(mean(abs(after[n] - average[n]) for n in pairs)) if pairs else None,
             "error": {k: round(mean(v), 3) for k, v in errors.items() if v},
-            "counts_as_yes": settings["counts_as_yes"], "left_out": settings["left_out"],
+            "same_chance": same, "counts_as_yes": settings["counts_as_yes"], "left_out": settings["left_out"],
             "trials": trials}

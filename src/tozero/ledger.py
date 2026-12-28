@@ -11,6 +11,7 @@ serves a big one. Status is worked out from these files every time. Nobody sets 
 import hashlib
 import json
 import re
+import subprocess
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from functools import cached_property
@@ -106,7 +107,31 @@ class Ledger:
 
     @cached_property
     def trials(self) -> dict[str, dict]:
-        return {t["id"]: t for t in self._json("trials.json")["trials"]}
+        found = {t["id"]: t for t in self._json("trials.json")["trials"]}
+        for name, t in found.items():
+            if (r := t["result"]) and not (
+                    type(r.get("yes")) is bool and str(r.get("url")).startswith("https://")
+                    and re.fullmatch(r"20\d\d-\d\d-\d\d", str(r.get("published")))):
+                raise ValueError(f"{name}: a result needs `yes`, `url` and the day it was `published`")
+        return found
+
+    @cached_property
+    def arrived(self) -> dict[tuple[str, str], str]:
+        """The UTC day each piece of work was last committed, by GitHub's clock once it is merged.
+
+        A shallow copy of the repository makes old work look new, never the other way round.
+        """
+        log = subprocess.run(
+            ["git", "-C", str(self.root), "log", "--diff-filter=AM", "--no-renames", "--relative",
+             "--format=@%ct", "--name-only", "--", "work"],
+            capture_output=True, text=True, check=True).stdout
+        found, day = {}, ""
+        for line in log.splitlines():
+            if line.startswith("@"):
+                day = datetime.fromtimestamp(int(line[1:]), UTC).date().isoformat()
+            elif m := WORK.fullmatch(line):
+                found[m.groups()] = max(day, found.get(m.groups(), ""))
+        return found
 
     @cached_property
     def work(self) -> dict[tuple[str, str], dict]:
@@ -231,14 +256,30 @@ class Ledger:
             raise Refused(f"{limit} of your pieces wait for review; review others' first")
         found = KINDS[data["kind"]](data["body"], self.context(problem))
         if data["kind"] == "call":
-            models = {w["model"].casefold() for w in self.work.values() if w["kind"] == "call"
-                      and w["by"].casefold() == data["by"].casefold()}
-            if len(models | {data["model"].casefold()}) > MODELS:
-                raise Refused(f"one owner can send calls from {MODELS} models at most")
+            self._check_maker(problem, data)
         if self.fingerprint(problem, data) in {
                 self.fingerprint(p, w) for (p, _), w in self.work.items()}:
             raise Refused("this has already been sent")
         return found
+
+    @staticmethod
+    def maker(call: dict) -> tuple[str, str]:
+        """One model run by one owner."""
+        return call["by"].casefold(), call["model"].casefold()
+
+    def _check_maker(self, problem: str, data: dict) -> None:
+        """A model answers alone first, then reads what at least two others said alone."""
+        me, body = self.maker(data), data["body"]
+        calls = {k[1]: w for k, w in self.work.items() if w["kind"] == "call"}
+        models = {self.maker(w) for w in calls.values() if self.maker(w)[0] == me[0]}
+        if len(models | {me}) > MODELS:
+            raise Refused(f"one owner can send calls from {MODELS} models at most")
+        if body["how"] == "argued":
+            if not any(self.maker(w) == me and w["body"]["how"] == "alone"
+                       and w["body"]["trial"] == body["trial"] for w in calls.values()):
+                raise Refused("send this model's call made alone on this trial first")
+            if len({self.maker(calls[r]) for r in body["read"]} - {me}) < 2:
+                raise Refused("`read` needs calls from two or more other models")
 
     @staticmethod
     def fingerprint(problem: str, work: dict) -> str:
@@ -254,7 +295,7 @@ class Ledger:
         if kind in ("forecast", "expert"):
             same.append(work["by"].casefold())
         if kind == "call":  # one call for each model an owner runs, alone and argued
-            same += [work["by"].casefold(), work["model"].casefold()]
+            same += Ledger.maker(work)
         return hashlib.sha256(json.dumps([problem, kind, same]).encode()).hexdigest()
 
     def _check_review(self, key, name: str, data: dict, owner: str | None) -> dict:

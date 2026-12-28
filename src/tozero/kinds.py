@@ -262,7 +262,7 @@ def call(body: dict, ctx: Context) -> dict:
         raise Refused("a call made alone has read nobody else's: leave `read` empty")
     if body["how"] == "argued" and (len(others) < 2 or len(others) < len(body["read"])):
         raise Refused("list in `read` the two or more calls made alone on this trial that you read")
-    return {"found": f"{body['chance']}% on {body['trial']}, before it reported"}
+    return {"found": f"{body['chance']}% on {body['trial']}, which has no result here yet"}
 
 
 def passage(body: dict, ctx: Context) -> dict:

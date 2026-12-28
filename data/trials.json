@@ -1,6 +1,8 @@
 {
  "about": "Registered trials with no public result when last checked. A maintainer adds a trial, and its result when it reports. Read from the AEA RCT Registry.",
  "counts_as_yes": "At the first endline the authors report, the main estimate for this outcome favours the first group with p below 0.05. If several measures are reported, the one named here counts; if it is not named, the first in the registration.",
+ "same_chance": 37,
+ "same_chance_note": "What the forecasts must beat: this chance for every trial. It is the average after arguing in the first round, fixed on 2026-12-28 before any trial reported.",
  "trials": [
   {
    "id": "malawi-savings-group-cash",
