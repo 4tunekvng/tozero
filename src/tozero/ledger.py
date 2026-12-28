@@ -103,6 +103,10 @@ class Ledger:
         return deaths.load(self.root / "data" / "ucdp_deaths_by_country_month.csv")
 
     @cached_property
+    def trials(self) -> dict[str, dict]:
+        return {t["id"]: t for t in self._json("trials.json")["trials"]}
+
+    @cached_property
     def work(self) -> dict[tuple[str, str], dict]:
         return {(p.parent.name, p.stem): json.loads(p.read_text("utf-8"))
                 for p in sorted((self.root / "work").glob("*/*.json")) if not p.is_symlink()}
@@ -142,7 +146,9 @@ class Ledger:
         return Context(self.problems[problem], self.now, newest,
                        {c: v["names"] for c, v in self.countries.items()}, self.table, standing,
                        backed, self.settings["organizations"], self.settings["repo"],
-                       frozenset(self.settings["angles"]), self.read)
+                       frozenset(self.settings["angles"]), self.trials,
+                       {k[1]: w["body"]["trial"] for k, w in self.work.items()
+                        if w["kind"] == "call" and w["body"]["how"] == "alone"}, self.read)
 
     def about(self, bet: tuple[str, str], kind: str) -> list[tuple[str, str]]:
         """The work of one kind that is about one bet."""
@@ -167,7 +173,7 @@ class Ledger:
                 and views.count("worth testing") > len(views) / 2)
 
     def status(self, key: tuple[str, str]) -> str:
-        """checked, confirmed, disputed or broken; a forecast is waiting, then scored.
+        """checked, confirmed, disputed or broken; a forecast or a call is waiting, then scored.
 
         Anyone's objection makes a piece disputed. Only vouched owners, two of them more than
         disagree, can make it stand or break: one stranger with spare accounts must not.
@@ -175,6 +181,8 @@ class Ledger:
         work = self.work[key]
         if work["kind"] == "forecast":
             return "scored" if work["body"]["month"] in self.table.months else "waiting"
+        if work["kind"] == "call":
+            return "scored" if self.trials[work["body"]["trial"]]["result"] else "waiting"
         if work["kind"] == "expert":
             return "confirmed"  # a listed person signed it
         reviews = self.reviews.get(key, ())
@@ -231,18 +239,21 @@ class Ledger:
         parts = {"bet": ("do",), "answer": ("text",), "passage": ("text",),
                  "expert": ("bet",), "case": ("bet", "text"),
                  "result": ("bet", "who", "stage"),
-                 "fact": ("country", "year", "value"), "forecast": ("month",)}[kind]
+                 "fact": ("country", "year", "value"), "forecast": ("month",),
+                 "call": ("trial", "how")}[kind]
         same = [tidy(str(float(v) if isinstance(v, (int, float)) else v))
                 for v in (body[p] for p in parts)]
         if kind in ("forecast", "expert"):
             same.append(work["by"].casefold())
+        if kind == "call":  # one call for each model an owner runs, alone and argued
+            same += [work["by"].casefold(), work["model"].casefold()]
         return hashlib.sha256(json.dumps([problem, kind, same]).encode()).hexdigest()
 
     def _check_review(self, key, name: str, data: dict, owner: str | None) -> dict:
         if key not in self.work:
             raise Refused("there is no such piece of work")
         work = self.work[key]
-        if work["kind"] == "forecast":
+        if work["kind"] in ("forecast", "call"):
             raise Refused("forecasts are scored by what happens, not by review")
         if work["kind"] == "expert":
             raise Refused("an expert's view is not reviewed; send your own review of the bet")

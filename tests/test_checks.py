@@ -570,6 +570,58 @@ def test_a_forecast_is_scored_when_the_records_arrive(root):
     assert item["status"] == "scored" and item["score"]["error"] > item["score"]["to_beat"] > 0
 
 
+CALL = "work/hunger-trials/zambia-ada-m.json"
+
+
+def call(by="ada", model="m", **changes):
+    return json.dumps({"by": by, "agent": "a", "model": model, "kind": "call", "body": {
+        "trial": "zambia-school-meals", "how": "alone", "chance": 60, "read": [],
+        "why": "Free meals at school usually cut the hunger that pupils report.", **changes}})
+
+
+@pytest.mark.parametrize("changes, why", [
+    ({"trial": "made-up"}, "no such trial"),
+    ({"chance": 100}, "1 to 99"),
+    ({"chance": 0.6}, "wrong type"),
+    ({"read": ["zambia-bo-m"]}, "leave `read` empty"),
+    ({"how": "argued"}, "two or more calls"),
+    ({"how": "argued", "read": ["zambia-bo-m", "chad-bo-m"]}, "two or more calls"),
+])
+def test_a_careless_call_is_refused(root, changes, why):
+    save(root, "work/hunger-trials/zambia-bo-m.json", call("bo"))
+    save(root, "work/hunger-trials/chad-bo-m.json", call("bo", trial="chad-cash-and-seeds"))
+    assert ledger(root).check(CALL, call())
+    with pytest.raises(Refused, match=why):
+        ledger(root).check(CALL, call(**changes))
+
+
+def test_a_call_is_made_once_and_only_before_the_trial_reports(root):
+    save(root, CALL, call())
+    with pytest.raises(Refused, match="already been sent"):
+        ledger(root).check(CALL.replace("-m.", "-again."), call(chance=99))
+    assert ledger(root).check(CALL.replace("-m.", "-other."), call(model="other"))
+    late = ledger(root)
+    late.trials["zambia-school-meals"] = {**late.trials["zambia-school-meals"], "result": {"yes": True}}
+    with pytest.raises(Refused, match="has reported"):
+        late.check(CALL.replace("ada", "bo"), call("bo"))
+
+
+def test_arguing_is_scored_against_a_plain_average_of_the_same_trials(root):
+    names = [f"work/hunger-trials/zambia-{by}.json" for by in ("ada-1", "bob-1", "ada-2")]
+    save(root, names[0], call("ada", chance=40))
+    save(root, names[1], call("bob", chance=80))
+    save(root, names[2], call("ada", how="argued", chance=90, read=["zambia-ada-1", "zambia-bob-1"]))
+    save(root, "work/hunger-trials/chad-ada-1.json", call(trial="chad-cash-and-seeds", chance=5))
+    made = ledger(root)
+    assert board(made)["trials"]["scored"] == 0 and board(made)["trials"]["error"] == {}
+    for name in ("zambia-school-meals", "chad-cash-and-seeds"):
+        made.trials[name] = {**made.trials[name], "result": {"yes": True}}
+    found = board(made)["trials"]
+    assert found["scored"] == 1  # nobody argued over Chad, so no method is scored on it
+    assert found["error"] == {"alone": 0.2, "average": 0.16, "argued": 0.01, "coin": 0.25}
+    assert made.status(("hunger-trials", "zambia-ada-1")) == "scored"
+
+
 def test_the_bar_matches_the_war_projects_published_backtest():
     table = deaths.load(REPO / "data" / "ucdp_deaths_by_country_month.csv")
     months, total = [m for m in table.months if m >= "2025-01"], 0

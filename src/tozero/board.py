@@ -5,7 +5,7 @@ from collections import defaultdict
 from math import prod
 from statistics import median_low
 
-from . import deaths
+from . import calls, deaths
 from .kinds import GRADES, OLD_AFTER
 from .ledger import NEEDED, WAITING_LIMIT, Ledger
 
@@ -97,7 +97,7 @@ def board(ledger: Ledger, talk: dict | None = None) -> dict:
         status = ledger.status(key)
         item = {**w, "id": "/".join(key), "problem": key[0], "status": status,
                 "reviews": ledger.reviews.get(key, [])}
-        if status == "scored":
+        if w["kind"] == "forecast" and status == "scored":
             item["score"] = score(ledger, w)
         if w["kind"] == "bet":
             item["leverage"] = leverage(ledger, key)
@@ -136,6 +136,7 @@ def board(ledger: Ledger, talk: dict | None = None) -> dict:
         "vouched": ledger.settings["vouched"],
         "doors": ledger.settings["doors"],
         "talk": talk or {},
+        "trials": calls.table(ledger),
         "angles": ledger.settings["angles"],
         "countries": {c: [v["names"][0], v["un"]] for c, v in ledger.countries.items()},
         "problems": problems,

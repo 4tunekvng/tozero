@@ -1,0 +1,300 @@
+{
+ "about": "Registered trials with no public result when last checked. A maintainer adds a trial, and its result when it reports. Read from the AEA RCT Registry.",
+ "counts_as_yes": "At the first endline the authors report, the main estimate for this outcome favours the first group with p below 0.05. If several measures are reported, the one named here counts; if it is not named, the first in the registration.",
+ "trials": [
+  {
+   "id": "malawi-savings-group-cash",
+   "country": "MWI",
+   "ends": "2026-11-30",
+   "give": "Village savings groups that get a cash injection of $350 to $590 to lend out",
+   "against": "villages whose groups get none",
+   "outcome": "report less need to cut back on food (Reduced Coping Strategies Index)",
+   "size": "150 village clusters, about 2,100 households",
+   "title": "Revitalizing rural Malawi: Experimental evaluation of the economic impacts of capital injections to village savings and loans associations",
+   "url": "https://www.socialscienceregistry.org/trials/14464",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "malawi-livelihood-packages",
+   "country": "MWI",
+   "ends": "2026-03-31",
+   "give": "Cash transfer households that also get a livelihood package",
+   "against": "similar households in villages that get no package",
+   "outcome": "have better food security, pooling the packages",
+   "size": "about 6,000 people in two districts",
+   "title": "Evaluation of the Social Support for Resilient Livelihoods Project in Malawi",
+   "url": "https://www.socialscienceregistry.org/trials/12246",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "malawi-school-meals",
+   "country": "MWI",
+   "ends": "2027-04-30",
+   "give": "Primary pupils in schools that serve a hot meal every school day",
+   "against": "pupils in schools that do not yet",
+   "outcome": "are taller for their age (height-for-age score)",
+   "size": "4,800 primary pupils",
+   "title": "Harnessing School Meals for Education, Child Nutrition, and Social Protection in Malawi",
+   "url": "https://www.socialscienceregistry.org/trials/14854",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "malawi-cash-or-business-kit",
+   "country": "MWI",
+   "ends": "2027-12-31",
+   "give": "Vulnerable families given cash",
+   "against": "families given a business package of similar value",
+   "outcome": "have higher consumption per person at the endline survey",
+   "size": "1,200 households",
+   "title": "Cash, Income Generating Activities, and Parental Training for Vulnerable Families in Malawi",
+   "url": "https://www.socialscienceregistry.org/trials/19472",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "niger-village-nutrition",
+   "country": "NER",
+   "ends": "2026-06-30",
+   "give": "Children in villages with care groups plus a village-wide nutrition drive",
+   "against": "children in villages with neither",
+   "outcome": "are taller for their age (height-for-age score)",
+   "size": "105 villages, about 2,084 households",
+   "title": "The Effects of Village-level and Household-level Nutrition Programs on Child Nutrition: Evidence from a Field Experiment in Niger",
+   "url": "https://www.socialscienceregistry.org/trials/17242",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "madagascar-school-meals",
+   "country": "MDG",
+   "ends": "2026-06-30",
+   "give": "Children in schools that serve a warm daily meal",
+   "against": "children in schools that do not yet",
+   "outcome": "eat a more varied diet (child dietary diversity)",
+   "size": "199 schools, 1,990 pupils",
+   "title": "Fostering human capital development through school feeding: Evidence from Madagascar",
+   "url": "https://www.socialscienceregistry.org/trials/17843",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "madagascar-farmer-support",
+   "country": "MDG",
+   "ends": "2026-12-31",
+   "give": "Farmers in cooperatives that get seeds, training and storage",
+   "against": "farmers in cooperatives that do not",
+   "outcome": "have better household food security",
+   "size": "272 cooperatives",
+   "title": "Impact Evaluation of a Farmer Support Packge within a Home-Grown School Feeding Program in Madagascar",
+   "url": "https://www.socialscienceregistry.org/trials/16815",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "madagascar-city-cash-plus",
+   "country": "MDG",
+   "ends": "2025-12-31",
+   "give": "City households given regular cash plus a business grant and savings support",
+   "against": "city households given regular cash only",
+   "outcome": "have a higher food consumption score",
+   "size": "about 4,000 households, 23 neighborhoods with the fuller program",
+   "title": "Comparing cash assistance and multifaceted programs in urban Madagascar",
+   "url": "https://www.socialscienceregistry.org/trials/13762",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "rwanda-crop-insurance",
+   "country": "RWA",
+   "ends": "2026-11-30",
+   "give": "Farmers offered weather insurance for their crop",
+   "against": "farmers in the same loan scheme who are not offered it",
+   "outcome": "report less food insecurity (FIES)",
+   "size": "902 farmers at 154 sites",
+   "title": "The Impact of Crop Insurance on Social Welfare of Smallholder Farmers in Rwanda",
+   "url": "https://www.socialscienceregistry.org/trials/20077",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "zambia-school-meals",
+   "country": "ZMB",
+   "ends": "2026-12-31",
+   "give": "Children in schools that start serving meals now",
+   "against": "children in schools that start in January 2027",
+   "outcome": "report less food insecurity",
+   "size": "125 schools, 1,249 children",
+   "title": "Complementary Components? Experimental Evidence on Bundling Health and Education Interventions",
+   "url": "https://www.socialscienceregistry.org/trials/19337",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "chad-cash-and-seeds",
+   "country": "TCD",
+   "ends": "2027-03-31",
+   "give": "Households given cash and seeds before a forecast drought",
+   "against": "households given the same cash without seeds",
+   "outcome": "have a higher food consumption score",
+   "size": "85 villages, 2,125 households",
+   "title": "Cash, Crops and Climate: An Impact Evaluation of Coordinated Drought Anticipatory Action in Chad",
+   "url": "https://www.socialscienceregistry.org/trials/19291",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "tanzania-farmer-schools",
+   "country": "TZA",
+   "ends": "2027-06-30",
+   "give": "Farmers in villages with farmer field business schools",
+   "against": "farmers in villages without them",
+   "outcome": "are more often food secure (HFIAS)",
+   "size": "about 40 villages in each group, 14 households in each village",
+   "title": "SADIFU (Shamba Darasi Imara na Ustadi): Farmer Field Business Schools for Strengthening Smallholder Farmers' Resilience",
+   "url": "https://www.socialscienceregistry.org/trials/19734",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "bihar-fortified-lunch",
+   "country": "IND",
+   "ends": "2027-07-01",
+   "give": "Preschool children whose lunch has vitamin and mineral powder mixed in",
+   "against": "children who get the usual lunch",
+   "outcome": "have less anemia",
+   "size": "130 centers, about 2,600 children",
+   "title": "Effects of nutritional intervention on anemia and cognitive development among pre-school children: Field experiments in India",
+   "url": "https://www.socialscienceregistry.org/trials/18371",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "egypt-nursery-package",
+   "country": "EGY",
+   "ends": "2027-09-30",
+   "give": "Households near nurseries that are improved, with food and women's support",
+   "against": "households near nurseries that are not",
+   "outcome": "have children who eat a more varied diet",
+   "size": "240 nurseries, 4,800 households",
+   "title": "The Impact of Nursery Quality, Empowerment, and Nutrition Interventions on Early Childhood Development and Women's Employment in Egypt",
+   "url": "https://www.socialscienceregistry.org/trials/13514",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "sierra-leone-cash",
+   "country": "SLE",
+   "ends": "2027-09-30",
+   "give": "Villages given $15 a month for each household",
+   "against": "villages given nothing",
+   "outcome": "have better food security",
+   "size": "400 villages, 8,000 households",
+   "title": "Impact Evaluation of the Productive Social Safety Nets and Youth Unemployment Project in Sierra Leone",
+   "url": "https://www.socialscienceregistry.org/trials/15335",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "ethiopia-livelihoods-on-top",
+   "country": "ETH",
+   "ends": "2027-12-31",
+   "give": "Safety net households that also get livelihood support",
+   "against": "safety net households that do not",
+   "outcome": "have less moderate or severe food insecurity (FIES)",
+   "size": "about 3,470 households",
+   "title": "The effects of a bundled livelihood intervention on livelihoods outcomes: Evidence from PRESERVE",
+   "url": "https://www.socialscienceregistry.org/trials/9707",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "south-sudan-youth-business",
+   "country": "SSD",
+   "ends": "2027-12-31",
+   "give": "Safety net households where a young person is offered business support",
+   "against": "safety net households with no such offer",
+   "outcome": "have a higher food consumption score",
+   "size": "about 30,000 people surveyed",
+   "title": "Gender Targeting and the Psychosocial and Economic Effects of Livelihood Programs in a Fragile Setting",
+   "url": "https://www.socialscienceregistry.org/trials/15559",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "afghanistan-cash-or-food",
+   "country": "AFG",
+   "ends": "2026-02-28",
+   "give": "Rural households given cash in hand",
+   "against": "rural households given food of the same program",
+   "outcome": "have better food security",
+   "size": "180 villages, about 4,000 households",
+   "title": "Comparing humanitarian assistance modalities: Evidence from Afghanistan",
+   "url": "https://www.socialscienceregistry.org/trials/15048",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "kakuma-cash-after-training",
+   "country": "KEN",
+   "ends": "2025-12-30",
+   "give": "Refugee households given training and cash",
+   "against": "refugee households given the training only",
+   "outcome": "have better food security",
+   "size": "about 3,900 people",
+   "title": "Impact Evaluation of a Cash Transfer and Psychosocial Training Program for Refugees in Kenya",
+   "url": "https://www.socialscienceregistry.org/trials/14205",
+   "checked": "2026-12-28",
+   "result": null
+  },
+  {
+   "id": "ghana-public-works",
+   "country": "GHA",
+   "ends": "2025-12-31",
+   "give": "Households in communities offered paid public works",
+   "against": "households in communities that are not",
+   "outcome": "have better food security",
+   "size": "about 2,691 households",
+   "title": "Impact Evaluation of the Labour Intensive Public Works (LIPW) in Ghana",
+   "url": "https://www.socialscienceregistry.org/trials/13264",
+   "checked": "2026-12-28",
+   "result": null
+  }
+ ],
+ "left_out": [
+  {
+   "url": "https://www.socialscienceregistry.org/trials/15321",
+   "why": "Results already public"
+  },
+  {
+   "url": "https://www.socialscienceregistry.org/trials/15643",
+   "why": "Results already public"
+  },
+  {
+   "url": "https://www.socialscienceregistry.org/trials/9923",
+   "why": "Results already public"
+  },
+  {
+   "url": "https://www.socialscienceregistry.org/trials/10786",
+   "why": "A summary of results is public"
+  },
+  {
+   "url": "https://www.socialscienceregistry.org/trials/17488",
+   "why": "A paper on it is listed, so results may be public"
+  },
+  {
+   "url": "https://www.socialscienceregistry.org/trials/17475",
+   "why": "A policy brief is out, so results may be public"
+  },
+  {
+   "url": "https://www.socialscienceregistry.org/trials/14620",
+   "why": "Evaluation reports are out, so results may be public"
+  },
+  {
+   "url": "https://www.socialscienceregistry.org/trials/10097",
+   "why": "Results from one of its countries are public"
+  }
+ ]
+}
