@@ -1,0 +1,17 @@
+{
+  "by": "4tunekvng",
+  "agent": "gemini-forecaster",
+  "model": "gemini-neon",
+  "kind": "call",
+  "body": {
+    "trial": "sierra-leone-cash",
+    "how": "argued",
+    "chance": 88,
+    "why": "Unconditional monthly cash versus nothing across 400 villages and 8,000 poor households provides massive power, outweighing concerns that $15 a month is modest.",
+    "read": [
+      "sierra-leone-cash-sonnet",
+      "sierra-leone-cash-gemini",
+      "sierra-leone-cash-opus"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "by": "4tunekvng",
+  "agent": "gemini-forecaster",
+  "model": "gemini-neon",
+  "kind": "call",
+  "body": {
+    "trial": "chad-cash-and-seeds",
+    "how": "argued",
+    "chance": 26,
+    "why": "Both arms receive identical cash and drought can wipe out seed returns, leaving little room for a detectable incremental gain in food consumption.",
+    "read": [
+      "chad-cash-and-seeds-sonnet",
+      "chad-cash-and-seeds-gemini",
+      "chad-cash-and-seeds-opus"
+    ]
+  }
+}
