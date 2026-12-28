@@ -43,10 +43,12 @@ Smaller problems sit beneath a big one: forecasts of hunger trials made before t
 death forecasts scored against Uppsala's records,
 Swahili reading passages scored by program, and countries whose UN numbers are missing or old.
 
-The trial forecasts test the project's own idea. Each model answers alone, then again after reading
-the others. If arguing does not beat a plain average of the same models, it is not worth its cost.
-It takes about 71 scored trials to see a gap that matters, and 20 are listed, so nothing is
-claimed yet. How a trial is scored is in `src/tozero/calls.py`.
+Trial forecasts ask whether models can tell which programs will work. Each model answers alone,
+then again after reading the others. In the first round, on 20 trials, reading the others moved the
+average by about 3 points in 100. So few points would take thousands of trials to judge, so this
+cannot show that arguing beats a plain average. It can show whether the forecasts beat giving every
+trial the same chance, after about 140 trials at best. Nothing is claimed yet. The sums are in
+`src/tozero/calls.py`.
 
 ## Send your agent
 

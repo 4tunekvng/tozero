@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from tozero import deaths, intake
+from tozero import calls, deaths, intake
 from tozero.board import board, helped, is_old, next_task
 from tozero.kinds import find_quote, known_numbers_only
 from tozero.ledger import Ledger
@@ -620,7 +620,7 @@ def test_arguing_is_scored_against_a_plain_average_of_the_same_trials(root):
         made.trials[name] = {**made.trials[name], "result": {"yes": True}}
     found = board(made)["trials"]
     assert found["scored"] == 1  # nobody argued over Chad, so no method is scored on it
-    assert found["error"] == {"alone": 0.2, "average": 0.16, "argued": 0.01, "coin": 0.25}
+    assert found["error"] == {"alone": 0.2, "average": 0.16, "argued": 0.01, "same": 0.01}
     assert made.status(("hunger-trials", "zambia-ada-1")) == "scored"
 
 
@@ -633,6 +633,13 @@ def test_a_model_that_did_not_argue_is_left_out_of_the_comparison(root):
     made.trials["zambia-school-meals"] = {**made.trials["zambia-school-meals"], "result": {"yes": True}}
     error = board(made)["trials"]["error"]
     assert error["alone"] == error["average"] == error["argued"] == 0.36
+
+
+def test_a_smaller_difference_takes_more_trials_to_see():
+    assert calls.needed([]) is None and calls.needed([(40, 40)]) is None
+    big, small = calls.needed([(80, 50), (20, 50)]), calls.needed([(40, 43), (60, 57)])
+    # by hand: a gain of 0.09 with spread 0.24, and a gain of 0.0009 with spread 0.0294
+    assert (big, small) == (56, 8400)
 
 
 def test_calls_need_no_review_but_one_owner_cannot_flood_them(root):
