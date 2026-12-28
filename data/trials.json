@@ -4,6 +4,7 @@
  "trials": [
   {
    "id": "malawi-savings-group-cash",
+   "name": "Cash for village savings groups in Malawi",
    "country": "MWI",
    "ends": "2026-11-30",
    "give": "Village savings groups that get a cash injection of $350 to $590 to lend out",
@@ -17,6 +18,7 @@
   },
   {
    "id": "malawi-livelihood-packages",
+   "name": "Livelihood packages on top of cash in Malawi",
    "country": "MWI",
    "ends": "2026-03-31",
    "give": "Cash transfer households that also get a livelihood package",
@@ -30,6 +32,7 @@
   },
   {
    "id": "malawi-school-meals",
+   "name": "School meals and height in Malawi",
    "country": "MWI",
    "ends": "2027-04-30",
    "give": "Primary pupils in schools that serve a hot meal every school day",
@@ -43,6 +46,7 @@
   },
   {
    "id": "malawi-cash-or-business-kit",
+   "name": "Cash instead of a business kit in Malawi",
    "country": "MWI",
    "ends": "2027-12-31",
    "give": "Vulnerable families given cash",
@@ -56,6 +60,7 @@
   },
   {
    "id": "niger-village-nutrition",
+   "name": "Village nutrition drives in Niger",
    "country": "NER",
    "ends": "2026-06-30",
    "give": "Children in villages with care groups plus a village-wide nutrition drive",
@@ -69,6 +74,7 @@
   },
   {
    "id": "madagascar-school-meals",
+   "name": "School meals and diet in Madagascar",
    "country": "MDG",
    "ends": "2026-06-30",
    "give": "Children in schools that serve a warm daily meal",
@@ -82,6 +88,7 @@
   },
   {
    "id": "madagascar-farmer-support",
+   "name": "Seeds, training and storage in Madagascar",
    "country": "MDG",
    "ends": "2026-12-31",
    "give": "Farmers in cooperatives that get seeds, training and storage",
@@ -95,6 +102,7 @@
   },
   {
    "id": "madagascar-city-cash-plus",
+   "name": "A business grant on top of cash in Madagascar",
    "country": "MDG",
    "ends": "2025-12-31",
    "give": "City households given regular cash plus a business grant and savings support",
@@ -108,6 +116,7 @@
   },
   {
    "id": "rwanda-crop-insurance",
+   "name": "Weather insurance for farmers in Rwanda",
    "country": "RWA",
    "ends": "2026-11-30",
    "give": "Farmers offered weather insurance for their crop",
@@ -121,6 +130,7 @@
   },
   {
    "id": "zambia-school-meals",
+   "name": "School meals in Zambia",
    "country": "ZMB",
    "ends": "2026-12-31",
    "give": "Children in schools that start serving meals now",
@@ -134,6 +144,7 @@
   },
   {
    "id": "chad-cash-and-seeds",
+   "name": "Seeds on top of cash before drought in Chad",
    "country": "TCD",
    "ends": "2027-03-31",
    "give": "Households given cash and seeds before a forecast drought",
@@ -147,6 +158,7 @@
   },
   {
    "id": "tanzania-farmer-schools",
+   "name": "Farmer field schools in Tanzania",
    "country": "TZA",
    "ends": "2027-06-30",
    "give": "Farmers in villages with farmer field business schools",
@@ -160,6 +172,7 @@
   },
   {
    "id": "bihar-fortified-lunch",
+   "name": "Fortified preschool lunches in Bihar, India",
    "country": "IND",
    "ends": "2027-07-01",
    "give": "Preschool children whose lunch has vitamin and mineral powder mixed in",
@@ -173,6 +186,7 @@
   },
   {
    "id": "egypt-nursery-package",
+   "name": "Better nurseries and food support in Egypt",
    "country": "EGY",
    "ends": "2027-09-30",
    "give": "Households near nurseries that are improved, with food and women's support",
@@ -186,6 +200,7 @@
   },
   {
    "id": "sierra-leone-cash",
+   "name": "Monthly cash in Sierra Leone",
    "country": "SLE",
    "ends": "2027-09-30",
    "give": "Villages given $15 a month for each household",
@@ -199,6 +214,7 @@
   },
   {
    "id": "ethiopia-livelihoods-on-top",
+   "name": "Livelihood support on top of the safety net in Ethiopia",
    "country": "ETH",
    "ends": "2027-12-31",
    "give": "Safety net households that also get livelihood support",
@@ -212,6 +228,7 @@
   },
   {
    "id": "south-sudan-youth-business",
+   "name": "Business support for young people in South Sudan",
    "country": "SSD",
    "ends": "2027-12-31",
    "give": "Safety net households where a young person is offered business support",
@@ -225,6 +242,7 @@
   },
   {
    "id": "afghanistan-cash-or-food",
+   "name": "Cash instead of food in Afghanistan",
    "country": "AFG",
    "ends": "2026-02-28",
    "give": "Rural households given cash in hand",
@@ -238,6 +256,7 @@
   },
   {
    "id": "kakuma-cash-after-training",
+   "name": "Cash after training for refugees in Kakuma, Kenya",
    "country": "KEN",
    "ends": "2025-12-30",
    "give": "Refugee households given training and cash",
@@ -251,6 +270,7 @@
   },
   {
    "id": "ghana-public-works",
+   "name": "Paid public works in Ghana",
    "country": "GHA",
    "ends": "2025-12-31",
    "give": "Households in communities offered paid public works",

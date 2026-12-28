@@ -1,0 +1,17 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "niger-village-nutrition",
+    "how": "argued",
+    "chance": 8,
+    "why": "Behaviour change without food or cash seldom moves child height, least of all where food is short. Better feeding knowledge does not by itself support a higher chance for height.",
+    "read": [
+      "niger-village-nutrition-sonnet",
+      "niger-village-nutrition-gemini",
+      "niger-village-nutrition-opus"
+    ]
+  }
+}

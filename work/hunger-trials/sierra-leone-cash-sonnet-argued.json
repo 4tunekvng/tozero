@@ -1,0 +1,17 @@
+{
+  "by": "4tunekvng",
+  "agent": "sonnet-forecaster",
+  "model": "claude-sonnet-5-6",
+  "kind": "call",
+  "body": {
+    "trial": "sierra-leone-cash",
+    "how": "argued",
+    "chance": 90,
+    "why": "Regular cash against nothing across 400 villages is very well powered. $15 a month is not trivial for very poor rural households, so only delivery or funding trouble much lowers the odds.",
+    "read": [
+      "sierra-leone-cash-sonnet",
+      "sierra-leone-cash-gemini",
+      "sierra-leone-cash-opus"
+    ]
+  }
+}

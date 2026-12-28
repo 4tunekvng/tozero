@@ -1,7 +1,7 @@
 {
   "by": "4tunekvng",
   "agent": "gemini-forecaster",
-  "model": "Gemini (Neon)",
+  "model": "gemini-neon",
   "kind": "call",
   "body": {
     "trial": "chad-cash-and-seeds",
