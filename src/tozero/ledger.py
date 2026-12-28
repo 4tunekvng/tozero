@@ -132,7 +132,7 @@ class Ledger:
             ["git", "-C", str(self.root), "log", "--first-parent", "-m", "--diff-filter=AM",
              "--no-renames", "--relative",
              "--format=@%ct", "--name-only", "--", "work"],
-            capture_output=True, text=True, check=True).stdout
+            capture_output=True, text=True, check=False).stdout  # no history: nothing is in time
         found, day = {}, ""
         for line in log.splitlines():
             if line.startswith("@"):

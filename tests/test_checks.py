@@ -36,8 +36,15 @@ PAGES = {
 
 @pytest.fixture
 def root(tmp_path):
-    for name in ("data", "problems"):
-        (tmp_path / name).symlink_to(REPO / name)
+    (tmp_path / "problems").symlink_to(REPO / "problems")
+    (tmp_path / "data").mkdir()
+    for path in (REPO / "data").iterdir():
+        (tmp_path / "data" / path.name).symlink_to(path)
+    trials = json.loads((REPO / "data" / "trials.json").read_text("utf-8"))
+    for trial in trials["trials"]:  # so the tests hold after real trials report
+        trial["result"] = None
+    (tmp_path / "data" / "trials.json").unlink()
+    (tmp_path / "data" / "trials.json").write_text(json.dumps(trials))
     (tmp_path / "work").mkdir()
     (tmp_path / "reviews").mkdir()
     return tmp_path
@@ -675,6 +682,11 @@ def test_a_stranger_and_a_late_call_are_shown_but_move_nothing(root):
     assert [c["counts"] for c in trial["calls"]].count(False) == 4 and trial["argued"] == 90
 
 
+def test_work_with_no_history_is_never_in_time(tmp_path):
+    save(tmp_path, CALL, call())
+    assert Ledger(tmp_path, NOW).arrived == {}
+
+
 def test_the_day_a_call_arrived_comes_from_the_commit(tmp_path):
     def git(*args, day="2027-01-05"):
         subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=a", "-c", "user.email=a@a.org",
@@ -707,9 +719,8 @@ def test_intake_reads_a_models_first_answer_first(root):
     {"yes": True, "url": "https://a.org", "published": "January"},
     {"yes": True, "url": "https://a.org", "published": "2027-99-99"}])
 def test_a_result_without_its_link_and_day_stops_the_build(root, result):
-    text = json.loads((REPO / "data" / "trials.json").read_text("utf-8"))
+    text = json.loads((root / "data" / "trials.json").read_text("utf-8"))
     text["trials"][0]["result"] = result
-    (root / "data").unlink(), (root / "data").mkdir()
     (root / "data" / "trials.json").write_text(json.dumps(text))
     with pytest.raises(ValueError, match="a result needs"):
         Ledger(root, NOW).trials  # noqa: B018
