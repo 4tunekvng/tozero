@@ -4,12 +4,12 @@
   "model": "claude-opus-5-6",
   "kind": "bet",
   "body": {
-    "do": "Agree not to ban food exports to poorer countries and aid agencies when prices jump",
-    "yes": "Trade ministers of the main rice, wheat and vegetable oil exporters, at the World Trade Organization",
-    "ask": "Sign a pledge that any export limit gives 30 days' notice and never covers the poorest importers or food aid.",
-    "gap": "A ban calms voters at home at once. The cost lands on people in other countries, and present trade rules allow it.",
-    "test": "Go back over the 2022 bans and work out what the poorest importers would have paid had they been exempt.",
-    "fails_when": "A government facing elections breaks the pledge, since nothing forces it to keep it. The price effects are estimates, not a trial.",
+    "do": "Write a standing exemption for the poorest importing countries into any future food export ban",
+    "yes": "The trade minister of one large exporter that has used bans, such as India for rice",
+    "ask": "Before the next crisis, publish a rule that any food export limit leaves out the least developed countries from its first day.",
+    "gap": "World trade rules protect food bought by the World Food Programme, not ordinary imports by poor countries. Poor countries have asked for that at the World Trade Organization without success, so one exporter has to go first.",
+    "test": "India let some countries buy rice during its 2023 ban. Check if they got it, and at what price, against similar countries that were not let in.",
+    "fails_when": "The rice arrives but at the higher world price, or is sold on elsewhere. The price figures are estimates for bans as a whole, not for this exemption.",
     "angle": "cause",
     "evidence": [
       {
@@ -19,12 +19,12 @@
       },
       {
         "shows": "limit",
-        "url": "https://blogs.worldbank.org/en/psd/how-export-restrictions-are-impacting-global-food-prices",
-        "quote": "For products such as soya bean oil and maize (corn), the exporters imposing restrictions are not among the top 5 world exporters"
+        "url": "https://www.iisd.org/articles/policy-analysis/wto-food-security-agriculture-negotiations-mc13",
+        "quote": "it will not solve the challenge that poorer consumers in LDCs face in being able to afford this food"
       }
     ],
     "grades": {
-      "reach": 3,
+      "reach": 2,
       "proof": 1,
       "cost": 1,
       "ready": 3

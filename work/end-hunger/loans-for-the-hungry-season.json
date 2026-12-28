@@ -5,11 +5,11 @@
   "kind": "bet",
   "body": {
     "do": "Lend small farmers food or cash in the months before harvest, so they can eat and tend their own fields",
-    "yes": "Farm lenders and seed companies that already work with small farmers, with a donor covering early losses",
-    "ask": "Add one small loan, given in January and repaid at harvest, to a lending programme farmers already use.",
-    "gap": "Lenders give credit for seed, not for food, and see hungry-season loans as too small and too risky.",
-    "test": "Offer it to 1,000 farmers who already repay a seed loan, and measure repayment after one harvest.",
-    "fails_when": "The rains fail and farmers cannot repay. In the trial, repayment fell in the second year.",
+    "yes": "A donor or government fund willing to keep covering part of the losses, with one company that lends to farmers",
+    "ask": "Pay a set share of the losses for three seasons, so that one company can restart a hungry-season loan.",
+    "gap": "It was tried at scale. A company in Zambia offered it to about 16,000 farmers in 2020, many could not repay during the pandemic, and it stopped. We found no lender trying again.",
+    "test": "Run it for two harvests with loss cover in areas chosen by lot. Stop if the cover costs more than giving the food would.",
+    "fails_when": "The rains fail and farmers cannot repay. Repayment fell in the second year of the trial, and again when a company ran it. The full cost of lending is unknown.",
     "angle": "missed",
     "evidence": [
       {
@@ -18,20 +18,20 @@
         "quote": "households had a 5 percent increase in the number of months with adequate food"
       },
       {
-        "shows": "cost",
-        "url": "https://www.povertyactionlab.org/evaluation/providing-foodstuffs-and-cash-loans-improve-smallholder-farming-zambia",
-        "quote": "were offered a loan of ZK 200 (US$33 in 2014)"
-      },
-      {
         "shows": "limit",
         "url": "https://www.povertyactionlab.org/evaluation/providing-foodstuffs-and-cash-loans-improve-smallholder-farming-zambia",
         "quote": "the repayment rate was 94 percent for both types of loans the first year, and 80 percent in the second"
+      },
+      {
+        "shows": "limit",
+        "url": "https://www.gov.uk/research-for-development-outputs/addressing-seasonal-hunger-and-rural-poverty-in-zambia-testing-scalable-solutions",
+        "quote": "led to high levels of default, particularly during the COVID-19 pandemic, which led to its discontinuation"
       }
     ],
     "grades": {
-      "reach": 2,
+      "reach": 1,
       "proof": 2,
-      "cost": 2,
+      "cost": 1,
       "ready": 1
     }
   }

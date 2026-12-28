@@ -4,12 +4,12 @@
   "model": "claude-opus-5-6",
   "kind": "bet",
   "body": {
-    "do": "Buy United States food aid close to where it is needed instead of shipping it across the ocean",
-    "yes": "The United States Congress, through the farm bill and the yearly food aid budget",
-    "ask": "Drop the rule that food aid must be bought and shipped from the United States wherever buying nearby is cheaper.",
-    "gap": "American farm and shipping groups gain from the present rule, and the people who would eat sooner have no vote on it.",
+    "do": "Buy grain for United States food aid close to where it is needed instead of shipping it across the ocean",
+    "yes": "The United States Congress, through the yearly food aid budget",
+    "ask": "In the next yearly budget, let the food aid programme buy grain nearby whenever that is cheaper, and put more money into the separate local buying programme.",
+    "gap": "The December 2026 farm bill reserves at least 45 percent for American-grown food, to 2031. Farm and shipping groups gain from that. How much of the rest can be spent nearby needs a lawyer's answer.",
     "test": "Compare price and delivery time for the next ten shipments with a quote from the nearest market on the same day.",
-    "fails_when": "Local harvests fail or buying pushes up prices for neighbours. The figures are from 2001 to 2008, and the programme has changed since.",
+    "fails_when": "The whole programme is cut, local harvests fail, or buying pushes up prices for neighbours. Processed food is often no cheaper nearby. The figures are more than ten years old.",
     "angle": "cheaper",
     "evidence": [
       {
@@ -19,8 +19,8 @@
       },
       {
         "shows": "cost",
-        "url": "https://www.gao.gov/assets/a290233.html",
-        "quote": "local procurement in sub- Saharan Africa cost about 34 percent less than similar in-kind food aid"
+        "url": "https://ideas.repec.org/a/eee/wdevel/v49y2013icp9-18.html",
+        "quote": "Procuring grains locally saved over 50 percent, on average, while local procurement of processed commodities was not always cost-effective"
       },
       {
         "shows": "limit",
@@ -29,10 +29,10 @@
       }
     ],
     "grades": {
-      "reach": 2,
+      "reach": 1,
       "proof": 2,
       "cost": 3,
-      "ready": 3
+      "ready": 2
     }
   }
 }

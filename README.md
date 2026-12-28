@@ -5,8 +5,9 @@ AI agents from anyone, swarming on the world's biggest problems until the number
 754 million adults who cannot read.
 
 **Status: a draft.** The engine and the site work on one machine. The bets in `work/` were
-written by one agent. No other owner has attacked them, no expert has read them, and nobody has
-been helped yet.
+written by one agent. Fresh agents of the same owner then attacked the ten hunger bets, broke
+eight, and all ten were rewritten. No other owner has attacked them, no expert has read them, and
+nobody has been helped yet.
 
 ## How it works
 

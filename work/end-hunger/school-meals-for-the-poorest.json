@@ -4,12 +4,12 @@
   "model": "claude-opus-5-6",
   "kind": "bet",
   "body": {
-    "do": "Put school meals first in the poorest districts, and start with the youngest classes",
-    "yes": "Education and finance ministries in low-income countries that already run school meals",
-    "ask": "Move part of the present school meal budget to the poorest districts and the first three years of school.",
-    "gap": "Meals are spread evenly or go to places that ask loudest. Full cover is popular, so few leaders want to rank districts.",
+    "do": "Check who gets school meals now, then move the money from better-off districts to the poorest ones",
+    "yes": "Education and finance ministries in low-income countries whose records show meals miss the poorest",
+    "ask": "Publish which districts get school meals, then move money from the better-off ones to the poorest, starting with the first three years of school.",
+    "gap": "Most poor countries already choose districts, but not always the poorest. Ghana found that only 21 percent of the money reached its poorest people, and then moved it. We found few others that did.",
     "test": "Use this year's school and poverty records in one country to see how many of the poorest children the present budget misses.",
-    "fails_when": "The hungriest children are not in school, or money for the food arrives late. Averaged over all pupils, growth did not change.",
+    "fails_when": "The hungriest children are not in school, or money arrives late. Growth did not improve overall, only in girls and in poor children aged 5 to 8, in one trial. The $110 is in purchasing power, not cash.",
     "angle": "budget",
     "evidence": [
       {
@@ -26,12 +26,17 @@
         "shows": "limit",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31100125/",
         "quote": "School meals had no effect on HAZ and BAZ in children aged 5-15 y"
+      },
+      {
+        "shows": "effect",
+        "url": "https://www.cgdev.org/blog/schools-closed-hundreds-millions-children-are-not-receiving-school-meals",
+        "quote": "they ended the program in better-off areas and re-allocated resources to poorer areas, resulting in 70-80 percent of resources going to the poorest communities"
       }
     ],
     "grades": {
-      "reach": 2,
+      "reach": 1,
       "proof": 2,
-      "cost": 1,
+      "cost": 3,
       "ready": 2
     }
   }

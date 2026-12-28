@@ -5,11 +5,11 @@
   "kind": "bet",
   "body": {
     "do": "Give toddlers in the hungriest districts a small daily packet of enriched peanut paste from six months of age",
-    "yes": "Health ministries, with UNICEF and the World Bank paying the first years",
+    "yes": "Health ministries in high-burden countries that have not funded it yet, with UNICEF matching their money",
     "ask": "Add the packet to the basic health package in the districts where most young children die or stop growing.",
-    "gap": "It costs more per child than vitamin powder, and it sits between nutrition and health budgets so neither pays.",
-    "test": "Offer it in one district through existing village health workers for a year and see if families keep coming back.",
-    "fails_when": "The packet is shared with the whole family, or supply stops halfway through. At full scale the total bill is high.",
+    "gap": "It costs more than vitamin powder and sits between two budgets. Nigeria and Burkina Faso have started with matched money, but most children who need it still go without.",
+    "test": "Offer it in half the villages of one district for a year. Compare how many children are wasted or stunted, and how many packets the child really ate.",
+    "fails_when": "The packet is shared with the whole family, or money is approved but not paid out. At full scale the bill is high, and the gain in survival is less certain in the strictest analysis.",
     "angle": "copy",
     "evidence": [
       {
