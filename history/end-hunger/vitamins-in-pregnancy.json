@@ -161,7 +161,8 @@
           "weight": "unsure",
           "claim": "I found no notice that WHO has reopened or scheduled this recommendation. That is absence of evidence, not proof. WHO's living-guideline page needs JavaScript and did not load."
         }
-      ]
+      ],
+      "settled": true
     }
   ],
   "open": [

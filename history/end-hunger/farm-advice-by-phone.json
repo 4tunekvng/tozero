@@ -146,7 +146,8 @@
           "weight": "unsure",
           "claim": "None of the proposal's evidence tests moving money out of field visits. The trials add messages, so the loss from fewer visits is unmeasured."
         }
-      ]
+      ],
+      "settled": true
     }
   ],
   "open": []

@@ -102,7 +102,8 @@
           "weight": "unsure",
           "claim": "The test only checks whether families return. That measures demand, not growth or hunger, so it cannot show the idea is wrong."
         }
-      ]
+      ],
+      "settled": false
     }
   ],
   "open": []

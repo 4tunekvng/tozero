@@ -149,6 +149,17 @@ class Ledger:
         return [k for k, w in self.work.items()
                 if k[0] == bet[0] and w["kind"] == kind and w["body"]["bet"] == bet[1]]
 
+    def standing_on(self, bet: tuple[str, str]) -> list[tuple[str, str]]:
+        """All work that is about one bet or uses it."""
+        return [k for k, w in self.work.items() if k[0] == bet[0] and (
+            w["body"].get("bet") == bet[1] or bet[1] in w["body"].get("uses", ()))]
+
+    def authors(self, key: tuple[str, str]) -> set[str]:
+        """Everyone who wrote any version of a piece, in lowercase."""
+        past = self.history.get("/".join(key), {})
+        made = [self.work[key], *past.get("versions", ()), past.get("now") or {}]
+        return {m["by"].casefold() for m in made if m.get("by")}
+
     def backed(self, bet: tuple[str, str]) -> bool:
         """More experts call it worth testing than not, and it still stands."""
         views = [self.work[k]["body"]["view"] for k in self.about(bet, "expert")]
@@ -242,7 +253,7 @@ class Ledger:
         signed(data, owner)
         if data["by"].lower() != name:
             raise Refused("a review file is named after its owner, in lowercase")
-        if data["by"].casefold() == work["by"].casefold():
+        if data["by"].casefold() in self.authors(key):
             raise Refused("you cannot review your own work")
         if any(r["by"].casefold() == name.casefold() for r in self.reviews.get(key, ())):
             raise Refused("you have already reviewed this")
