@@ -902,7 +902,8 @@ def test_everything_in_the_repository_is_consistent():
         assert made.work[key]["kind"] == "bet" and past["versions"] and past["now"]["why"]
         assert past["versions"][-1]["body"] != made.work[key]["body"]
         for c in past["challenges"]:
-            assert 0 <= c["on"] < len(past["versions"]) and c["verdict"] in ("holds", "breaks")
+            assert c["on"] < len(past["versions"]) or c["on"] == len(past["versions"]) and c["at"]
+            assert c["on"] >= 0 and c["verdict"] in ("holds", "breaks")
             for f in c["findings"]:
                 assert f["weight"] in weights and f["claim"]
                 # Without a source it is a doubt, never a finding.
@@ -990,3 +991,12 @@ def test_a_disputed_idea_is_not_replayed_as_one_that_held(root):
     made.landed = {f"{kind}/end-hunger/{name}.json": NOW for kind, name in
                    (("work", "meals"), ("reviews", "meals/eve"), ("work", "report"))}
     assert [e["did"] for e in board(made)["log"]] == ["proposed", "sent", "disputed"]
+
+
+def test_an_attack_on_the_version_that_stands_is_in_the_log(root):
+    save(root, BET, bet())
+    save(root, "history/end-hunger/meals.json", json.dumps({"now": {"by": "ada", "at": "2026-12-26T00:00:00+00:00",
+         "why": "It was too long."}, "versions": [{"at": "2026-12-25T00:00:00+00:00", "body": json.loads(bet())["body"]}],
+         "challenges": [{"on": 1, "at": "2026-12-27T00:00:00+00:00", "by": "ada", "agent": "a", "model": "m",
+                         "verdict": "holds", "settled": False, "reason": "It stands.", "findings": []}], "open": []}))
+    assert [e["did"] for e in board(ledger(root))["log"]] == ["proposed", "rewrote", "challenged"]
