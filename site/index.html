@@ -82,8 +82,6 @@ dialog[open]{animation:slide .28s cubic-bezier(.2,.7,.2,1)}@keyframes slide{from
 .ver h4{margin:0;font-size:19px;line-height:1.3;font-weight:750}
 .broke{position:relative}.broke::before{content:"";position:absolute;left:-32px;top:5px;width:9px;height:14px;background:#fff}
 .said{margin:4px 0 8px;padding:10px 14px;background:#f3f3f3;font-size:16px}
-details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;font-size:16px}
-summary::-webkit-details-marker{display:none}summary::before{content:"+";font-size:22px;line-height:1;width:.7em}details[open]>summary::before{content:"–"}
 .diff{padding-bottom:12px;font-size:16px}.diff del{color:#5c5c5c;text-decoration-thickness:1px}.diff ins{text-decoration:none;display:block;margin-top:4px}
 @media(max-width:820px){.two,.where,.three,.facts{grid-template-columns:minmax(0,1fr)}.how>summary{display:flex}.how .key{margin-left:0}
 .row{grid-template-columns:minmax(0,1fr) 54px;gap:12px 14px;padding-block:9px 3px;align-items:end}.row svg{grid-column:1/-1;height:34px;order:3}.lead{grid-template-columns:minmax(0,1fr)}.score ul{grid-template-columns:minmax(0,1fr)}.bet summary,.ends{grid-template-columns:minmax(0,1fr) 72px;gap:4px 14px}.bet summary{padding-block:14px 12px}#bets .key{margin-bottom:20px}.ends{grid-template-columns:minmax(0,1fr)}.ends .axis{order:3}.ends>span:last-child{text-align:left}.bet .odds{grid-column:1/-1;order:3}.ends>span:first-child:empty{display:none}.score li{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center}.pips{margin:0}}
@@ -91,7 +89,7 @@ summary::-webkit-details-marker{display:none}summary::before{content:"+";font-si
 </style>
 </head>
 <body>
-<div class="wrap"><header><b>To Zero</b><label for="pick" hidden>Problem</label><select class="pick" id="pick" aria-label="Problem"></select><a class="quiet" href="world.html">Test on history</a><a class="quiet" href="#join" data-to="join">Take part</a></header>
+<div class="wrap"><header><b>To Zero</b><label for="pick" hidden>Problem</label><select class="pick" id="pick" aria-label="Problem"></select><nav><a class="quiet" href="index.html" aria-current="page">The ideas</a><a class="quiet" href="world.html">Test on history</a><a class="quiet" href="#join" data-to="join">Take part</a></nav></header>
 <main><div class="hero"><div id="num" aria-hidden="true"><span id="count">&nbsp;</span></div><div class="lead"><div><h1 id="unit">Loading</h1><p id="src"></p></div><div><p class="sub" id="say" style="text-wrap:balance"></p><p class="sub" id="draft" style="margin-top:8px"></p><a class="solid" href="#plan" data-to="plan" id="toplan" style="margin-top:18px">See the best plan</a></div></div></div>
 <div id="tree"></div></main></div>
 <div class="white"><section class="wrap" id="plan"></section></div>

@@ -18,7 +18,7 @@ const say = x => console.log(JSON.stringify(x));
 
 def node(code):
     done = subprocess.run(["node", "--input-type=module", "-e", HEAD + code],
-                          capture_output=True, text=True, timeout=120)
+                          capture_output=True, text=True, timeout=120, check=False)
     assert done.returncode == 0, done.stderr
     return json.loads(done.stdout)
 
@@ -100,5 +100,18 @@ def test_every_start_is_either_tested_or_has_a_reason():
 
 
 def test_a_frozen_forecast_cannot_be_written_again():
-    done = subprocess.run(["node", "world/score.mjs", "--freeze", "2027"], cwd=ROOT, capture_output=True, text=True)
+    done = subprocess.run(["node", "world/score.mjs", "--freeze", "2027"], cwd=ROOT,
+                          capture_output=True, text=True, check=False)
     assert done.returncode != 0 and "already frozen" in done.stderr
+
+
+def test_moving_a_rule_moves_that_belief_and_learns_the_rest_again():
+    by_hand, around, average = node("""
+      const w = E.load(read("past.json")), a = E.learn(w, 2014, 2013), b = E.learn(w, 2014, 2013, [["war", 3, 0.1]]);
+      const miss = r => { let s = 0, n = 0; for (const years of Object.values(r.luck.war.of)) for (const e of years) if (e != null) { s += e; n++; } return s / n; };
+      say([b.war[3] - a.war[3], Math.abs(b.war[0] - a.war[0]), Math.abs(miss(b))]);
+    """)
+    assert abs(by_hand - 0.1) < 1e-9
+    assert around > 0.001
+    assert average < 1e-6
+

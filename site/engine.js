@@ -1,14 +1,13 @@
 // The simulated world. One file runs in the browser and in Node, so the page and the tests
 // can never disagree. Every country is an agent with four things that change each year: people
 // killed, income, hunger, and what is going on next door. What each one does next is learned from
-// the years before the start and nothing later. `rules` lets anyone overrule what was learned.
+// the years before the start and nothing later. `moves` lets anyone overrule what was learned.
 
-export const LEARNED = {
-  war: ["base", "last year's killing", "killing over five years", "worst neighbour", "size",
-    "income", "peacekeepers", "peace agreement"],
-  growth: ["base", "last year's growth", "killing"],
-  hunger: ["base", "how fast it was changing", "level", "growth", "killing"],
-};
+// The numbers in each rule, in order.
+//   war:    base, last year's killing, killing over five years, worst neighbour, size, income,
+//           peacekeepers, peace agreement
+//   growth: base, last year's growth, killing
+//   hunger: base, how fast it was changing, level, growth, killing
 const FLOOR = 25; // the UN prints "under 2.5%" and nothing finer; figures here are tenths of a percent
 const BINS = [0.5, 2, 4.5, 7];
 
@@ -58,6 +57,17 @@ export function load(past) {
   };
 }
 
+// Least squares with some of the numbers already decided: the rest settle around them.
+function settle(rows, width, fixed) {
+  const held = Object.entries(fixed).map(([k, v]) => [+k, v]);
+  if (!held.length) return least(rows, width);
+  const free = Array.from({ length: width }, (_, i) => i).filter(i => !(i in fixed));
+  const b = least(rows.map(([x, y]) => [free.map(i => x[i]), held.reduce((r, [k, v]) => r - v * x[k], y)]), free.length);
+  const out = Array(width).fill(0);
+  free.forEach((k, i) => out[k] = b[i]);
+  for (const [k, v] of held) out[k] = v;
+  return out;
+}
 function least(rows, width) {
   // Ordinary least squares; a whisper of ridge keeps a column of zeros from breaking it.
   const A = Array.from({ length: width }, () => new Float64Array(width + 1));
@@ -89,7 +99,13 @@ const size = (c, upto) => { for (let i = upto; i >= 0; i--) if (c.people[i]) ret
 const rich = (c, upto) => { for (let i = upto; i >= 0; i--) if (c.inc[i]) return Math.log(c.inc[i]); return 8.8; };
 
 // What the world did, up to `warYear` for killing and income and `hungerYear` for hunger.
-export function learn(w, warYear, hungerYear) {
+// `moves` lists [part, place in the rule, how much to add to what the records say]. The rest of
+// that rule is then learned again around it, so a move changes one belief and not the average.
+export function learn(w, warYear, hungerYear, moves = []) {
+  const move = (rows, b, part) => {
+    const mine = moves.filter(m => m[0] === part);
+    return mine.length ? settle(rows, b.length, Object.fromEntries(mine.map(([, k, v]) => [k, b[k] + v]))) : b;
+  };
   const f = w.first, W = [], G = [], H = [];
   for (const c of w.c) {
     for (let i = 1; i <= warYear - f; i++) {
@@ -123,8 +139,11 @@ export function learn(w, warYear, hungerYear) {
       }
       if (e < best - 1e-9) { best = e; keep = k; }
     }
-    out.hunger[1] *= keep; out.keep = keep;
+    out.hunger[1] *= keep;
   }
+  out.war = move(W, out.war, "war");
+  out.growth = move(G, out.growth, "growth");
+  if (out.hunger) out.hunger = move(H, out.hunger, "hunger");
   // What the rules could not explain is kept as each country's own run of luck, and replayed. So a
   // bad year for the whole world stays one, and bad luck that lasted for years lasts for years.
   out.luck = {
