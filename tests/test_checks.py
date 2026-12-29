@@ -910,3 +910,50 @@ def test_everything_in_the_repository_is_consistent():
     for door in made.settings["doors"]:
         assert door["url"].startswith("https://") and all(
             (door["problem"], b) in made.work for b in door["bets"])
+
+
+def test_every_cause_on_the_board_names_ideas_that_exist():
+    goals = json.loads((REPO / "data" / "goals.json").read_text("utf-8"))["goals"]
+    for goal in goals:
+        listed = [i for c in goal.get("causes", ()) for i in c["ideas"]]
+        assert len(listed) == len(set(listed)), "an idea sits under two causes"
+        for idea in listed:
+            assert list((REPO / "work").glob(f"*/{idea}.json")), idea
+
+
+def test_the_board_replays_what_happened_in_order(root):
+    save(root, BET, bet())
+    save(root, REVIEW, review(verdict="breaks"))
+    new = json.loads(bet(ask="Put it in next year's budget for the five poorest districts."))["body"]
+    revise(ledger(root), "end-hunger/meals", new, "It asked for more than one ministry could pay.", "ada", ["BO"])
+    log = [e for e in board(ledger(root))["log"] if e["on"] == "end-hunger/meals"]
+    assert [e["did"] for e in log if e["did"] != "proposed"] == ["broke", "rewrote"]
+    assert log[-1]["says"] == "It asked for more than one ministry could pay."
+    assert log == sorted(log, key=lambda e: e["at"])
+
+
+def chat(answer, job, who="ada"):
+    """What the site makes of an answer pasted from a chat window."""
+    code = f"""globalThis.matchMedia = () => ({{matches: true}});
+      globalThis.document = {{addEventListener() {{}}}};
+      const {{read}} = await import({json.dumps((REPO / 'site' / 'app.js').as_uri())});
+      try {{ console.log(JSON.stringify(read({json.dumps(answer)}, {json.dumps(job)}, {json.dumps(who)}))) }}
+      catch (e) {{ console.log(JSON.stringify(e.message)) }}"""
+    done = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True,
+                          text=True, check=True)
+    return json.loads(done.stdout)
+
+
+def test_an_answer_pasted_from_a_chat_passes_the_real_check(root):
+    whole = json.loads(bet())
+    said = {"agent": "a", "model": "m", "name": "meals", "body": whole["body"], "extra": "ignored"}
+    made = chat(f"Here you go:\n```json\n{json.dumps(said)}\n```", "propose")
+    assert made["file"] == "meals.json"
+    assert ledger(root).check(f"work/end-hunger/{made['file']}", json.dumps(made["data"]))
+    save(root, BET, bet())
+    said = {**json.loads(review()), "verdict": "breaks"}
+    made = chat(json.dumps(said), "challenge", "Bo")
+    assert made["file"] == "bo.json" and made["data"]["by"] == "Bo"
+    assert ledger(root).check(f"reviews/end-hunger/meals/{made['file']}", json.dumps(made["data"]))
+    assert "not complete JSON" in chat("I could not do it.", "propose")
+    assert "effect" not in chat(json.dumps({"agent": "a"}), "propose")

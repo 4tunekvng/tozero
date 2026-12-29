@@ -3,16 +3,30 @@
  "open": true,
  "focus": "end-hunger",
  "experts": [],
- "vouched": ["4tunekvng"],
+ "vouched": [
+  "4tunekvng"
+ ],
  "doors": [
-  {"problem": "end-hunger", "bets": [], "who": "The UN's expert panel on food security (HLPE-FSN)",
+  {
+   "problem": "end-hunger",
+   "bets": [],
+   "who": "The UN's expert panel on food security (HLPE-FSN)",
    "what": "Asks everyone to comment on what its next reports should cover, and on their first drafts",
    "state": "None open when last checked. In 2026 it held two, closing on 4 May and 15 June.",
-   "checked": "2026-12-28", "url": "https://www.fao.org/cfs/cfs-hlpe/consultations/en"},
-  {"problem": "end-hunger", "bets": ["fortify-staple-foods"], "who": "Kenya's National Treasury",
+   "checked": "2026-12-28",
+   "url": "https://www.fao.org/cfs/cfs-hlpe/consultations/en"
+  },
+  {
+   "problem": "end-hunger",
+   "bets": [
+    "fortify-staple-foods"
+   ],
+   "who": "Kenya's National Treasury",
    "what": "Has asked the public for ideas for the yearly Budget Statement, with food security among the topics",
    "state": "The 2027 statement is due on 18 March. No call for ideas is open yet. In 2026 it closed on 8 May.",
-   "checked": "2026-12-28", "url": "https://www.treasury.go.ke/sites/default/files/Notices/Public%20Notice%20Requesting%20Budget%20Tips%20on%20the%20Budget%20Statement%20for%20the%20FY%202026-27_0.pdf"}
+   "checked": "2026-12-28",
+   "url": "https://www.treasury.go.ke/sites/default/files/Notices/Public%20Notice%20Requesting%20Budget%20Tips%20on%20the%20Budget%20Statement%20for%20the%20FY%202026-27_0.pdf"
+  }
  ],
  "organizations": {},
  "angles": {
@@ -49,7 +63,57 @@
      "SSD",
      "BDI"
     ]
-   }
+   },
+   "causes": [
+    {
+     "name": "War and violence",
+     "about": "Fighting stops farming, trade and aid.",
+     "ideas": []
+    },
+    {
+     "name": "Floods, drought and heat",
+     "about": "One bad season can empty a home.",
+     "ideas": [
+      "cash-before-the-flood"
+     ]
+    },
+    {
+     "name": "No money for food",
+     "about": "Food is on sale and the family cannot buy it.",
+     "ideas": [
+      "school-meals-for-the-poorest",
+      "loans-for-the-hungry-season"
+     ],
+     "missing": "Regular cash for the poorest families"
+    },
+    {
+     "name": "Farms that grow too little",
+     "about": "Small farms feed the people most at risk.",
+     "ideas": [
+      "farm-advice-by-phone"
+     ]
+    },
+    {
+     "name": "Food that does not arrive",
+     "about": "Export bans, slow aid and high prices.",
+     "ideas": [
+      "buy-food-aid-nearby",
+      "stop-food-export-bans"
+     ]
+    },
+    {
+     "name": "Food without enough nutrition",
+     "about": "Enough to eat, but not what a body needs.",
+     "ideas": [
+      "fortify-staple-foods",
+      "vitamins-in-pregnancy",
+      "treat-wasting-in-the-village",
+      "daily-supplement-for-toddlers"
+     ]
+    }
+   ],
+   "causes_from": "Our own sorting. The UN food agency names conflict, weather, economic slowdowns and inequality as main drivers.",
+   "causes_url": "https://www.fao.org/agrifood-economics-policy/areas-of-work/fsn-resilience/en"
   },
   {
    "goal": 1,

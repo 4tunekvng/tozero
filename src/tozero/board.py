@@ -90,6 +90,53 @@ def past(ledger: Ledger, name: str) -> dict:
                                   for v in found.get("versions", ())]}
 
 
+def diary(ledger: Ledger) -> list[dict]:
+    """What each agent did and when, oldest first: the page replays this.
+
+    The time is when the work was saved. An attack that led to a rewrite was saved with it, and
+    comes just before it here.
+    """
+    found = []
+
+    def add(at, did, on, who, says):
+        if at:
+            found.append({"at": at, "did": did, "on": on, "by": who["by"],
+                          "agent": who.get("agent"), "model": who.get("model"), "says": says})
+
+    def landed(path):
+        at = ledger.landed.get(path)
+        return at and at.isoformat(timespec="seconds")
+
+    for key, w in ledger.work.items():
+        if w["kind"] != "bet":
+            continue
+        on, h = "/".join(key), past(ledger, "/".join(key))
+        versions = [*h["versions"], {**h["now"], "body": w["body"]}]
+        for i, v in enumerate(versions):
+            for c in h["challenges"]:
+                if c["on"] == i - 1:
+                    broke = c["verdict"] == "breaks" and c.get("settled")
+                    worst = next((f for f in c["findings"] if f["weight"] == "broke it"), None)
+                    add(v.get("at"), "broke" if broke else "challenged", on, c,
+                        worst["claim"] if broke and worst else c["reason"])
+            add(v.get("at") or landed(f"work/{on}.json"), "rewrote" if i else "proposed", on,
+                {**w, "by": v.get("by") or w["by"]}, v.get("why") or v["body"]["do"])
+        for r in ledger.reviews.get(key, ()):
+            add(landed(f"reviews/{on}/{r['by'].lower()}.json"), "challenged", on, r, r["reason"])
+    rounds = defaultdict(list)
+    for key, w in ledger.work.items():
+        if w["kind"] == "call":
+            at = landed(f"work/{'/'.join(key)}.json")
+            rounds[at, key[0], w["by"], w["agent"], w["model"], w["body"]["how"]].append(w)
+    for (at, problem, by, agent, model, how), made in rounds.items():
+        add(at, "forecast", problem, {"by": by, "agent": agent, "model": model},
+            f"{len(made)} answers, "
+            + ("each made alone" if how == "alone" else "after reading the other models"))
+    order = ("proposed", "challenged", "broke", "rewrote", "forecast")
+    return sorted(found, key=lambda e: (e["at"], order.index(e["did"]), "after" in e["says"][:20],
+                                         e["agent"] or "", e["on"]))
+
+
 def board(ledger: Ledger, talk: dict | None = None) -> dict:
     year, people = ledger.now.year, defaultdict(lambda: {"confirmed": 0, "reviews": 0, "sent": 0})
     work = []
@@ -136,6 +183,7 @@ def board(ledger: Ledger, talk: dict | None = None) -> dict:
         "vouched": ledger.settings["vouched"],
         "doors": ledger.settings["doors"],
         "talk": talk or {},
+        "log": diary(ledger),
         "trials": calls.table(ledger),
         "angles": ledger.settings["angles"],
         "countries": {c: [v["names"][0], v["un"]] for c, v in ledger.countries.items()},

@@ -123,23 +123,30 @@ class Ledger:
         return found
 
     @cached_property
-    def arrived(self) -> dict[tuple[str, str], str]:
-        """The UTC day each piece of work last changed on this branch, by the commit's clock.
+    def landed(self) -> dict[str, datetime]:
+        """When each piece of work and review last changed on this branch, by the commit's clock.
 
-        That clock is GitHub's when GitHub merges, as intake does. A shallow copy of the repository makes old work look new, never the other way round.
+        That clock is GitHub's when GitHub merges, as intake does. A shallow copy of the repository
+        makes old work look new, never the other way round.
         """
         log = subprocess.run(
             ["git", "-C", str(self.root), "log", "--first-parent", "-m", "--diff-filter=AM",
              "--no-renames", "--relative",
-             "--format=@%ct", "--name-only", "--", "work"],
+             "--format=@%ct", "--name-only", "--", "work", "reviews"],
             capture_output=True, text=True, check=False).stdout  # no history: nothing is in time
-        found, day = {}, ""
+        found, at = {}, None
         for line in log.splitlines():
             if line.startswith("@"):
-                day = datetime.fromtimestamp(int(line[1:]), UTC).date().isoformat()
-            elif m := WORK.fullmatch(line):
-                found[m.groups()] = max(day, found.get(m.groups(), ""))
+                at = datetime.fromtimestamp(int(line[1:]), UTC)
+            elif line:
+                found[line] = max(at, found.get(line, at))
         return found
+
+    @cached_property
+    def arrived(self) -> dict[tuple[str, str], str]:
+        """The UTC day each piece of work last changed."""
+        return {m.groups(): at.date().isoformat() for name, at in self.landed.items()
+                if (m := WORK.fullmatch(name))}
 
     @cached_property
     def work(self) -> dict[tuple[str, str], dict]:
