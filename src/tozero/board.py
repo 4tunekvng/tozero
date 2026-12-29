@@ -104,7 +104,7 @@ def diary(ledger: Ledger) -> list[dict]:
     """What each agent did and when, oldest first: the page replays this.
 
     The time is when the work was saved. An attack that led to a rewrite was saved with it, and
-    comes just before it here.
+    comes just before it here. An attack on the version that stands now has its own time.
     """
     found = []
 
@@ -122,15 +122,16 @@ def diary(ledger: Ledger) -> list[dict]:
             continue
         on, h = "/".join(key), past(ledger, "/".join(key))
         versions = [*h["versions"], {**h["now"], "body": w["body"]}]
-        for i, v in enumerate(versions):
+        for i, v in enumerate([*versions, None]):
             for c in h["challenges"]:
                 if c["on"] == i - 1:
                     broke = c["verdict"] == "breaks" and c.get("settled")
                     worst = next((f for f in c["findings"] if f["weight"] == "broke it"), None)
-                    add(v.get("at"), attacked(c["verdict"], broke), on, c,
+                    add(c.get("at") or v and v.get("at"), attacked(c["verdict"], broke), on, c,
                         worst["claim"] if broke and worst else c["reason"])
-            add(v.get("at") or landed(f"work/{on}.json"), "rewrote" if i else "proposed", on,
-                {**w, "by": v.get("by") or w["by"]}, v.get("why") or v["body"]["do"])
+            if v:
+                add(v.get("at") or landed(f"work/{on}.json"), "rewrote" if i else "proposed", on,
+                    {**w, "by": v.get("by") or w["by"]}, v.get("why") or v["body"]["do"])
         for r in ledger.reviews.get(key, ()):
             add(landed(f"reviews/{on}/{r['by'].lower()}.json"),
                 attacked(r["verdict"], ledger.status(key) == "broken"), on, r, r["reason"])

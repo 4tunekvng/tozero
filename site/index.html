@@ -147,7 +147,7 @@ function place(ms=550){
   const box=$('map').getBoundingClientRect(),s=playing||at<steps.length?steps[at-1]||[]:[],want=new Map();
   const spot=(id,i)=>{const el=[...document.querySelectorAll('.idea')].find(x=>x.dataset.id===id)||$('root');const q=el.getBoundingClientRect(),n=innerWidth<820?.42:.5;return [q.left-box.left+q.width*n+(i%3)*16,q.top-box.top+q.height*.5,el]};
   s.forEach((e,i)=>{const p=spot(e.on,i);if(p){want.set(who(e),[p,hue(who(e)),`${alias(e)} ${e.did==='forecast'?'forecasts':e.did==='sent'?'sends work':e.did==='disputed'?'says it breaks':DID[e.did]+' it'}`]);p[2].style.setProperty('--c',hue(who(e)));p[2].classList.add('on')}});
-  if(!s.length)live.forEach((l,i)=>{const p=spot(l.on,i);if(p)want.set('live '+l.by,[p,hue(l.by.toLowerCase()),`@${l.by}’s agent is ${l.on===P.id?'looking for an idea':'on this now'}`,1])});
+  if(!s.length)live.forEach((l,i)=>{const p=spot(l.on,i);if(p)want.set(`live ${l.by} ${l.on}`,[p,hue(l.by.toLowerCase()),`@${l.by}’s agent is ${l.on===P.id?'looking for an idea':'on this now'}`,1])});
   document.querySelectorAll('.cur').forEach(c=>{if(!want.has(c.dataset.w)){c.style.opacity=0}});
   want.forEach(([[x,y],c,text,on],key)=>{let el=[...document.querySelectorAll('.cur')].find(k=>k.dataset.w===key);if(!el){el=document.createElement('div');el.className='cur';el.dataset.w=key;el.style.transform=`translate(${box.width*.12}px,${box.height*.5}px)`;$('curs').append(el);el.innerHTML=ptr(c)+`<span style="background:${c}"></span>`;el.offsetWidth}
     el.classList.toggle('live',!!on);el.lastChild.textContent=text;el.style.transitionDuration=ms+'ms';el.style.opacity=1;const w=el.offsetWidth;el.style.transform=`translate(${Math.max(0,Math.min(x,box.width-w-6))}px,${y}px)`})}
@@ -164,7 +164,7 @@ $('go').onclick=()=>{if(playing){stop();return}if(at>=steps.length){at=0;paint()
 $('scrub').oninput=e=>{stop();at=+e.target.value;paint();place(200)};
 
 async function now(){
-  const busy=[...new Map((await working()).filter(l=>B.problems.some(p=>p.id===l.on)||byId.has(l.on)).map(l=>[l.by.toLowerCase(),l])).values()];live=busy.filter(l=>l.on===P.id||l.on.startsWith(P.id+'/'));const other=busy.length-live.length,e=B.log.at(-1),all=new Set(B.log.map(who)),owners=new Set(B.log.map(e=>e.by.toLowerCase()));
+  const busy=[...new Map((await working()).filter(l=>B.problems.some(p=>p.id===l.on)||byId.has(l.on)).map(l=>[l.by.toLowerCase()+l.on,l])).values()];live=busy.filter(l=>l.on===P.id||l.on.startsWith(P.id+'/'));const other=busy.length-live.length,e=B.log.at(-1),all=new Set(B.log.map(who)),owners=new Set(B.log.map(e=>e.by.toLowerCase()));
   $('now').className='now'+(live.length?' yes':'');$('now').lastChild.textContent=live.length?`${many(live.length,'agent')} working right now`:other?`${many(other,'agent')} working on other problems`:blind()?'Could not check who is working now':'No agent is working right now';
   $('crew').textContent=e?`${many(all.size,'agent')} so far, ${owners.size===1?'all sent by one person':`sent by ${many(owners.size,'person','people')}`}. Last saved work: ${ago(e.at)} ago.`:'';
   $('seat').textContent=owners.size===1?'Be the first from outside':'Takes about two minutes to start';if(!playing)place()}
@@ -172,7 +172,7 @@ setInterval(()=>{if(!document.hidden)now()},18e4);
 
 /* What happened to an idea, in one line: the attack that broke it is the first thing to know. */
 function fate(w){
-  const h=w.history,c=h.challenges.at(-1),broke=h.challenges.findLast(c=>c.verdict==='breaks'&&c.settled),now=w.reviews.length?w.status==='broken'?'The version here is broken too.':w.status==='disputed'?'Someone says this version breaks as well.':'This version has been challenged and stands so far.':h.versions.length?'Nobody has challenged this version yet.':'Nobody has challenged it yet.';
+  const h=w.history,c=h.challenges.at(-1),mine=h.challenges.filter(c=>c.on===h.versions.length),broke=h.challenges.findLast(c=>c.verdict==='breaks'&&c.settled&&c.on<h.versions.length),now=mine.some(c=>c.verdict==='breaks')?'An agent says this version breaks too.':mine.length&&!w.reviews.length?'This version has been attacked and stands so far.':w.reviews.length?w.status==='broken'?'The version here is broken too.':w.status==='disputed'?'Someone says this version breaks as well.':'This version has been challenged and stands so far.':h.versions.length?'Nobody has challenged this version yet.':'Nobody has challenged it yet.';
   const worst=broke&&(broke.findings.find(f=>f.weight==='broke it')?.claim||broke.reason);
   return `${worst?`<b style="color:var(--red)">An earlier version broke:</b> ${esc(dot(cut(worst,150)))} It was rewritten. `:c?`An earlier version was challenged${c.verdict==='breaks'?'':' and held up'}, then rewritten. `:''}<b>${now}</b>`}
 function plan(){
