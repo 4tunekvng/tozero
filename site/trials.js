@@ -1,0 +1,157 @@
+// Holds the simulated world against what really happened. Each test stands at the start of some
+// year, hands the engine only what was on record then, runs five years on, and opens the answer.
+import { learn, run, quantile, score } from "./engine.js";
+
+const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : NaN;
+const AHEAD = [1, 2, 3, 4, 5];
+export const RUNS = 200;
+// Killing up to last year, and hunger up to two years ago, which is how late the records come out.
+export const known = T => ({ warYear: T - 1, hungerYear: T - 2, until: T + 5 });
+
+// `edit` changes what was learned; without one the records decide.
+const at = (w, T, edit, extra) => {
+  const k = known(T), rules = learn(w, k.warYear, k.hungerYear);
+  edit?.(rules);
+  return { rules, out: run(w, rules, { ...k, runs: RUNS, seed: T, ...extra }) };
+};
+const band = a => { const s = [...a].sort((x, y) => x - y); return { lo: quantile(s, 0.1), mid: quantile(s, 0.5), hi: quantile(s, 0.9), s }; };
+
+// Killing: the average of ln(1 + deaths) over the five years after the start.
+export function killing(w, T, out, i) {
+  const c = w.c[i], f = w.first, real = AHEAD.map(k => c.L[T + k - f]);
+  if (real.some(x => x == null) || c.L[T - 1 - f] == null) return null;
+  const before = c.L.slice(Math.max(0, T - 5 - f), T - f).filter(x => x != null);
+  if (Math.max(...before) < Math.log(26)) return null; // only places with 25 deaths in one of the last five years
+  const sums = Array.from({ length: RUNS }, (_, r) => mean(AHEAD.map(k => out.war[T + k][i][r])));
+  const big = Array.from({ length: RUNS }, (_, r) => AHEAD.some(k => out.war[T + k][i][r] >= Math.log(1001)) ? 1 : 0);
+  return { id: c.id, T, real: mean(real), ...band(sums), same: c.L[T - 1 - f], usual: mean(before),
+    p: mean(big), was: before.some(x => x >= Math.log(1001)) ? 1 : 0, war: real.some(x => x >= Math.log(1001)) ? 1 : 0 };
+}
+// Hunger: the percent of people undernourished five years after the start.
+export function hunger(w, T, out, i) {
+  const c = w.c[i], f = w.first, real = c.raw[T + 5 - f], now = c.raw[T - 2 - f], then = c.raw[T - 7 - f];
+  if (real == null || now == null || now <= 50 || isNaN(out.hunger[T + 5][i][0])) return null;
+  const b = band(Array.from(out.hunger[T + 5][i], x => x * 100));
+  return { id: c.id, T, real: real / 10, ...b, same: now / 10,
+    trend: then == null ? null : Math.min(95, Math.max(2.5, (now + (now - then) * 7 / 5) / 10)) };
+}
+const off = (rows, key) => mean(rows.filter(r => r[key] != null).map(r => Math.abs(r[key] - r.real)));
+const caught = rows => mean(rows.map(r => r.real >= r.lo - 1e-9 && r.real <= r.hi + 1e-9 ? 1 : 0));
+
+// A harder rival than "nothing changes": one straight line from the last five years to the next
+// five, and the plain share of places that went to war, both learned from years before T.
+function simple(w, T) {
+  const f = w.first, xy = [], war = [[0, 0], [0, 0]];
+  for (const c of w.c) for (let t = f + 5; t + 5 <= T - 1; t++) {
+    const a = c.L.slice(t - 5 - f, t - f), b = AHEAD.map(k => c.L[t + k - f]);
+    if ([...a, ...b].some(x => x == null) || Math.max(...a) < Math.log(26)) continue;
+    xy.push([mean(a), mean(b)]);
+    const was = Math.max(...a) >= Math.log(1001) ? 1 : 0;
+    war[was][0]++; war[was][1] += Math.max(...b) >= Math.log(1001) ? 1 : 0;
+  }
+  if (xy.length < 30) return null;
+  const mx = mean(xy.map(p => p[0])), my = mean(xy.map(p => p[1]));
+  const b = mean(xy.map(p => (p[0] - mx) * (p[1] - my))) / mean(xy.map(p => (p[0] - mx) ** 2));
+  return { line: x => my + b * (x - mx), rate: war.map(([n, k]) => (k + 1) / (n + 2)) };
+}
+
+export function backtest(w, years, edit) {
+  const kill = [], food = [];
+  for (const T of years) {
+    const { out, rules } = at(w, T, edit), rival = simple(w, T);
+    w.c.forEach((_, i) => {
+      if (T + 5 <= w.last) { const k = killing(w, T, out, i); if (k) kill.push({ ...k, line: rival?.line(k.usual) ?? null, rate: rival?.rate[k.was] ?? null }); }
+      if (rules.hunger && T + 5 <= 2024) { const h = hunger(w, T, out, i); if (h) food.push(h); }
+    });
+  }
+  const brier = key => mean(kill.filter(r => r[key] != null).map(r => (r[key] - r.war) ** 2));
+  return { kill, food,
+    killing: { n: kill.length, sim: off(kill, "mid"), same: off(kill, "same"), usual: off(kill, "usual"), line: off(kill, "line"), caught: caught(kill),
+      war: { sim: brier("p"), was: brier("was"), rate: brier("rate") } },
+    hunger: { n: food.length, sim: off(food, "mid"), same: off(food, "same"), trend: off(food, "trend"), caught: caught(food) } };
+}
+
+// Every start of every plan in the lists, whether or not it went well.
+export function starts(w) {
+  const list = [];
+  for (const c of w.c) {
+    // A second mission within a year of the last one is the same stay.
+    const spans = [...c.missions].sort((a, b) => a[0] - b[0]);
+    let end = -9;
+    for (const [a, b] of spans) { if (a > end + 1) list.push({ plan: "peacekeepers", id: c.id, T: a }); end = Math.max(end, b); }
+    let last = -9;
+    for (const y of c.peace) { if (y > last + 4) { list.push({ plan: "agreement", id: c.id, T: y }); last = y; } }
+  }
+  for (const p of w.past.programs) for (const [T, ids] of Object.entries(p.starts)) for (const id of ids) list.push({ plan: p.id, id, T: +T });
+  return list;
+}
+
+// For each start: what the world without the plan expected, what the learned rules said the plan
+// would do, and what happened. Then the same miss for places that did not get the plan that year.
+export function tried(w, edit, first = 1996) {
+  const all = starts(w), rows = [], left = [], cache = {};
+  const has = (id, T, plan) => all.some(s => s.plan === plan && s.id === id && Math.abs(s.T - T) <= 4);
+  for (const s of all) {
+    const food = !["peacekeepers", "agreement"].includes(s.plan), i = w.at[s.id];
+    if (i == null || s.T < (food ? 2009 : first) || s.T + 5 > (food ? 2024 : w.last)) { left.push({ ...s, why: i == null ? "no records" : "too early or too recent" }); continue; }
+    const base = cache[s.T] ??= at(w, s.T, edit);
+    const without = (food ? hunger : killing)(w, s.T, base.out, i);
+    if (!without) { left.push({ ...s, why: food ? "hunger was already under 5%, or no figure" : "under 25 deaths a year before it, or no figure" }); continue; }
+    let withIt = null;
+    if (!food) {
+      const push = c => c.id !== s.id ? undefined : s.plan === "peacekeepers" ? { guard: 1 } : { sign: 1 };
+      const o = run(w, base.rules, { ...known(s.T), runs: RUNS, seed: s.T, plan: (c, y) => y >= s.T ? push(c) : undefined });
+      withIt = killing(w, s.T, o, i);
+    }
+    rows.push({ ...s, food, ...without, with: withIt?.mid ?? null });
+  }
+  const plans = {};
+  for (const plan of new Set(all.map(s => s.plan))) {
+    const mine = rows.filter(r => r.plan === plan);
+    if (!mine.length) continue;
+    // Others: same start year, same measure, no such plan within four years either side.
+    const pairs = mine.map(r => {
+      const others = w.c.map((c, i) => c.id === r.id || has(c.id, r.T, plan) || (plan === "peacekeepers" && c.missions.some(([a, b]) => a <= r.T && r.T <= b)) ? null
+        : (r.food ? hunger : killing)(w, r.T, cache[r.T].out, i)).filter(Boolean)
+        .sort((a, b) => Math.abs(a.same - r.same) - Math.abs(b.same - r.same)).slice(0, 10);
+      return { id: r.id, d: r.real - r.mid - mean(others.map(o => o.real - o.mid)) };
+    });
+    // Shuffle whole countries, since one country can appear more than once.
+    const ids = [...new Set(pairs.map(p => p.id))], boot = [];
+    let x = 7;
+    const rnd = () => (x = x * 48271 % 2147483647) / 2147483647;
+    for (let b = 0; b < 2000; b++) boot.push(mean(ids.map(() => ids[Math.floor(rnd() * ids.length)]).flatMap(id => pairs.filter(p => p.id === id).map(p => p.d))));
+    boot.sort((a, b) => a - b);
+    plans[plan] = { n: mine.length, food: mine[0].food, caught: caught(mine), sim: off(mine, "mid"), with: off(mine, "with"), same: off(mine, "same"),
+      gap: mean(pairs.map(p => p.d)), lo: quantile(boot, 0.025), hi: quantile(boot, 0.975), better: mean(mine.map(r => r.real < r.mid ? 1 : 0)) };
+  }
+  return { rows, left, plans };
+}
+
+// The same five-year hunger test, starting from the number the UN had printed at the time.
+export function asPrinted(w, edit) {
+  const f = w.first, out = [];
+  w.past.printed_years.forEach(([now, then, when], k) => {
+    const start = w.c.map(c => { const p = w.past.countries[c.id].printed?.[k]; if (!p) return null; const z = score(p[0] / 1000); return [z, (z - score(p[1] / 1000)) / 5]; });
+    const rules = learn(w, now + 1, now); edit?.(rules);
+    const o = run(w, rules, { warYear: now + 1, hungerYear: now, until: now + 5, runs: RUNS, seed: now, hungerStart: start });
+    const rows = [];
+    w.c.forEach((c, i) => {
+      const p = w.past.countries[c.id].printed?.[k], real = c.raw[now + 5 - f], today = c.raw[now - f];
+      if (!p || real == null || today == null || p[0] <= 50) return;
+      rows.push({ id: c.id, T: now, real: real / 10, ...band(Array.from(o.hunger[now + 5][i], x => x * 100)), same: p[0] / 10, today: today / 10 });
+    });
+    out.push({ when, now, n: rows.length, sim: off(rows, "mid"), same: off(rows, "same"), caught: caught(rows), revised: mean(rows.map(r => Math.abs(r.same - r.today))) });
+  });
+  return out;
+}
+
+// How often did hunger, or killing, fall by at least this much in five years anywhere since the records began?
+export function everFell(w, cut, minimum = 100) {
+  let n = 0, hit = 0; const who = [];
+  for (const c of w.c) for (let i = 0; i + 5 < c.raw.length; i++) {
+    if (c.raw[i] == null || c.raw[i + 5] == null || c.raw[i] < minimum) continue;
+    n++; if (c.raw[i + 5] <= c.raw[i] * (1 - cut)) { hit++; who.push([c.name, w.first + i]); }
+  }
+  return { n, hit, who };
+}
