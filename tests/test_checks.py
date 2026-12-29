@@ -910,3 +910,83 @@ def test_everything_in_the_repository_is_consistent():
     for door in made.settings["doors"]:
         assert door["url"].startswith("https://") and all(
             (door["problem"], b) in made.work for b in door["bets"])
+
+
+def test_every_cause_on_the_board_names_ideas_that_exist():
+    goals = json.loads((REPO / "data" / "goals.json").read_text("utf-8"))["goals"]
+    for goal in goals:
+        listed = [i for c in goal.get("causes", ()) for i in c["ideas"]]
+        assert len(listed) == len(set(listed)), "an idea sits under two causes"
+        for idea in listed:
+            assert list((REPO / "work").glob(f"*/{idea}.json")), idea
+
+
+def test_the_board_replays_what_happened_in_order(root):
+    save(root, BET, bet())
+    save(root, REVIEW, review(verdict="breaks"))
+    new = json.loads(bet(ask="Put it in next year's budget for the five poorest districts."))["body"]
+    revise(ledger(root), "end-hunger/meals", new, "It asked for more than one ministry could pay.", "ada", ["BO"])
+    log = [e for e in board(ledger(root))["log"] if e["on"] == "end-hunger/meals"]
+    assert [e["did"] for e in log if e["did"] != "proposed"] == ["broke", "rewrote"]
+    assert log[-1]["says"] == "It asked for more than one ministry could pay."
+    assert log == sorted(log, key=lambda e: e["at"])
+
+
+ANGLES = json.loads((REPO / "data" / "goals.json").read_text("utf-8"))["angles"]
+
+
+def chat(answer, job, who="ada", idea=None):
+    """What the site makes of an answer pasted from a chat window."""
+    code = f"""globalThis.matchMedia = () => ({{matches: true}});
+      globalThis.document = {{addEventListener() {{}}}};
+      const {{read}} = await import({json.dumps((REPO / 'site' / 'app.js').as_uri())});
+      try {{ console.log(JSON.stringify(read({json.dumps(answer)}, {json.dumps(job)}, {json.dumps(who)}, {json.dumps(dict.fromkeys(ANGLES))}, {json.dumps(idea)}))) }}
+      catch (e) {{ console.log(JSON.stringify(e.message)) }}"""
+    done = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True,
+                          text=True, check=True)
+    return json.loads(done.stdout)
+
+
+def test_an_answer_pasted_from_a_chat_passes_the_real_check(root):
+    whole = json.loads(bet())
+    said = {"agent": "a", "model": "m", "name": "meals", "body": whole["body"], "extra": "ignored"}
+    made = chat(f"Here you go:\n```json\n{json.dumps(said)}\n```", "propose")
+    assert made["file"] == "meals.json"
+    assert ledger(root).check(f"work/end-hunger/{made['file']}", json.dumps(made["data"]))
+    save(root, BET, bet())
+    said = {**json.loads(review()), "verdict": "breaks"}
+    made = chat(json.dumps(said), "challenge", "Bo")
+    assert made["file"] == "bo.json" and made["data"]["by"] == "Bo"
+    assert ledger(root).check(f"reviews/end-hunger/meals/{made['file']}", json.dumps(made["data"]))
+    assert "whole code block" in chat("I could not do it.", "propose")
+    assert "effect" not in chat(json.dumps({"agent": "a"}), "propose")
+
+
+@pytest.mark.parametrize("change", [
+    {"name": None}, {"name": 12345}, {"agent": " "},
+    {"body": {"angle": "nonsense"}},
+    {"body": {"evidence": [{"shows": "effect", "url": "ftp://a.org", "quote": "It fell by 9 per cent there"}]}},
+    {"body": {"evidence": [{"shows": "effect", "url": "https://a.org/b c", "quote": "It fell by 9 per cent there"}]}},
+    {"body": {"evidence": [{"shows": "effect", "url": "https://a.org/b", "quote": "No figure at all is given here"}]}},
+    {"body": {"evidence": [{"shows": "banana", "url": "https://a.org/b", "quote": "It fell by 9 per cent there"}]}},
+])
+def test_a_pasted_answer_the_check_would_refuse_is_stopped_on_the_page(change):
+    body = {**json.loads(bet())["body"], **change.get("body", {})}
+    said = {"agent": "a", "model": "m", "name": "meals", **change, "body": body}
+    assert isinstance(chat(json.dumps(said), "propose"), str)
+
+
+def test_an_attack_cannot_reuse_the_ideas_own_quote():
+    work = json.loads(bet())
+    said = {**json.loads(review()), "quote": work["body"]["evidence"][0]["quote"]}
+    assert "already in the idea" in chat(json.dumps(said), "challenge", idea=work)
+
+
+def test_a_disputed_idea_is_not_replayed_as_one_that_held(root):
+    save(root, BET, bet())
+    save(root, "reviews/end-hunger/meals/eve.json", review("eve", verdict="breaks"))
+    save(root, "work/end-hunger/report.json", result())
+    made = ledger(root)
+    made.landed = {f"{kind}/end-hunger/{name}.json": NOW for kind, name in
+                   (("work", "meals"), ("reviews", "meals/eve"), ("work", "report"))}
+    assert [e["did"] for e in board(made)["log"]] == ["proposed", "sent", "disputed"]
