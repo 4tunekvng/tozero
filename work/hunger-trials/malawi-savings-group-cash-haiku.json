@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "malawi-savings-group-cash",
+    "how": "alone",
+    "chance": 25,
+    "why": "Cash injections to savings groups often help households borrow and smooth shocks, but the coping index is a modest, noisy outcome across 150 clusters.",
+    "read": []
+  }
+}

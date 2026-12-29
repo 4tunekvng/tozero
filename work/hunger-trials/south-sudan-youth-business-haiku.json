@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "south-sudan-youth-business",
+    "how": "alone",
+    "chance": 28,
+    "why": "Business support for young people in a fragile setting may lift consumption a little, but gains are often small and hard to separate from conflict-driven noise.",
+    "read": []
+  }
+}

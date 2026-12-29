@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "afghanistan-cash-or-food",
+    "how": "alone",
+    "chance": 25,
+    "why": "Cash and food transfers usually perform similarly on food security, so a clear advantage for cash in hand across 180 villages is less likely than not.",
+    "read": []
+  }
+}

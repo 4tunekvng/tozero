@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "madagascar-farmer-support",
+    "how": "alone",
+    "chance": 25,
+    "why": "Seeds, training and storage can raise cooperative farm output, yet household food security gains are often small and hard to separate from noise across 272 cooperatives.",
+    "read": []
+  }
+}

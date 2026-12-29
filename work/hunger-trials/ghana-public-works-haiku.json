@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "ghana-public-works",
+    "how": "alone",
+    "chance": 25,
+    "why": "Public works raise income while work continues, but food security effects are often modest, and the sample of about 2,700 households limits detection of small gains.",
+    "read": []
+  }
+}

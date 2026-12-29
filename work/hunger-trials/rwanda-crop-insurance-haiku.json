@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "rwanda-crop-insurance",
+    "how": "alone",
+    "chance": 15,
+    "why": "Insurance protects against bad harvests, but take-up is often low and it rarely changes self-reported food insecurity much in the short run across 902 farmers.",
+    "read": []
+  }
+}

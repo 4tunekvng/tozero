@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "egypt-nursery-package",
+    "how": "alone",
+    "chance": 22,
+    "why": "Better nurseries plus food and women's support could widen children's diets, but the effect is spread across many households and diet variety is noisy to measure.",
+    "read": []
+  }
+}
