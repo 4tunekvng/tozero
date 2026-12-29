@@ -8,7 +8,7 @@ import { backtest, tried, asPrinted, oneYear } from "../site/trials.js";
 const at = p => new URL(p, import.meta.url);
 const w = load(JSON.parse(readFileSync(at("../site/past.json"), "utf8")));
 const years = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-const short = x => JSON.stringify(x, (_, v) => typeof v === "number" ? +v.toFixed(4) : v);
+const short = x => JSON.stringify(x, (_, v) => typeof v === "number" ? +v.toFixed(5) : v);
 const [, , job, year] = process.argv;
 const frozen = at(`../site/${year}.json`);
 
