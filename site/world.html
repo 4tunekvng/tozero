@@ -2,193 +2,230 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>Would it have worked? To Zero</title>
-<meta name="claude:search" content="An open simulation of 193 countries that is tested on real history. A person picks a plan that was really tried, such as peacekeepers or a food program, sees what the simulation expected from the records of the time, then reveals what happened. They can change its rules, rerun the test, look ahead for any country and check whether a promise has ever come true. Blue first screen with one large chart, then white sections.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<meta name="viewport" content="width=device-width,viewport-fit=cover">
+<title>To Zero: can you see it coming?</title>
+<meta name="description" content="Draw what you think happened after a real peace plan or food program. Watch a simulated world try the same, see the truth, then change its rules or dispute them.">
+<meta name="claude:search" content="A five-step guided test of a simulated world against real history. A person draws their own guess on a chart, watches sixty runs of 193 countries move across it beside a small world map, then sees what happened and who was closest. Later steps show every hit and miss as squares, let them move the rules and run history again, look ahead by country, and read locked forecasts of real trials. Every step can be disputed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&display=swap">
 <link rel="stylesheet" href="base.css">
 <style>
-:root{--field:#00689d;--ink:#fff;--on:#fff}
-.white{--ink:#0c0c0c;--ring:#00689d}.white :focus-visible{outline-color:#0c0c0c}.chart:focus-visible{outline:3px solid currentColor;outline-offset:6px}.white .solid{background:#0c0c0c;color:#fff}.hero .solid{background:#fff;color:#0c0c0c}
-h1{font-size:clamp(40px,6.4vw,92px);line-height:.92;font-weight:900;font-stretch:68%;letter-spacing:-.015em;text-wrap:balance}
-.hero{padding-bottom:clamp(40px,5vw,72px)}
-.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 5vw;align-items:end}.top .sub{margin:0}
-.bar{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:end;margin-top:clamp(24px,3vw,40px)}
-label.f{display:block;font-size:15px;font-weight:600}label.f select{display:block;width:100%;min-height:44px;font-size:18px;font-weight:700;background:none;border:0;border-bottom:2px solid;border-radius:0;padding:0}
-option{color:#0c0c0c;background:#fff}
-.chart{position:relative;margin-top:18px}.chart svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
-.chart text{font-size:14px;font-weight:600;fill:currentColor}
-.tip{position:absolute;pointer-events:none;background:#fff;color:#0c0c0c;border:1px solid #0c0c0c;padding:8px 12px;font-size:14px;line-height:1.4;white-space:nowrap;z-index:2}
-.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;font-weight:600;margin-top:12px}.key span{display:inline-flex;gap:8px;align-items:center}
-#told{font-size:clamp(18px,1.6vw,22px);line-height:1.4;max-width:88ch;margin-top:20px;min-height:2.8em}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px 6vw;margin-top:clamp(28px,4vw,56px)}
-.pair h3{font-size:clamp(24px,2.4vw,34px);line-height:1.08;font-weight:750;font-stretch:88%;text-wrap:balance}
-.big{display:block;font-size:clamp(76px,9vw,136px);line-height:.85;font-weight:900;font-stretch:64%;margin:22px 0 10px}
-.pair p{max-width:52ch;margin-top:10px}
-.bars{margin-top:22px}.bars li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 62px;gap:0 14px;align-items:center;min-height:38px;font-size:16px;line-height:1.2}
-.bars i{display:block;height:14px;background:#b9b9b9;border-radius:0 4px 4px 0}.bars .us i{background:#00689d}.bars .us{font-weight:750}.bars b{font-variant-numeric:tabular-nums;text-align:right}
-.fine{font-size:15px;line-height:1.5}
-.gap{margin-top:clamp(28px,4vw,48px);border-top:1px solid #0c0c0c}.gap li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1fr);gap:4px 3vw;align-items:center;border-bottom:1px solid #ccc;padding-block:16px}
-.gap b{display:block;font-size:19px;line-height:1.2}.gap svg{display:block;width:100%;height:44px;overflow:visible}.gap text{font-size:13px;fill:#444}
-.rules{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 5vw}
-.rules label{display:block;font-weight:650;font-size:17px;line-height:1.3}.rules output{display:block;font-size:15px;font-weight:500;margin-top:2px;min-height:3em}
-input[type=range]{width:100%;height:44px;accent-color:#00689d;margin:0}
-.acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:24px}
-#verdict{margin-top:22px;font-size:20px;line-height:1.45;max-width:60ch;font-weight:600}
-.need{background:#fff3d1;padding:14px 18px;max-width:64ch;margin-top:22px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 4vw;margin-top:36px}.three h3{font-size:24px;line-height:1.15;font-weight:750;margin-bottom:10px}.three p{max-width:42ch;margin-bottom:12px}
-footer{padding-block:0 48px;font-size:14px;line-height:1.55}footer p{max-width:90ch;margin-top:8px}
-header b a{text-decoration:none}
-@media(max-width:820px){.top,.pair,.three,.gap li{grid-template-columns:minmax(0,1fr)}.bars li{grid-template-columns:minmax(0,130px) minmax(0,1fr) 54px}.bar label.f{flex:1 1 100%}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.draw{stroke-dasharray:1;animation:go 1.2s ease-out}@keyframes go{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:8px 48px;align-items:end;padding-block:4px 18px}.intro h1{font-size:clamp(34px,3.4vw,50px)}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:16px}.path button{border:0;background:none;text-align:left;padding:10px 0 8px;border-top:4px solid var(--line);font-weight:600;color:var(--soft);line-height:1.2;min-height:48px}.path button:hover{color:var(--ink);border-color:var(--soft)}.path [aria-current]{color:var(--ink);border-color:var(--ink);font-weight:750}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px}
+.panel{background:var(--board);border-radius:22px;padding:20px 22px;position:relative}
+.panel h2{font-size:clamp(24px,2.2vw,32px)}.panel .pickers{display:flex;flex-wrap:wrap;gap:8px 14px}
+.mini{border:0;border-bottom:1.5px solid var(--ink);background:none;font-weight:600;min-height:40px;padding:0;max-width:100%;border-radius:0;field-sizing:content;cursor:pointer}
+.chart{position:relative;margin-top:14px}.chart svg{display:block;width:100%;overflow:visible}.chart text{font-size:14px;font-weight:600;fill:var(--ink)}.chart text.q{fill:var(--soft);font-weight:500}
+.zone{cursor:crosshair;touch-action:none}.chart:focus-visible{outline-offset:6px;border-radius:8px}
+.talk{border:1.5px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column}
+.talk h3{font-size:25px;line-height:1.15;letter-spacing:-.02em}.talk p+p,.talk h3+p{margin-top:10px}.talk .btn{width:100%;margin-top:10px}.talk .foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#globe{display:block;width:100%;aspect-ratio:2/1.02;margin-top:14px}#year{font-weight:700;font-size:15px;text-align:center}
+.race{display:grid;gap:9px;margin-top:16px}.race li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;font-size:15px;font-weight:600}.race i{display:block;height:14px;border-radius:0 5px 5px 0;background:var(--c);min-width:4px}.race .win{font-weight:800}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4;white-space:nowrap;z-index:2}
+.step h2{max-width:24ch}.step>.sub{margin-top:10px}.duo2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.duo2 .panel h3{font-size:25px;letter-spacing:-.02em}
+.waffle{display:block;width:100%;margin-top:16px}.lg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;font-weight:600;margin-top:12px}.lg span{display:inline-flex;gap:8px;align-items:center}.lg i{width:13px;height:13px;border-radius:3px;flex:none}
+.bars{margin-top:12px}.bars li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 52px;gap:12px;align-items:center;min-height:34px;font-size:15px;line-height:1.2}.bars i{display:block;height:13px;background:#aab1be;border-radius:0 5px 5px 0}.bars .us{font-weight:750}.bars .us i{background:#1f4fff}.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.tried{margin-top:22px;border-top:1.5px solid var(--line)}.tried li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.1fr);gap:4px 32px;align-items:center;border-bottom:1.5px solid var(--line);padding-block:14px}.tried svg{display:block;width:100%;height:36px;overflow:visible}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}.rules label{display:block;background:var(--board);border-radius:16px;padding:16px 18px 8px;font-weight:700}.rules output{display:block;font-size:15px;font-weight:450;line-height:1.4;min-height:4.2em;margin-top:4px}input[type=range]{width:100%;height:40px;accent-color:var(--ink);margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}progress{width:100%;height:8px;accent-color:var(--ink);margin-top:14px}
+.trial{border-top:1.5px solid var(--line)}.trial:last-of-type{border-bottom:1.5px solid var(--line)}.trial summary{display:grid;grid-template-columns:16px minmax(0,1fr) minmax(0,38%) 62px;gap:0 14px;min-height:58px;font-size:18px;line-height:1.2}.trial summary b{font-size:24px;font-weight:800;letter-spacing:-.03em;text-align:right}
+.odds{position:relative;height:34px;display:block}.odds::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:#aab1be}.odds i{position:absolute;top:11px;width:13px;height:13px;margin-left:-6px;border:2.5px solid var(--c);border-radius:50%;background:#fff}.odds i.end{width:5px;height:24px;top:5px;margin-left:-2px;border:0;border-radius:3px;background:var(--ink)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 32px;margin:16px 0 10px}.trial .body{padding:0 0 22px 30px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px}
+.argue{overflow-wrap:anywhere;padding-top:clamp(48px,5vw,76px)}
+@media(max-width:1080px){.game,.intro{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.path{gap:4px}.path button{font-size:13px;padding-top:7px}.duo2,.rules{grid-template-columns:minmax(0,1fr)}.rules output{min-height:0}.tried li{grid-template-columns:minmax(0,1fr)}.panel{padding:16px 14px}.talk{padding:18px 16px}.trial summary{grid-template-columns:16px minmax(0,1fr) 58px;font-size:16px;padding-block:8px}.trial .odds{grid-column:2/-1;grid-row:2;margin-inline:7px}.trial .body{padding-left:0}.bars li{grid-template-columns:minmax(0,130px) minmax(0,1fr) 46px}}
 </style>
 </head>
 <body>
-<div class="wrap"><header><b><a href="index.html">To Zero</a></b><nav><a class="quiet" href="index.html">The ideas</a><a class="quiet" href="world.html" aria-current="page">Test on history</a><a class="quiet" href="#join">Take part</a></nav></header>
-<main class="hero">
-<div class="top"><h1>Would it have worked?</h1><p class="sub">A simulation of 193 countries, tested on real history. Pick something that was really tried. It sees only the years before, and says what to expect. Then look at what happened.</p></div>
-<div class="bar"><label class="f" style="flex:1 1 260px;max-width:380px">What was tried<select id="plan"></select></label><label class="f" style="flex:1 1 220px;max-width:340px">Where and when<select id="case"></select></label><button class="solid" id="reveal">Show what happened</button><button class="quiet" id="another">Try another</button></div>
-<p id="told" aria-live="polite">Loading the records.</p>
-<div class="chart" id="replay"></div>
-<p class="key" id="key"></p>
-</main></div>
-
-<div class="white"><section class="wrap"><h2>How far to trust it</h2><p class="sub">The rules were settled on earlier years. Then it forecast five years on from each year from 2013 to 2020 (to 2019 for hunger).</p><div class="pair" id="trust"></div></section>
-<section class="wrap" style="padding-top:0"><h2>What happened where plans were tried</h2><p class="sub" id="triedsay"></p><ol class="gap" id="gap"></ol><p class="fine" style="margin-top:16px;max-width:76ch">Each bar compares places that got the plan with ten places that did not and began closest to them, after taking away what the simulation expected for both. The dot is the best estimate. The bar holds the true gap 95 times in 100 if the comparison is fair, and it may not be: places without a fair match, such as the largest wars, are left out of the bars. The rest are matched only on how bad things were at the start, while missions go to certain wars and food programs to certain countries. Percentages for killing compare a typical year, so one terrible year counts for less than it did to the people in it. The rules further down ask another question: what changes from one year to the next, in all places at once. There peacekeepers make almost no difference. Two honest ways of asking disagree, so do not lean on either.</p></section>
-<section class="wrap" style="padding-top:0"><h2>Think a rule is wrong? Change it.</h2><p class="sub">Move a rule and run 2013 to 2020 again. The rest of that rule is learned again around your change. If history agrees with you more than with us, the misses get smaller.</p><div class="rules" id="rules"></div><div class="acts"><button class="solid" id="run">Test my rules on history</button><button class="quiet" id="reset">Put them back</button><a class="quiet" id="propose" target="_blank" rel="noopener" hidden>Propose my rules on GitHub ↗</a></div><p id="verdict" aria-live="polite"></p><p class="fine" style="margin-top:12px;max-width:70ch">Anyone can bend rules until they fit the past. So a better score here is only a reason to look. The real test is the years ahead, below.</p></section>
-<section class="wrap" style="padding-top:0"><h2>Look ahead</h2><p class="sub">The same simulation, started from the end of the records and using your rules if you changed them.</p><div class="bar"><label class="f" style="flex:1 1 220px;max-width:340px">Country<select id="where"></select></label><label class="f" style="flex:1 1 260px;max-width:380px">Add a plan from 2027<select id="add"><option value="">Nothing new</option><option value="guard">UN peacekeepers</option><option value="sign">A peace agreement</option><option value="both">Both</option></select></label></div><div class="chart" id="future"></div><p class="key" id="futurekey"></p><p id="odds" class="sub" aria-live="polite" style="max-width:60ch"></p><p class="need" id="frozen"></p></section>
-<section class="wrap" style="padding-top:0"><h2>Has a promise like this ever come true?</h2><p class="sub">A check for any hunger plan, with no simulation in it. Set how much it says hunger will fall in five years.</p><div style="max-width:560px;margin-top:20px"><label for="cut" style="font-weight:650">Hunger falls by <output id="cutsay"></output> in five years</label><input type="range" id="cut" min="5" max="80" step="5" value="50"></div><p id="ever" class="sub" aria-live="polite" style="max-width:60ch"></p></section></div>
-
-<div class="dark"><section class="wrap" id="join"><h2>Break it, or make it better</h2><div class="three"><div><h3>What it cannot do</h3><p>It does not know leaders, talks, weather or what an army plans. It cannot test an idea nobody has tried across a whole country, and that includes the ten hunger ideas in the tree.</p><p>It does not prove that a plan caused what came after it.</p></div><div><h3>Change the world</h3><p>Every record, rule and test is a file. Add a plan that was tried, a missing variable or a better rule, and one command scores it.</p><a class="quiet" href="https://github.com/4tunekvng/tozero/tree/main/world" target="_blank" rel="noopener">Open the files ↗</a></div><div><h3>Push back</h3><p>Say which number or rule you doubt. It stays public.</p><a class="quiet" href="https://github.com/4tunekvng/tozero/issues/new?title=%5Bsimulation%5D%20" target="_blank" rel="noopener">Ask on GitHub ↗</a></div></div></section>
-<footer class="wrap"><p>Killing: <a href="https://ucdp.uu.se/">Uppsala Conflict Data Program</a> 26.1, organized violence by country and year, best estimates, and its Peace Agreement Dataset 22.2, CC BY 4.0. Hunger: UN Food and Agriculture Organization through the <a href="https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS">World Bank</a>, read 29 December 2026, and its archive of older editions. Income: Maddison Project through Our World in Data. People: World Bank. UN missions: <a href="https://en.wikipedia.org/wiki/List_of_United_Nations_peacekeeping_missions">Wikipedia’s list</a>. Food programs: sources in the files. To Zero is not a United Nations project.</p><p>This is a draft. No outside expert has checked it.</p></footer></div>
-
+<div class="wrap"><header class="top"><b><a href="./">To Zero</a></b><nav aria-label="Pages"><a href="./">The board</a><a href="world.html" aria-current="page">Test on history</a></nav><button class="btn" data-join>Add your agent</button></header>
+<main><div class="intro"><h1>Can you see it coming?</h1><p class="sub soft">We gave a simulated world only what was known before a real plan began. Try to beat it. <b style="color:var(--ink)">It cannot judge the hunger ideas on the board yet, and step 2 shows why.</b></p></div>
+<nav class="path" id="path" aria-label="Steps"></nav>
+<section id="s-play" class="step"><div class="game"><div class="panel"><div class="pickers"><label class="off" for="plan">What was tried</label><select class="mini" id="plan"></select><label class="off" for="case">Where and when</label><select class="mini" id="case"></select></div><div class="chart" id="game"></div><p class="lg" id="axis"></p></div><div class="talk" id="talk" aria-live="polite"><p>Loading the records.</p></div></div></section>
+<section id="s-trust" class="step" hidden></section><section id="s-rules" class="step" hidden></section><section id="s-ahead" class="step" hidden></section><section id="s-trials" class="step" hidden></section>
+</main>
+<section class="argue" id="argue"></section>
+<footer><p>Killing: <a href="https://ucdp.uu.se/">Uppsala Conflict Data Program</a> 26.1, organized violence by country and year, best estimates, and its Peace Agreement Dataset 22.2, CC BY 4.0. Hunger: UN Food and Agriculture Organization through the <a href="https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS">World Bank</a>, read 29 December 2026, and its archive of older editions. Income: Maddison Project through Our World in Data. People: World Bank. UN missions: <a href="https://en.wikipedia.org/wiki/List_of_United_Nations_peacekeeping_missions">Wikipedia’s list</a>. Food programs: sources in the files. To Zero is not a United Nations project.</p><p>The simulated countries follow written rules. They are not AI agents. This is a draft, and no outside expert has checked it.</p></footer></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script type="module">
-import {load} from './engine.js';
-import {backtest,ahead,everFell} from './trials.js';
-const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const [past,trial]=await Promise.all(['past.json','trial.json'].map(f=>fetch(f).then(r=>r.json()))).catch(e=>{$('told').textContent='The records did not load. Reload the page to try again.';throw e});
-const w=load(past),name=id=>past.countries[id].name,deaths=l=>Math.expm1(l),whole=n=>Math.round(n).toLocaleString('en');
-const about=n=>n<10?whole(n):whole(+n.toPrecision(2)),pc=x=>`${Math.round(x)}%`;
-const PLANS={peacekeepers:['UN peacekeepers','a UN mission began'],agreement:['Peace agreements','a peace agreement was signed'],...Object.fromEntries(past.programs.map(p=>[p.id,[p.name,p.id==='caadp'?'the farm pact was signed':p.id==='sun'?'the country joined':'the program began',p.what]]))};
+import {load,learn,run,quantile} from './engine.js';
+import {backtest,ahead,everFell,known,RUNS} from './trials.js';
+import {$,still,esc,src,fmt,many,doubt,said,join,REPO} from './app.js';
+const get=f=>fetch(f).then(r=>r.json());
+const [past,trial,B]=await Promise.all(['past.json','trial.json','board.json'].map(get)).catch(e=>{$('talk').innerHTML='<p>The records did not load. Reload the page to try again.</p>';throw e});
+const w=load(past),name=id=>past.countries[id].name,whole=n=>Math.round(n).toLocaleString('en'),deaths=l=>Math.expm1(l),pc=x=>`${Math.round(x)}%`;
+const about=n=>n<10?whole(n):whole(+n.toPrecision(2)),YOU='#d41b6a',SIM='#1f4fff',FLAT='#7b8392',REAL='#14161b';
+const PLANS={peacekeepers:['UN peacekeepers','UN peacekeepers arrive'],agreement:['Peace agreements','A peace agreement is signed'],...Object.fromEntries(past.programs.map(p=>[p.id,[p.name,p.id==='caadp'?'The African farm pact is signed':p.id==='sun'?'The country joins Scaling Up Nutrition':`${p.name} begins`,p.what]]))};
+const counts=k=>trial.rows.filter(r=>r.plan===k),wait=ms=>new Promise(r=>setTimeout(r,ms));
 
-/* One chart for both replays and forecasts: what was known, the range, the middle, and what happened. */
+/* One chart for the whole page: the record, runs, a range, a drawn guess, and what happened. */
 function chart(box,o){
-  const W=box.clientWidth,H=Math.max(260,Math.min(430,W*.42)),L=58,R=W<600?14:130,T=16,B=30,fg=o.dark?'#fff':'#0c0c0c',tint=o.dark?'rgb(255 255 255/.24)':'rgb(0 104 157/.2)',mid=o.dark?'#fff':'#00689d';
-  const all=[...o.known.map(p=>p[1]),...o.band.flatMap(b=>[b[1],b[3]]),...(o.real||[]).map(p=>p[1]),...(o.keep||[])].filter(x=>x!=null);
-  const y1=o.food?Math.ceil(Math.max(...all)*10.5)/10:Math.max(Math.log(1001),Math.max(...all)*1.04),x0=o.known[0][0],x1=o.band.at(-1)[0];
-  const x=v=>L+(v-x0)/(x1-x0)*(W-L-R),y=v=>H-B-v/y1*(H-T-B),line=a=>a.map((p,i)=>`${i?'L':'M'}${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join('');
-  const ticks=o.food?[0,.2,.4,.6,.8].filter(t=>t<=y1&&(y1>.3||t===0)).concat(y1<=.3?[.1,.2].filter(t=>t<=y1):[]):[0,10,100,1000,10000,100000,1000000].map(Math.log1p).filter(t=>t<=y1);
-  /* End labels keep the order of their lines: push down from the top, then back up from the axis. */
-  const ends=R<100?[]:[[y(o.band.at(-1)[2]),o.plan?'Without it':'Expected',600],...(o.plan?[[y(o.plan.at(-1)[1]),'With the plan',600]]:[]),...(o.real?[[y(o.real.at(-1)[1]),'What happened',800]]:[])].sort((a,b)=>a[0]-b[0]);
-  ends.forEach((e,i)=>{if(i)e[0]=Math.max(e[0],ends[i-1][0]+17)});for(let i=ends.length-1;i>=0;i--)ends[i][0]=Math.min(ends[i][0],i===ends.length-1?H-B:ends[i+1][0]-17);
-  const tags=ends.map(([v,t,b])=>`<text x="${W-R+9}" y="${(v+5).toFixed(1)}" style="font-weight:${b}">${t}</text>`).join('');
-  const years=[];const step=x1-x0>12&&W<700?5:x1-x0>20?5:W<600?4:2;for(let v=x0;v<=x1;v++)if((x1-v)%step===0)years.push(v);
-  const last=o.known.at(-1),fan=[[last[0],last[1],last[1],last[1]],...o.band];
-  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(o.label)}">${ticks.map(t=>`<path d="M${L} ${y(t).toFixed(1)}H${W-R}" stroke="${fg}" stroke-opacity=".22"/><text x="${L-8}" y="${y(t)+5}" text-anchor="end">${o.food?Math.round(t*100)+'%':whole(deaths(t)).replace(/,000,000$/,'m').replace(/,000$/,'k')}</text>`).join('')}${years.map(v=>`<text x="${x(v)}" y="${H-6}" text-anchor="middle">${v}</text>`).join('')}
-  <path d="M${x(o.start)} ${T}V${H-B}" stroke="${fg}" stroke-width="1.5" stroke-dasharray="3 5"/><text x="${x(o.start)-7}" y="${T+6}" text-anchor="end">${esc(o.mark)}</text>
-  <path d="${line(fan.map(b=>[b[0],b[3]]))}${line([...fan].reverse().map(b=>[b[0],b[1]])).replace('M','L')}Z" fill="${tint}"/>
-  <path d="${line(fan.map(b=>[b[0],b[2]]))}" fill="none" stroke="${mid}" stroke-width="2" stroke-dasharray="7 5"/>
-  ${o.plan?`<path d="${line([...o.planFrom,...o.plan])}" fill="none" stroke="${mid}" stroke-width="2.5" stroke-dasharray="1.5 5" stroke-linecap="round"/>`:''}
-  <path d="${line(o.known)}" fill="none" stroke="${fg}" stroke-width="3.5"/>
-  ${o.real?`<path class="${o.fresh&&!still?'draw':''}" pathLength="1" d="${line([last,...o.real])}" fill="none" stroke="${fg}" stroke-width="3.5"/><circle cx="${x(o.real.at(-1)[0])}" cy="${y(o.real.at(-1)[1])}" r="6" fill="${fg}"/>`:''}
-  ${tags}
-  <path class="cross" stroke="${fg}" stroke-width="1" d=""/><rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent"/></svg><div class="tip" hidden></div>`;
-  const svg=box.firstElementChild,tip=box.lastElementChild,show=v=>o.food?(v*100).toFixed(1)+'%':about(deaths(v))+' killed';
-  let at=null;const pick=v=>{if(v<x0||v>x1)return;at=v;
-    const k=o.known.find(p=>p[0]===v),b=o.band.find(p=>p[0]===v),r=o.real?.find(p=>p[0]===v),p=o.plan?.find(p=>p[0]===v);
-    tip.innerHTML=`<b>${v}</b>${k?`<br>On record: ${show(k[1])}`:''}${r?`<br>What happened: ${show(r[1])}`:''}${b?`<br>Expected: ${show(b[2])}<br>8 in 10 runs: ${show(b[1])} to ${show(b[3])}`:''}${p?`<br>With the plan: ${show(p[1])}`:''}`;
-    tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,x(v)+14+tw>W?x(v)-tw-14:x(v)+14))+'px';tip.style.top='20px';svg.querySelector('.cross').setAttribute('d',`M${x(v)} ${T}V${H-B}`)};
-  const hide=()=>{at=null;tip.hidden=true;svg.querySelector('.cross').setAttribute('d','')};
-  svg.onpointermove=svg.onpointerdown=e=>{const q=svg.getBoundingClientRect();pick(Math.round(x0+(e.clientX-q.left-L)/(W-L-R)*(x1-x0)))};
-  svg.onpointerleave=e=>{if(e.pointerType==='mouse')hide()};box.onblur=hide;
+  const W=box.clientWidth,H=o.h||Math.max(270,Math.min(470,W*.5)),L=54,small=W<600,R=small?12:128,T=22,D=30,cap=o.food?1:Math.log1p(5e6);
+  const all=[...o.known.map(p=>p[1]),...(o.band||[]).flatMap(b=>[b[1],b[3]]),...(o.keep||[]),...(o.plan||[]).map(p=>p[1])].filter(x=>x!=null);
+  const top=o.food?Math.min(1,Math.max(.12,Math.ceil(Math.max(...all)*12)/10)):Math.min(cap,Math.max(Math.log1p(1e4),Math.max(...all)*1.08)),x0=o.known[0][0],x1=o.end;
+  const x=v=>L+(v-x0)/(x1-x0)*(W-L-R),y=v=>H-D-Math.min(1,v/top)*(H-T-D),line=a=>a.map((p,i)=>`${i?'L':'M'}${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join('');
+  const ticks=o.food?(top>.3?[0,.2,.4,.6,.8]:top>.15?[0,.1,.2]:[0,.05,.1]).filter(t=>t<=top):[0,10,100,1e3,1e4,1e5,1e6].map(Math.log1p).filter(t=>t<=top);
+  const fits=x(o.start)-8>o.mark.length*7.6||W-R-x(o.start)<x(o.start)-L;
+  const last=o.known.at(-1),fan=o.band&&[[last[0],last[1],last[1],last[1]],...o.band],yrs=[];const step=x1-x0>12&&small?5:x1-x0>20?5:small?4:2;for(let v=x0;v<=x1;v++)if((x1-v)%step===0)yrs.push(v);
+  const g=o.guess?.filter(p=>p[1]!=null)||[],ends=small?[]:[[o.real?.at(-1),'What happened',REAL,800],[g.length&&g.at(-1)[0]===x1?g.at(-1):null,'You',YOU,700],[o.band&&[x1,o.band.at(-1)[2]],o.plan?'Without it':'Simulation',SIM,650],[o.plan?.at(-1),'With the plan',SIM,650],[o.flat&&[x1,last[1]],'No change',FLAT,600]].filter(e=>e[0]).map(e=>[y(e[0][1]),...e.slice(1)]).sort((a,b)=>a[0]-b[0]);
+  ends.forEach((e,i)=>{if(i)e[0]=Math.max(e[0],ends[i-1][0]+18)});for(let i=ends.length-1;i>=0;i--)ends[i][0]=Math.min(ends[i][0],i===ends.length-1?H-D:ends[i+1][0]-18);
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(o.label)}"><defs><clipPath id="${box.id}-c"><rect x="0" y="-10" width="${W}" height="${H+20}"/></clipPath><clipPath id="${box.id}-r"><rect x="0" y="-10" width="${W}" height="${H+20}"/></clipPath></defs>
+  <rect x="${x(o.start)}" y="${T-8}" width="${W-R-x(o.start)}" height="${H-D-T+8}" fill="#fff" rx="10"/>
+  ${ticks.map(t=>`<path d="M${L} ${y(t).toFixed(1)}H${W-R}" stroke="#d4d9e1"/><text class="q" x="${L-9}" y="${y(t)+5}" text-anchor="end">${o.food?Math.round(t*100)+'%':whole(deaths(t)).replace(/,000,000$/,'m').replace(/,000$/,'k')}</text>`).join('')}${yrs.map(v=>`<text class="q" x="${x(v)}" y="${H-7}" text-anchor="middle">${v}</text>`).join('')}
+  <path d="M${x(o.start)} ${T-8}V${H-D}" stroke="${REAL}" stroke-width="1.5"/><text x="${x(o.start)+(fits?-8:8)}" y="${T+6}" text-anchor="${fits?'end':'start'}">${esc(o.mark)}</text>
+  <g clip-path="url(#${box.id}-c)">${o.lines?`<path d="${o.lines.map(l=>line([last,...l])).join('')}" fill="none" stroke="${SIM}" stroke-width="1.2" stroke-opacity="${o.faint?.1:.3}"/>`:''}
+  ${fan&&!o.hide?`<path d="${line(fan.map(b=>[b[0],b[3]]))}${line([...fan].reverse().map(b=>[b[0],b[1]])).replace('M','L')}Z" fill="${SIM}" fill-opacity=".13"/><path d="${line(fan.map(b=>[b[0],b[2]]))}" fill="none" stroke="${SIM}" stroke-width="3"/>`:''}</g>
+  ${o.plan?`<path d="${line([last,...o.plan])}" fill="none" stroke="${SIM}" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>`:''}${o.flat?`<path d="${line([last,[x1,last[1]]])}" stroke="${FLAT}" stroke-width="2" stroke-dasharray="6 6" fill="none"/>`:''}
+  <path d="${line(o.known)}" fill="none" stroke="${REAL}" stroke-width="3.5" stroke-linejoin="round"/>
+  ${g.length?`<path d="${line([last,...g])}" fill="none" stroke="${YOU}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`:''}
+  ${o.real?`<g clip-path="url(#${box.id}-r)"><path d="${line([last,...o.real])}" fill="none" stroke="${REAL}" stroke-width="4" stroke-linejoin="round"/><circle cx="${x(o.real.at(-1)[0])}" cy="${y(o.real.at(-1)[1])}" r="6.5"/></g>`:''}
+  ${o.draw&&!g.length?`<path d="M${x(last[0])} ${y(last[1])}h${(x1-x0)&&Math.min(70,x(x1)-x(last[0])-10)}" stroke="${YOU}" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><text x="${(x(o.start)+W-R)/2}" y="${T+26}" text-anchor="middle" style="fill:${YOU};font-size:17px;font-weight:750">${small?'Draw here':'Draw what you think happened'}</text>`:''}
+  ${ends.map(([v,t,c,b])=>`<text x="${W-R+10}" y="${(v+5).toFixed(1)}" style="font-weight:${b};fill:${c}">${t}</text>`).join('')}<path class="cross" stroke="${REAL}" d=""/>
+  <rect class="${o.draw?'zone':''}" x="${o.draw?x(last[0]):L}" y="0" width="${o.draw?x(x1)-x(last[0])+18:W-L-R}" height="${H-D}" fill="transparent"/></svg><div class="tip" hidden></div>`;
+  const svg=box.firstElementChild,area=svg.lastElementChild;
+  const read=e=>{const q=svg.getBoundingClientRect(),k=W/q.width;return [Math.round(x0+((e.clientX-q.left)*k-L)/(W-L-R)*(x1-x0)),Math.max(0,Math.min(top,(H-D-(e.clientY-q.top)*k)/(H-T-D)*top))]};
+  return {svg,area,read,top,sweep:async(which,from,to,ms,each)=>{const r=svg.querySelector(`#${box.id}-${which} rect`);if(still){each?.(to);return}const t0=performance.now();await new Promise(done=>{const go=n=>{const k=Math.min(1,(n-t0)/ms),v=from+(to-from)*k;r.setAttribute('width',x(v)+(k===1?20:0));each?.(v);k<1&&svg.isConnected?requestAnimationFrame(go):done()};requestAnimationFrame(go)})}}}
+const show=(food,v)=>food?(v*100).toFixed(1)+'%':about(deaths(v))+' killed';
+/* Reading a finished chart by mouse, touch or arrow keys. */
+function reader(box,c,o){
+  const tip=box.lastElementChild,x0=o.known[0][0];let at=null;const row=(a,v)=>a?.find(p=>p[0]===v);
+  const pick=v=>{if(v<x0||v>o.end)return;at=v;const k=row(o.known,v),r=row(o.real,v),b=row(o.band,v),g=row(o.guess,v),p=row(o.plan,v);
+    tip.innerHTML=`<b>${v}</b>${k?`<br>On record: ${show(o.food,k[1])}`:''}${r?`<br>What happened: ${show(o.food,r[1])}`:''}${g?`<br>You: ${show(o.food,g[1])}`:''}${b?`<br>Simulation: ${show(o.food,b[2])}<br>8 in 10 runs: ${show(o.food,b[1])} to ${show(o.food,b[3])}`:''}${p?`<br>With the plan: ${show(o.food,p[1])}`:''}`;tip.hidden=false;
+    const W=box.clientWidth,X=54+(v-x0)/(o.end-x0)*(W-54-(W<600?12:128)),tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,X+14+tw>W?X-tw-14:X+14))+'px';tip.style.top='30px';c.svg.querySelector('.cross').setAttribute('d',`M${X} 14V${c.svg.viewBox.baseVal.height-30}`)};
+  const hide=()=>{at=null;tip.hidden=true;c.svg.querySelector('.cross')?.setAttribute('d','')};
+  c.area.onpointermove=c.area.onpointerdown=e=>pick(c.read(e)[0]);c.area.onpointerleave=e=>{if(e.pointerType==='mouse')hide()};box.onblur=hide;box.hide=hide;
   box.tabIndex=0;box.setAttribute('role','group');box.setAttribute('aria-label',o.label+'. Left and right arrows read each year.');tip.setAttribute('aria-live','polite');
-  box.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();pick(at==null?o.start:at+d)}else if(e.key==='Escape')hide()};
-  box.hide=hide}
+  box.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();pick(at==null?o.start:at+d)}else if(e.key==='Escape')hide()}}
 document.addEventListener('pointerdown',e=>document.querySelectorAll('.chart').forEach(b=>{if(!b.contains(e.target))b.hide?.()}));
-const key=(plan,dark)=>`<span><svg width="30" height="8"><path d="M0 4H30" stroke="currentColor" stroke-width="3.5"/></svg>On record</span><span><svg width="30" height="8"><path d="M0 4H30" stroke="${dark?'#fff':'#00689d'}" stroke-width="2" stroke-dasharray="7 5"/></svg>${plan===null?'Expected':'Expected without the plan'}</span>${plan?`<span><svg width="30" height="8"><path d="M2 4H30" stroke="${dark?'#fff':'#00689d'}" stroke-width="2.5" stroke-dasharray="1.5 5" stroke-linecap="round"/></svg>With it</span>`:''}<span><svg width="22" height="14"><path d="M0 0H22V14H0Z" fill="${dark?'rgb(255 255 255/.24)':'rgb(0 104 157/.2)'}"/></svg>8 in 10 runs fall here</span>`;
 
-/* Replay */
-let cur,open=false;const val=(r,y)=>{const c=w.c[w.at[r.id]],i=y-w.first;return r.food?c.raw[i]==null?null:c.raw[i]/1000:c.L[i]};
-function draw(fresh){
-  const r=cur,end=r.years[0]-1,from=Math.max(r.food?2001:w.first,end-(r.food?8:10));
-  const seq=(a,b)=>Array.from({length:b-a+1},(_,k)=>[a+k,val(r,a+k)]).filter(p=>p[1]!=null);
-  chart($('replay'),{dark:true,food:r.food,start:r.T,mark:PLANS[r.plan][1][0].toUpperCase()+PLANS[r.plan][1].slice(1),known:seq(from,end),band:r.path.map((b,k)=>[r.years[k],...b]),real:open?seq(r.years[0],r.T+5):null,keep:seq(r.years[0],r.T+5).map(p=>p[1]),fresh,
-    plan:r.planned?.map((v,k)=>[r.years[k],v]),planFrom:[[end,val(r,end)]],label:`${name(r.id)}, ${r.food?'share of people who are hungry':'people killed each year'}, before and after ${r.T}`});
-  $('key').innerHTML=key(r.planned,true)+`<span>${r.food?'Percent of people undernourished':'People killed in organized violence each year; each step up is ten times more'}</span>`;
-  const n=v=>v.toFixed(1)+'%',yr=r.food?r.T-2:r.T-1;
-  const [real,lo,mid,hi,plus]=r.food?[r.real,r.lo,r.mid,r.hi]:r.total,flat=r.food?Math.abs(real-mid)<(hi-lo)*.1:Math.abs(Math.log1p(real)-Math.log1p(mid))<.25;
-  const how=real>hi?'Worse than the simulation thought likely.':real<lo?'Better than the simulation thought likely.':flat?'About as expected.':real>mid?'Worse than expected, but within its range.':'Better than expected, but within its range.';
-  $('told').innerHTML=!open?`${esc(name(r.id))}, ${r.T}. The simulation saw records to ${yr} only. What do you think happened?`:
-    `<b>${how}</b> ${r.food?`Hunger was ${n(real)} in ${r.T+5}, against ${n(mid)} expected.`:`About ${about(real)} people were killed in the five years after ${r.T}, against ${about(mid)} expected without the plan and ${about(plus)} with it. In 8 of 10 runs it was ${about(lo)} to ${about(hi)}.`} One place cannot show if the plan worked. All ${counts(r.plan).length} together are below.`;
-  $('reveal').textContent=open?'Hide it again':'Show what happened'}
-const counts=k=>trial.rows.filter(r=>r.plan===k);
+/* The world while it runs: 193 simulated countries, coloured by the middle of all runs. */
+let shapes;const byUn=Object.fromEntries(Object.entries(B.countries).map(([iso,[,un]])=>[un,iso]));
+get('world.json').then(t=>{if(self.topojson){shapes=topojson.feature(t,t.objects.countries).features.filter(s=>s.id!=='010').map(s=>Object.assign(s,{iso:byUn[s.id]}));paintWorld()}}).catch(()=>{});
+let worldNow=null;
+function paintWorld(values=worldNow){
+  worldNow=values;const cv=$('globe');if(!cv||!shapes||!self.d3)return;const W=cv.clientWidth,H=cv.clientHeight,k=Math.min(2,devicePixelRatio||1);cv.width=W*k;cv.height=H*k;const c=cv.getContext('2d');c.scale(k,k);
+  const p=d3.geoNaturalEarth1().fitExtent([[2,2],[W-2,H-2]],{type:'FeatureCollection',features:shapes}),path=d3.geoPath(p,c),mix=d3.interpolateRgb('#dfe4eb',cur?.r.food?'#a85a00':'#cf2a1e');
+  for(const s of shapes){const i=w.at[s.iso],v=values?.[i];c.beginPath();path(s);c.fillStyle=v==null||isNaN(v)?'#e9ecf1':mix(Math.min(1,cur?.r.food?v/.5:v/11));c.fill();c.strokeStyle='#fff';c.lineWidth=.5;c.stroke()}
+  const me=shapes.find(s=>s.iso===cur?.r.id);if(me){c.beginPath();path(me);c.strokeStyle='#14161b';c.lineWidth=1.6;c.stroke();const [a,b]=p(d3.geoCentroid(me));c.beginPath();c.arc(a,b,11,0,7);c.stroke()}}
+
+/* Step 1: you draw, it runs, history answers. */
+let cur,stage,busy=0,tally;try{tally=JSON.parse(sessionStorage.tally)}catch{tally={you:0,sim:0,flat:0}}
+const val=(r,y)=>{const c=w.c[w.at[r.id]],i=y-w.first;return r.food?c.raw[i]==null?null:c.raw[i]/1000:c.L[i]};
+function begin(r){busy++;const end=r.years[0]-1,from=Math.max(r.food?2001:w.first,end-(r.food?8:10)),seq=(a,b)=>Array.from({length:b-a+1},(_,k)=>[a+k,val(r,a+k)]).filter(p=>p[1]!=null);
+  cur={r,known:seq(from,end),real:seq(r.years[0],r.T+5),guess:r.years.map(y=>[y,null]),band:r.path.map((b,k)=>[r.years[k],...b])};stage='draw';worldNow=null;$('plan').value=r.plan;fill(r);game();speak()}
+const base=()=>{const r=cur.r;return {food:r.food,start:r.T,end:r.T+5,mark:innerWidth<500?({peacekeepers:'They arrive',agreement:'It is signed'}[r.plan]||'It begins'):PLANS[r.plan][1],known:cur.known,keep:[...cur.real.map(p=>p[1]),...cur.band.flatMap(b=>[b[1],b[3]])],label:`${name(r.id)}, ${r.food?'share of people who are hungry':'people killed each year'}, ${cur.known[0][0]} to ${r.T+5}`}};
+function game(){
+  const box=$('game'),r=cur.r;let c;$('axis').innerHTML=`<span>${r.food?'Percent of people who do not get enough food':'People killed in organized violence each year. Each step up is ten times more.'}</span>`;
+  if(stage==='draw'){
+    c=chart(box,{...base(),guess:cur.guess,draw:1});cur.top=c.top;box.tabIndex=0;box.hide=null;box.onblur=null;box.setAttribute('role','group');box.setAttribute('aria-label',base().label+'. Draw your guess, or use the arrow keys: left and right pick a year, up and down set it.');
+    let on=false,was=null;const put=(yr,v)=>{const g=cur.guess,i=g.findIndex(p=>p[0]===Math.max(g[0][0],Math.min(g.at(-1)[0],yr)));if(was!=null&&Math.abs(i-was)>1){const a=g[was][1];for(let k=Math.min(i,was)+1;k<Math.max(i,was);k++)g[k][1]=a+(v-a)*(k-was)/(i-was)}for(let k=0;k<i;k++)if(g[k][1]==null)g[k][1]=cur.known.at(-1)[1]+(v-cur.known.at(-1)[1])*(k+1)/(i+1);g[i][1]=v;was=i};
+    const redraw=()=>{const g=cur.guess.filter(p=>p[1]!=null);c=chart(box,{...base(),guess:cur.guess,draw:1});bind();$('done').disabled=g.length<cur.guess.length;$('drawn').textContent=g.length?`${g.at(-1)[0]}: ${show(r.food,g.at(-1)[1])}`:''};
+    const move=e=>{if(!on)return;const [yr,v]=c.read(e);put(yr,v);redraw()},up=()=>{on=false;removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+    const bind=()=>{c.area.onpointerdown=e=>{e.preventDefault();on=true;was=null;addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);move(e)}};bind();
+    let key=0;box.onkeydown=e=>{const g=cur.guess,dx={ArrowLeft:-1,ArrowRight:1}[e.key],dy={ArrowUp:1,ArrowDown:-1}[e.key];if(!dx&&!dy)return;e.preventDefault();if(dx)key=Math.max(0,Math.min(g.length-1,key+dx));if(g[key][1]==null){was=null;put(g[key][0],cur.known.at(-1)[1])}if(dy)g[key][1]=Math.max(0,Math.min(cur.top,g[key][1]+dy*cur.top/40));redraw();$('drawn').textContent=`${g[key][0]}: ${show(r.food,g[key][1])}`};
+    return}
+  const drawn=cur.guess.every(p=>p[1]!=null)?cur.guess:null,o={...base(),guess:drawn,band:cur.band,lines:cur.lines,faint:stage!=='run',hide:stage==='run',...(stage==='truth'?{real:cur.real,flat:1}:{})};c=chart(box,o);if(stage!=='run')reader(box,c,o);else{box.onkeydown=null}return c}
+/* On a phone the chart sits above the words, so bring it back before it moves. */
+const seen=()=>{const b=$('game').getBoundingClientRect();if(b.top<0||b.top>innerHeight*.5)$('game').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
+async function simulate(){
+  const mine=++busy,r=cur.r;stage='run';speak();game();seen();await wait(30);
+  const k=known(r.T),rules=learn(w,k.warYear,k.hungerYear),out=run(w,rules,{...k,runs:RUNS,seed:r.T}),key=r.food?'hunger':'war',i=w.at[r.id];if(mine!==busy)return;
+  cur.lines=Array.from({length:60},(_,n)=>r.years.map(y=>[y,out[key][y][i][n]]));
+  const mids=r.years.map(y=>w.c.map((_,j)=>quantile(Float64Array.from(out[key][y][j]).sort(),.5)));
+  let shown=-1;await game().sweep('c',r.years[0]-1,r.T+5,2600,v=>{const n=Math.min(r.years.length-1,Math.max(0,Math.round(v-r.years[0])));if(n!==shown){shown=n;if($('year'))$('year').textContent=r.years[n];paintWorld(mids[n])}});
+  if(mine!==busy)return;stage='ran';game();speak();paintWorld(mids.at(-1))}
+async function truth(){const mine=++busy;stage='truth';score();const c=game();speak();seen();await c.sweep('r',cur.r.years[0]-1,cur.r.T+5,1500);if(mine!==busy)return}
+function score(){const real=new Map(cur.real),off=a=>{const e=a.filter(p=>real.has(p[0])).map(p=>Math.abs(p[1]-real.get(p[0])));return e.reduce((s,x)=>s+x,0)/e.length},flat=cur.r.years.map(y=>[y,cur.known.at(-1)[1]]),drawn=cur.guess.every(p=>p[1]!=null);
+  cur.off={...(drawn&&{you:off(cur.guess)}),sim:off(cur.band.map(b=>[b[0],b[2]])),flat:off(flat)};const best=Math.min(...Object.values(cur.off));cur.win=Object.keys(cur.off).filter(k=>cur.off[k]<best*1.02+1e-9);
+  if(!cur.counted){cur.counted=1;cur.win.forEach(k=>tally[k]++);try{sessionStorage.tally=JSON.stringify(tally)}catch{}}}
+function speak(){
+  const r=cur.r,t=$('talk'),n=name(r.id),yr=r.food?r.T-2:r.T-1,id=`simulation/${r.id.toLowerCase()}-${r.T}`,P=PLANS[r.plan],map='<canvas id="globe" role="img" aria-label="World map of the simulated countries"></canvas><p id="year"></p>';
+  const foot=`<div class="foot">${doubt(id,`${n}, ${r.T}: ${P[1]}`,'Dispute this')}<button class="text small" id="other">Another one</button></div>`;
+  if(stage==='draw')t.innerHTML=`<h3>${esc(n)}, ${r.T}. ${esc(P[1])}.</h3><p>The black line is what was on record by ${yr}. Draw the next ${r.years.length===7?'seven':r.years.length===6?'six':r.years.length} years on the chart.</p><p id="drawn" style="font-weight:700;color:${YOU};min-height:1.5em"></p>${map}<button class="btn" id="done"${cur.guess.every(p=>p[1]!=null)?'':' disabled'}>That is my guess</button><button class="btn alt" id="skip">Skip my guess</button>${foot}`;
+  if(stage==='run')t.innerHTML=`<h3>Now the simulation tries.</h3><p>All 193 countries run together, because wars and hard years cross borders. It has seen nothing after ${yr}${r.food?'':` and is not told that ${r.plan==='peacekeepers'?'peacekeepers are coming':'an agreement is signed'}`}. Each thin line is one possible future.</p>${map}`;
+  if(stage==='ran'){const b=cur.band.at(-1);t.innerHTML=`<h3>It expects ${show(r.food,b[2])} in ${b[0]}.</h3><p>In 8 of 10 runs it falls between ${show(r.food,b[1])} and ${show(r.food,b[3])}. ${b[3]-b[1]>(r.food?.15:4)?'That is a very wide range: it is not sure at all.':''}</p>${map}<button class="btn" id="open">Show what really happened</button>${foot}`}
+  if(stage==='truth'){const [real,lo,mid,hi]=r.food?[r.real/100,r.lo/100,r.mid/100,r.hi/100]:[cur.real.at(-1)[1],...cur.band.at(-1).slice(1)],NAMES={you:'You',sim:'Simulation',flat:'No change'},C={you:YOU,sim:SIM,flat:FLAT},most=Math.max(...Object.values(cur.off));
+    t.innerHTML=`<h3>${cur.win.length>1?'A tie.':cur.win[0]==='you'?'You were closest.':cur.win[0]==='sim'?'The simulation was closest.':'“Nothing changes” was closest.'}</h3><p>${r.food?`Hunger was ${show(1,real)} in ${r.T+5}.`:`About ${about(r.total[0])} people were killed in the five years after ${r.T}. The simulation expected about ${about(r.total[2])}, and about ${about(r.total[4])} had it known about the plan.`} ${r.T+5} ended ${real>hi+1e-9?'worse than':real<lo-1e-9?'better than':'inside'} its range.</p>
+    <p class="small soft" style="margin-top:14px">How far off, on average. Shorter is better.</p><ul class="race" style="margin-top:6px">${Object.entries(cur.off).sort((a,b)=>a[1]-b[1]).map(([k,v])=>`<li class="${cur.win.includes(k)?'win':''}"><span>${NAMES[k]}</span><i style="--c:${C[k]};width:${v/most*100}%"></i></li>`).join('')}</ul>
+    <p class="small" style="margin-top:14px"><b>Closest so far:</b> you ${tally.you}, simulation ${tally.sim}, no change ${tally.flat}.</p><p class="small soft">One place cannot show whether the plan worked. Step 2 puts all of them together.</p>${said(B,id)}<button class="btn" id="again">Try another</button><button class="btn alt" id="on">Next: how good is it?</button>${foot.replace('<button class="text small" id="other">Another one</button>','')}`}
+  const on=(i,f)=>{if($(i))$(i).onclick=f},random=()=>{let q;do q=trial.rows[Math.floor(Math.random()*trial.rows.length)];while(q===cur.r);begin(q)};
+  on('done',simulate);on('skip',()=>{cur.guess.forEach(p=>p[1]=null);simulate()});on('open',truth);on('again',random);on('other',random);on('on',()=>go('trust'));paintWorld()}
 $('plan').innerHTML=Object.keys(PLANS).map(k=>`<option value="${esc(k)}">${esc(PLANS[k][0])} (${counts(k).length})</option>`).join('');
-function cases(pick){const rows=counts($('plan').value).sort((a,b)=>name(a.id)<name(b.id)?-1:name(a.id)>name(b.id)?1:a.T-b.T);
-  $('case').innerHTML=rows.map(r=>`<option value="${r.id}-${r.T}">${esc(name(r.id))}, ${r.T}</option>`).join('');if(pick)$('case').value=`${pick.id}-${pick.T}`;choose()}
-function choose(){const [id,T]=$('case').value.split('-');cur=counts($('plan').value).find(r=>r.id===id&&r.T===+T);open=false;draw()}
-$('plan').onchange=()=>cases();$('case').onchange=choose;
-$('reveal').onclick=()=>{open=!open;draw(open)};
-$('another').onclick=()=>{let r;do r=trial.rows[Math.floor(Math.random()*trial.rows.length)];while(r===cur);$('plan').value=r.plan;cases(r)};
-/* Start on the mission the simulation did middling on, so the first thing seen is neither its best nor its worst. */
-$('plan').value='peacekeepers';{const s=counts('peacekeepers').sort((a,b)=>Math.abs(a.real-a.mid)-Math.abs(b.real-b.mid));cases(s[Math.floor(s.length/2)])}
+function fill(r){$('case').innerHTML=counts(r.plan).sort((a,b)=>name(a.id)<name(b.id)?-1:name(a.id)>name(b.id)?1:a.T-b.T).map(x=>`<option value="${x.id}-${x.T}">${esc(name(x.id))}, ${x.T}</option>`).join('');$('case').value=`${r.id}-${r.T}`}
+$('plan').onchange=e=>begin(counts(e.target.value)[0]);$('case').onchange=e=>{const [id,T]=e.target.value.split('-');begin(counts($('plan').value).find(r=>r.id===id&&r.T===+T))};
 
-/* Trust */
+/* Step 2: every outcome, not only the good ones. */
+const K=trial.kept.killing,F=trial.kept.hunger;
 const bars=(rows,top)=>`<ul class="bars">${rows.map(([n,v,us])=>`<li${us?' class="us"':''}><span>${n}</span><i style="width:${v/top*100}%"></i><b>${v.toFixed(top<1?3:1)}</b></li>`).join('')}</ul>`;
-const K=trial.kept.killing,F=trial.kept.hunger,rev=trial.printed.map(p=>p.revised);
-const C=trial.printed.map(p=>Math.round(p.caught*100));
-$('trust').innerHTML=`<div><h3>War: a fair guide to risk, and it leans hopeful</h3><span class="big">${pc(K.caught*100)}</span><p>of ${whole(K.n)} outcomes fell inside its range. The goal is 80%. When it was wrong, it was mostly too hopeful: ${pc(K.above*100)} turned out worse than the range and ${pc(K.below*100)} better.</p><p><b>Which places will see a year with 1,000 or more killed?</b> Size of the error in the odds, shorter is better:</p>${bars([['The simulation',K.war.sim,1],['Formula using past deaths only',K.war.formula],['Going by past rates',K.war.rate],['Same as the last five years',K.war.was]],.25)}<p>So all its extra detail does not yet beat a simple formula.</p></div>
-<div><h3>Hunger: do not use it yet</h3><span class="big">${pc(F.caught*100)}</span><p>of ${whole(F.n)} outcomes fell inside its range. The goal is 80%.</p><p><b>How far off is it five years on?</b> Average miss in percentage points, shorter is better:</p>${bars([['The simulation',F.sim,1],['Nothing changes',F.same],['The trend goes on',F.trend]],7)}<p>Saying “nothing changes” beats it.</p></div>
-<details style="grid-column:1/-1"><summary>The fine print</summary><p class="fine">War is tested only on places with 25 or more killed in one of the last five years, so it misses wars that start from calm, such as Ukraine in 2014. The error in the odds is the average squared error, where 0 is perfect. For the number killed, the simulation only ties with “same as last year” (${K.sim.toFixed(2)} against ${K.same.toFixed(2)} on a log scale).</p><p class="fine">The tests use today’s corrected records. The UN’s own hunger figure for a past year was later changed by ${Math.min(...rev).toFixed(0)} to ${Math.max(...rev).toFixed(0)} points on average in the four editions we checked. Started from the figures as printed at the time, only ${Math.min(...C)}% to ${Math.max(...C)}% of outcomes fell inside the range.</p><p class="fine">These years were opened, then the list of UN missions was found to be incomplete and was completed, and the years were run again. The rules were not tuned to them.</p></details>`;
+const waffle=k=>{const up=Math.round(k.above*k.n),down=Math.round(k.below*k.n),ok=k.n-up-down,per=33,rows=Math.ceil(k.n/per);return `<svg class="waffle" viewBox="0 0 ${per*12} ${rows*12}" role="img" aria-label="${ok} of ${k.n} inside the range, ${up} worse, ${down} better">${Array.from({length:k.n},(_,i)=>`<rect x="${i%per*12+1}" y="${Math.floor(i/per)*12+1}" width="10" height="10" rx="2.5" fill="${i<ok?SIM:i<ok+up?'#cf2a1e':'#078453'}"/>`).join('')}</svg><p class="lg"><span><i style="background:${SIM}"></i>${ok} inside its range</span><span><i style="background:#cf2a1e"></i>${up} worse than it</span><span><i style="background:#078453"></i>${down} better</span></p>`};
+function trust(){
+  const P=trial.plans,rev=trial.printed.map(p=>p.revised),C=trial.printed.map(p=>Math.round(p.caught*100));
+  $('s-trust').innerHTML=`<h2>Fair on war. Not good enough on hunger.</h2><p class="sub soft">Every square is one place, five years after a start from 2013 to 2020 (to 2019 for hunger). It should catch 80 in 100 inside its range.</p>
+  <div class="duo2"><div class="panel"><h3>War: ${pc(K.caught*100)} inside</h3>${waffle(K)}<p style="margin-top:16px"><b>Will there be a year with 1,000 or more killed?</b> Error in the odds, shorter is better.</p>${bars([['Simulation',K.war.sim,1],['A formula on past deaths',K.war.formula],['Past rates',K.war.rate],['Same as the last five years',K.war.was]],.25)}<p style="margin-top:10px">A simple formula does slightly better. When the simulation is wrong, it is mostly too hopeful.</p>${doubt('simulation/war-test',`War: ${pc(K.caught*100)} of ${K.n} outcomes fell inside the range`)}</div>
+  <div class="panel"><h3>Hunger: ${pc(F.caught*100)} inside</h3>${waffle(F)}<p style="margin-top:16px"><b>How far off is it after five years?</b> Percentage points, shorter is better.</p>${bars([['Simulation',F.sim,1],['Nothing changes',F.same],['The trend goes on',F.trend]],7)}<p style="margin-top:10px">Saying “nothing changes” beats it. <b>So it cannot tell us if a hunger idea would work.</b></p>${doubt('simulation/hunger-test',`Hunger: off by ${F.sim.toFixed(1)} points, against ${F.same.toFixed(1)} for “nothing changes”`)}</div></div>
+  <h2 style="margin-top:clamp(44px,5vw,72px)">Did the plans work?</h2><p class="sub soft">${trial.rows.length} starts, each beside ten places that began closest to it without the plan. The dot is the best estimate. The bar holds the true gap 95 times in 100, if the comparison is fair.</p>
+  <ul class="tried">${Object.keys(PLANS).filter(k=>P[k]).map(k=>{const p=P[k],top=p.food?8:2.8,x=v=>50+v/top*48,one=v=>p.food?`${Math.abs(v).toFixed(1)} points`:pc(Math.abs(v<0?1-Math.exp(v):Math.exp(v)-1)*100),way=v=>`${one(v)} ${v<0?'lower':'higher'}`,sure=p.lo>0||p.hi<0;return `<li><div><b>${esc(PLANS[k][0])}</b><p class="small soft">${p.matched} of ${p.n} had a fair match</p></div><svg viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V36" stroke="#14161b" vector-effect="non-scaling-stroke"/><path d="M${x(p.lo)} 18H${x(p.hi)}" stroke="${SIM}" stroke-opacity=".3" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M${x(p.gap)} 18h.01" stroke="${SIM}" stroke-width="15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div><p><b>${sure?`${p.food?'Hunger':'Killing'} ${way(p.gap)}`:'Too uncertain to call'}</b></p><p class="small soft">${sure?'':`Best estimate ${way(p.gap)}. `}Could be ${way(p.lo)} to ${way(p.hi)}.</p>${doubt('simulation/'+k,`${PLANS[k][0]}: ${way(p.gap)}, could be ${way(p.lo)} to ${way(p.hi)}`)}</div></li>`}).join('')}</ul><p class="small soft" style="margin-top:10px">Left of the line is better, right is worse. Places are matched only on how bad things were at the start, so none of this shows cause.</p>
+  <details style="margin-top:14px"><summary>The fine print</summary><div class="small soft" style="max-width:90ch;display:grid;gap:10px"><p>War is tested only on places with 25 or more killed in one of the last five years, so it misses wars that start from calm, such as Ukraine in 2014. For the number killed, the simulation only ties with “same as last year” (${K.sim.toFixed(2)} against ${K.same.toFixed(2)} on a log scale).</p><p>The tests use today’s corrected records. The UN’s own hunger figure for a past year later changed by ${Math.min(...rev).toFixed(0)} to ${Math.max(...rev).toFixed(0)} points on average in the four editions we checked. Started from the figures as printed at the time, only ${Math.min(...C)}% to ${Math.max(...C)}% of outcomes fell inside the range.</p><p>These years were opened, then the list of UN missions was found to be incomplete and was completed, and the years were run again. The rules were not tuned to them.</p><p>Another way of asking, what changes from one year to the next in all places at once, finds almost no difference from peacekeepers. Two honest ways disagree, so do not lean on either. We chose the lists of plans, and ${trial.left.length} more starts could not be tested: too early, too recent, or too little to measure.</p></div></details>`+next('rules','Next: change a rule')}
+const next=(to,text)=>`<div class="next"><span></span><button class="btn" data-go="${to}">${text}</button></div>`;
 
-/* Gaps */
-$('triedsay').textContent=`${trial.rows.length} starts of five kinds of plan, taken from whole lists, so failures are in too. We chose the lists. ${trial.left.length} more could not be tested, because they were too early, too recent or had too little killing or hunger to measure.`;
-const P=trial.plans,sure=p=>p.lo>0||p.hi<0;
-$('gap').innerHTML=Object.keys(PLANS).filter(k=>P[k]).map(k=>{const p=P[k],to=p.food?v=>v:v=>v,top=p.food?8:2.6,x=v=>50+v/top*46,one=v=>p.food?`${Math.abs(v).toFixed(1)} points`:v<0?`${pc((1-Math.exp(v))*100)}`:`${pc((Math.exp(v)-1)*100)}`;
-  const say=p.food?`Hunger ended ${one(p.gap)} ${p.gap<0?'lower':'higher'}. `:`Killing was ${one(p.gap)} ${p.gap<0?'lower':'higher'}. `;
-  const rng=p.food?`Could be ${one(p.lo)} ${p.lo<0?'lower':'higher'} to ${one(p.hi)} ${p.hi<0?'lower':'higher'}.`:`Could be ${one(p.lo)} ${p.lo<0?'lower':'higher'} to ${one(p.hi)} ${p.hi<0?'lower':'higher'}.`;
-  return `<li><div><b>${esc(PLANS[k][0])}</b><span class="fine">${PLANS[k][2]?esc(PLANS[k][2])+'. ':''}${p.matched} of ${p.n} starts had a fair match</span></div><svg viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="M50 2V30" stroke="#0c0c0c" vector-effect="non-scaling-stroke"/><path d="M${x(p.lo)} 16H${x(p.hi)}" stroke="#00689d" stroke-width="8" stroke-opacity=".35" vector-effect="non-scaling-stroke"/><path d="M${x(p.gap)} 16h.01" stroke="#00689d" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><p class="fine"><b style="font-size:17px">${say}${sure(p)?'':'Too uncertain to call.'}</b>${rng}</p></li>`}).join('')+`<li aria-hidden="true" style="border:0;padding-block:6px"><span></span><span class="fine" style="display:flex;justify-content:space-between"><span>← better</span><span>no difference</span><span>worse →</span></span><span></span></li>`;
-
-/* Rules: each slider adds to what the records say, in every year tested. */
-const now=(await import('./engine.js')).learn(w,w.last,w.hungerLast),less=b=>{const v=Math.round((1-Math.exp(b))*100);return v>=0?`${v}% less killing a year`:`${-v}% more killing a year`};
+/* Step 3: anyone's rules, run on the same years. */
+const now=learn(w,w.last,w.hungerLast),less=b=>{const v=Math.round((1-Math.exp(b))*100);return v>=0?`${v}% less killing a year`:`${-v}% more killing a year`};
 const RULES=[['guard','Peacekeepers','war',6,-.8,.8,.05,less],['sign','Peace agreements','war',7,-.8,.8,.05,less],['near','War next door','war',3,-.1,.2,.01,b=>`A war next door ten times worse ${b>=0?'adds':'takes'} ${Math.abs((Math.exp(b*Math.log(10))-1)*100).toFixed(0)}% ${b>=0?'to':'from'} killing here`],
  ['stick','How long wars last','war',1,-.3,.15,.01,b=>`A year of killing carries ${b.toFixed(2)} of its size into the next, before older years count`],['fade','How long a hunger trend lasts','hunger',1,-.6,.3,.05,b=>`${Math.round(b*100)}% of this year’s change repeats next year`],['grow','Growth and hunger','hunger',3,-.6,.6,.05,b=>`10% more income ${b<=0?'lowers':'raises'} a hunger rate of 20% by about ${Math.abs(b*.1*28).toFixed(1)} points a year`]];
-$('rules').innerHTML=RULES.map(([id,n,,,a,b,s])=>`<label for="r-${id}">${n}<output id="o-${id}"></output><input type="range" id="r-${id}" min="${a}" max="${b}" step="${s}" value="0"></label>`).join('');
+$('s-rules').innerHTML=`<h2>Think a rule is wrong? Change it.</h2><p class="sub soft">Move a slider, then live through 2013 to 2020 again. If history agrees with you more than with us, the misses get smaller.</p><div class="rules">${RULES.map(([id,n,,,a,b,s])=>`<label for="r-${id}">${n}<output id="o-${id}"></output><input type="range" id="r-${id}" min="${a}" max="${b}" step="${s}" value="0"></label>`).join('')}</div><div class="acts"><button class="btn" id="run">Test my rules on history</button><button class="btn alt" id="reset">Put them back</button></div><progress id="prog" max="8" value="0" hidden></progress><div id="verdict" aria-live="polite" style="margin-top:18px"></div><p class="small soft" style="margin-top:14px;max-width:80ch">Anyone can bend rules until they fit the past, so a better score is only a reason to look. The real test is the years ahead.</p>`+next('ahead','Next: look ahead');
 const moves=()=>RULES.map(([id,,part,k])=>[part,k,+$('r-'+id).value]).filter(m=>m[2]!==0);
-function said(){RULES.forEach(([id,,part,k,,,,f])=>{const v=+$('r-'+id).value;$('o-'+id).textContent=f(now[part][k]+v)+(v?'. You changed this.':'. From the records.')});$('propose').hidden=true}
-said();RULES.forEach(([id])=>{$('r-'+id).oninput=()=>{said();$('verdict').textContent=''};$('r-'+id).onchange=()=>look()});
-$('reset').onclick=()=>{RULES.forEach(([id])=>$('r-'+id).value=0);said();$('verdict').textContent='';look()};
-const rest=()=>new Promise(r=>setTimeout(r,20));
+function tell(){RULES.forEach(([id,,part,k,,,,f])=>{const v=+$('r-'+id).value;$('o-'+id).textContent=f(now[part][k]+v)+(v?'. You changed this.':'. From the records.')});$('verdict').innerHTML=''}
+tell();RULES.forEach(([id])=>{$('r-'+id).oninput=tell;$('r-'+id).onchange=()=>look()});$('reset').onclick=()=>{RULES.forEach(([id])=>$('r-'+id).value=0);tell();look()};
 $('run').onclick=async()=>{
-  const e=moves();if(!e.length){$('verdict').textContent='These are the rules the records gave. Move one first.';return}
-  const mine=JSON.stringify(moves()),k=[],h=[];$('run').disabled=true;
-  for(let T=2013;T<=2020;T++){$('verdict').textContent=`Living through ${T} to ${T+5} again.`;await rest();const b=backtest(w,[T],e);k.push(b.killing);if(b.hunger.n)h.push(b.hunger)}
-  $('run').disabled=false;if(mine!==JSON.stringify(moves())){$('verdict').textContent='You moved a rule while it ran. Run it again.';return}
-  const avg=(a,f)=>a.reduce((s,x)=>s+f(x)*x.n,0)/a.reduce((s,x)=>s+x.n,0),better=(a,b,close)=>Math.abs(a-b)<close?'too close to call against':a<b?'better than':'worse than';
-  const odds=avg(k,x=>x.war.sim),kc=avg(k,x=>x.caught),miss=avg(h,x=>x.sim);
-  $('verdict').innerHTML=`Odds of war: error ${odds.toFixed(3)}, ${better(odds,K.war.sim,.01)} ours (${K.war.sim.toFixed(3)}). ${pc(kc*100)} fell inside the range; it should be 80%.<br>Hunger: off by ${miss.toFixed(2)} points, ${better(miss,F.sim,.2)} ours (${F.sim.toFixed(2)})${miss<F.same-.2?`, and better than “nothing changes” (${F.same.toFixed(2)})`:`. “Nothing changes” scores ${F.same.toFixed(2)}`}.`+(RULES.some(([id,,,,lo,hi])=>{const v=+$('r-'+id).value;return v<=lo*.7||v>=hi*.7})?'<br>At least one rule is now far from what the records say. A good score with such a rule is more likely luck.':'');
+  const e=moves();if(!e.length){$('verdict').innerHTML='<p>These are the rules the records gave. Move one first.</p>';return}
+  const mine=JSON.stringify(e),k=[],h=[];$('run').disabled=true;$('prog').hidden=false;
+  for(let T=2013;T<=2020;T++){$('prog').value=T-2013;$('verdict').innerHTML=`<p>Living through ${T} to ${T+5} again.</p>`;await wait(20);const b=backtest(w,[T],e);k.push(b.killing);if(b.hunger.n)h.push(b.hunger)}
+  $('run').disabled=false;$('prog').hidden=true;if(mine!==JSON.stringify(moves())){$('verdict').innerHTML='<p>You moved a rule while it ran. Run it again.</p>';return}
+  const avg=(a,f)=>a.reduce((s,x)=>s+f(x)*x.n,0)/a.reduce((s,x)=>s+x.n,0),how=(a,b,close)=>Math.abs(a-b)<close?'Too close to call':a<b?'Yours did better':'Yours did worse',odds=avg(k,x=>x.war.sim),kc=avg(k,x=>x.caught),miss=avg(h,x=>x.sim);
+  $('verdict').innerHTML=`<div class="duo2" style="margin-top:0"><div class="panel"><h3>War. ${how(odds,K.war.sim,.01)}.</h3>${bars([['Your rules',odds,1],['Our rules',K.war.sim],['A formula on past deaths',K.war.formula]],.25)}<p class="small">${pc(kc*100)} fell inside the range. It should be 80%.</p></div><div class="panel"><h3>Hunger. ${how(miss,F.sim,.2)}.</h3>${bars([['Your rules',miss,1],['Our rules',F.sim],['Nothing changes',F.same]],7)}<p class="small">Average miss in percentage points after five years.</p></div></div>${RULES.some(([id,,,,lo,hi])=>{const v=+$('r-'+id).value;return v<=lo*.7||v>=hi*.7})?'<p style="margin-top:12px">At least one rule is now far from what the records say. A good score with it is more likely luck.</p>':''}<a class="btn alt" id="propose" target="_blank" rel="noopener" style="margin-top:14px">Propose my rules in public</a>`;
   const body=`My rules, added to what the records say:\n\n${RULES.map(([id,n,part,i])=>[n,part,i,+$('r-'+id).value]).filter(r=>r[3]).map(([n,part,i,v])=>`- ${n}: ${v>0?'+':''}${v} (rules.${part}[${i}])`).join('\n')}\n\nOn 2013 to 2020: odds of war ${odds.toFixed(3)}, inside the range ${pc(kc*100)}, hunger ${miss.toFixed(2)} points off.\n\nWhy I think this is right:\n`;
-  $('propose').href=`https://github.com/4tunekvng/tozero/issues/new?title=${encodeURIComponent('[simulation] New rules')}&body=${encodeURIComponent(body)}`;$('propose').hidden=false};
+  $('propose').href=`${REPO}/issues/new?title=${encodeURIComponent('[simulation/rules] New rules')}&body=${encodeURIComponent(body)}`};
 
-/* Ahead */
-$('where').innerHTML=[...w.c].sort((a,b)=>a.name<b.name?-1:1).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');$('where').value='HTI';
-let view;
+/* Step 4: the years nobody has seen. */
+$('s-ahead').innerHTML=`<h2>What does it expect next?</h2><p class="sub soft">The same simulation, started from the end of the records. <span id="whose"></span></p><div class="game" style="margin-top:20px"><div class="panel"><div class="pickers"><label class="off" for="where">Country</label><select class="mini" id="where">${[...w.c].sort((a,b)=>a.name<b.name?-1:1).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label class="off" for="add">Add a plan from 2027</label><select class="mini" id="add"><option value="">No new plan</option><option value="guard">Add UN peacekeepers in 2027</option><option value="sign">Add a peace agreement in 2027</option><option value="both">Add both in 2027</option></select></div><div class="chart" id="future"></div><p class="lg"><span>People killed in organized violence each year. Each step up is ten times more.</span></p></div><div class="talk"><h3 id="odds" aria-live="polite"></h3><p id="oddsay"></p><p id="frozen" class="small" style="border-top:1.5px solid var(--line);padding-top:14px;margin-top:18px"></p><div class="foot" id="aheadfoot"></div></div></div>
+<div class="panel" style="margin-top:16px"><h3>Has a promise like this ever come true?</h3><p style="margin-top:6px">A check for any hunger plan, with no simulation in it.</p><div style="max-width:560px;margin-top:12px"><label for="cut" style="font-weight:650">Hunger falls by <output id="cutsay"></output> in five years</label><input type="range" id="cut" min="5" max="80" step="5" value="50"></div><p id="ever" aria-live="polite" style="max-width:70ch"></p></div>`+next('trials','Next: real trials');
+$('where').value='HTI';let view,sealed;
 function look(){
-  const id=$('where').value,c=w.c[w.at[id]],a=$('add').value,e=moves(),plan=a&&((x,y)=>x.id===id&&y>=2027?{...(a!=='sign'&&{guard:1}),...(a!=='guard'&&{sign:1})}:undefined);
-  const base=ahead(w,id,{moves:e}),withIt=plan?ahead(w,id,{moves:e,plan}):null,there=c.missions.some(([p,q])=>q>=w.last);
-  view=()=>chart($('future'),{food:false,start:w.last,mark:'Records end',known:Array.from({length:11},(_,k)=>[w.last-10+k,c.L.at(k-11)]).filter(p=>p[1]!=null),band:base.war.map((b,k)=>[base.years[k],...b]),plan:withIt?.war.map((b,k)=>[base.years[k],b[1]]),planFrom:[[w.last,c.L.at(-1)]],label:`${c.name}, people killed each year to ${base.years.at(-1)}`});
-  view();$('futurekey').innerHTML=key(withIt?true:null)+'<span>People killed in organized violence each year; each step up is ten times more</span>';
-  const ch=x=>x<.01?'under 1%':x>.99?'over 99%':pc(x*100),flat=withIt&&Math.abs(withIt.odds-base.odds)<.02;
-  $('odds').innerHTML=`Chance of a year with 1,000 or more killed by ${base.years.at(-1)}: <b>${ch(base.odds)}</b>${withIt?flat?', with or without the plan':`, or <b>${ch(withIt.odds)}</b> with the plan`:''}.${c.inc.every(x=>!x)?' There are no income records for this country, so trust this less.':''}${withIt&&a!=='sign'&&there?` UN peacekeepers were already in ${esc(c.name)} at the end of ${w.last}, so adding them changes nothing here.`:''}${withIt&&!flat?` The effect of the plan is what usually followed such plans, not proof that they caused it.`:''}`}
-$('where').onchange=$('add').onchange=look;look();
-fetch('2027.json').then(r=>r.json()).then(f=>{const s=()=>{const p=f.countries[$('where').value];$('frozen').innerHTML=`<b>Frozen on ${new Date(f.made).toLocaleDateString('en',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}.</b> Our forecast for ${esc(name($('where').value))} in ${f.year}: a ${p.chance<.01?'less than 1%':pc(p.chance*100)} chance of 1,000 or more killed. Any later change would show in the file’s public history. Places with recent killing will be scored, beside the simple formula, once Uppsala publishes that year.`};s();$('where').addEventListener('change',s)}).catch(()=>$('frozen').hidden=true);
+  if($('s-ahead').hidden)return;$('whose').innerHTML=moves().length?'<b style="color:var(--ink)">You are seeing it with the rules you changed in step 3.</b>':'';const id=$('where').value,c=w.c[w.at[id]],a=$('add').value,e=moves(),plan=a&&((x,y)=>x.id===id&&y>=2027?{...(a!=='sign'&&{guard:1}),...(a!=='guard'&&{sign:1})}:undefined);
+  const b=ahead(w,id,{moves:e}),p=plan?ahead(w,id,{moves:e,plan}):null,there=c.missions.some(([,q])=>q>=w.last);
+  view=()=>{const o={food:false,start:w.last,end:b.years.at(-1),mark:'Records end',known:Array.from({length:11},(_,k)=>[w.last-10+k,c.L.at(k-11)]).filter(q=>q[1]!=null),band:b.war.map((x,k)=>[b.years[k],...x]),plan:p?.war.map((x,k)=>[b.years[k],x[1]]),label:`${c.name}, people killed each year to ${b.years.at(-1)}`};reader($('future'),chart($('future'),o),o)};view();
+  const ch=x=>x<.01?'under 1%':x>.99?'over 99%':pc(x*100),flat=p&&Math.abs(p.odds-b.odds)<.02;
+  $('odds').textContent=`${c.name}: ${ch(b.odds)} chance of a year with 1,000 or more killed by ${b.years.at(-1)}`;
+  $('oddsay').innerHTML=(p?flat?'With the plan it is about the same. ':`With the plan: <b>${ch(p.odds)}</b>. That is what usually followed such plans, not proof that they caused it. `:'')+(c.inc.every(x=>!x)?'There are no income records for this country, so trust this less. ':'')+(p&&a!=='sign'&&there?'UN peacekeepers were already there when the records end, so adding them changes nothing.':'');
+  $('aheadfoot').innerHTML=doubt(`simulation/${id.toLowerCase()}-2027`,$('odds').textContent);
+  const s=sealed?.countries[id];$('frozen').hidden=!s;if(s)$('frozen').innerHTML=`<b>Locked on ${new Date(sealed.made).toLocaleDateString('en',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}.</b> Our forecast for ${esc(c.name)} in ${sealed.year}: a ${s.chance<.01?'less than 1%':pc(s.chance*100)} chance of 1,000 or more killed. Any later change would show in the file’s public history. Places with recent killing are scored once Uppsala publishes that year.`}
+$('where').onchange=$('add').onchange=look;get('2027.json').then(f=>{sealed=f;look()}).catch(()=>{});
+const ever=()=>{const c=+$('cut').value,r=everFell(w,c/100),best=r.who.filter((x,i,a)=>a.findIndex(z=>z[0]===x[0])===i),s=r.hit/r.n*100;$('cutsay').textContent=c+'%';$('ever').innerHTML=r.hit?`It happened in <b>${s<1?'under 1%':pc(s)}</b> of ${whole(r.n)} five-year stretches since 2001 that began with at least 10% of people hungry. ${many(best.length,'country','countries')} did it at least once, such as ${best.slice(0,3).map(x=>`${esc(x[0])} from ${x[1]}`).join(', ')}.`:`It has <b>never happened</b> in ${whole(r.n)} five-year stretches since 2001 that began with at least 10% of people hungry.`};$('cut').oninput=ever;ever();
 
-/* Promises */
-const ever=()=>{const c=+$('cut').value,r=everFell(w,c/100);$('cutsay').textContent=c+'%';const best=r.who.filter((x,i,a)=>a.findIndex(z=>z[0]===x[0])===i),share=r.hit/r.n*100;
-  $('ever').innerHTML=r.hit?`It happened in <b>${share<1?'under 1%':pc(share)}</b> of ${whole(r.n)} five-year stretches since 2001 that started with at least 10% of people hungry. ${best.length} ${best.length===1?'country':'countries'} did it at least once, such as ${best.slice(0,3).map(x=>`${esc(x[0])} from ${x[1]}`).join(', ')}.`:`It has never happened in ${whole(r.n)} five-year stretches since 2001 that started with at least 10% of people hungry.`};
-$('cut').oninput=ever;ever();
-let wide=innerWidth;const again=()=>{if(innerWidth!==wide){wide=innerWidth;draw();view()}};addEventListener('resize',again);
+/* Step 5: AI models on trials that have not reported. */
+let more=10;
+function trials(){
+  const T=B.trials,all=T.trials.filter(t=>t.calls.length),lastOf=t=>t.argued??t.alone,rows=[...all].sort((a,b)=>!!b.result-!!a.result||(lastOf(b)??-1)-(lastOf(a)??-1)),C=['#1f4fff','#d41b6a','#e25600','#078453','#7a3cf0'],models=[...new Set(all.flatMap(t=>t.calls.map(c=>c.model)))].sort(),hueOf=m=>C[models.indexOf(m)%C.length];
+  const makers=t=>[...Map.groupBy(t.calls,c=>c.by.toLowerCase()+c.model)].map(([,g])=>({c:g[0],alone:g.find(c=>c.how==='alone'),argued:g.find(c=>c.how==='argued')}));
+  $('s-trials').innerHTML=`<h2>Can AI tell what will work before anyone knows?</h2><p class="sub soft">${fmt(all.length)} real hunger trials are under way. AI models have already said how likely each is to show a clear gain. Their answers are locked and will be scored when the trials report.</p><p class="sub" style="margin-top:12px"><b>${T.scored?`${fmt(T.scored)} scored so far.`:'None has reported yet, so these are only guesses.'}</b> To be of use they must beat saying ${+T.same_chance}% every time${T.needed.same?`, and showing that takes about ${fmt(T.needed.same)} trials`:''}.</p>
+  ${T.scored?`<p class="sub">Average squared error, where 0 is perfect: ${T.error.argued?.toFixed(2)} after reading each other, ${T.error.average?.toFixed(2)} for a plain average, ${T.error.same?.toFixed(2)} for ${+T.same_chance}% every time.</p>`:''}<p class="lg" style="margin:22px 0 10px">${models.slice(0,8).map(m=>`<span><i style="border-radius:50%;background:#fff;border:2.5px solid ${hueOf(m)}"></i>${esc(m)}, alone</span>`).join('')}<span><i style="width:5px;height:20px;background:var(--ink)"></i>Average after reading each other</span></p>
+  ${rows.slice(0,more).map(t=>`<details class="trial" name="trial"><summary><span>${esc(t.name)}${t.result?` <span class="small soft">${t.result.yes?'It worked':'No clear gain'}</span>`:''}</span><span class="odds" aria-hidden="true">${makers(t).filter(m=>m.alone?.counts).map(m=>`<i style="left:${+m.alone.chance}%;--c:${hueOf(m.c.model)}"></i>`).join('')}${t.argued!=null?`<i class="end" style="left:${+t.argued}%"></i>`:''}</span><b>${lastOf(t)==null?'–':lastOf(t)+'%'}</b></summary><div class="body"><p style="max-width:80ch">${esc(t.give)}, against ${esc(t.against)}. It counts as a clear gain if the first group ${esc(t.outcome)}, by more than chance explains.</p><p class="small soft" style="margin-top:6px">${esc(t.size[0].toUpperCase()+t.size.slice(1))}. Data collection was planned to end in ${new Date(t.ends).toLocaleDateString('en',{month:'long',year:'numeric',timeZone:'UTC'})}. ${src(t.url)}${t.result?`. Result: ${src(t.result.url)}`:''}</p><div class="who">${makers(t).map(({c,alone,argued})=>`<div><b style="color:${hueOf(c.model)}">${esc(c.model)}</b><p class="small soft">run by @${esc(c.by)}</p>${alone?`<p style="margin-top:6px"><b>${+alone.chance}% alone${alone.counts?'':', not counted'}.</b> ${esc(alone.why)}</p>`:''}${argued?`<p style="margin-top:6px"><b>${+argued.chance}% after reading the others${argued.counts?'':', not counted'}.</b> ${esc(argued.why)}</p>`:''}</div>`).join('')}</div>${said(B,`hunger-trials/${t.id}`)}${doubt(`hunger-trials/${t.id}`,`${t.give}, against ${t.against}`)}</div></details>`).join('')}${rows.length>more?`<button class="text" id="moretrials">Show ${Math.min(20,rows.length-more)} more</button>`:''}<p class="small soft" style="margin-top:18px;max-width:90ch">Reading each other moved the average by ${T.moved>1?T.moved+' points':'a point or less'} in 100. Whether a model really answered alone is its owner’s word.</p><div class="next"><button class="btn alt" data-go="play">Play again</button><a class="btn" href="./">Back to the board</a></div>`;
+  if($('moretrials'))$('moretrials').onclick=()=>{const n=more;more+=20;trials();document.querySelectorAll('.trial summary')[n]?.focus()}}
+
+/* The path. */
+const STEPS={play:'1. Guess',trust:'2. How good is it?',rules:'3. Change a rule',ahead:'4. Look ahead',trials:'5. Real trials'};
+$('path').innerHTML=Object.entries(STEPS).map(([k,t])=>`<button data-go="${k}">${t}</button>`).join('');
+let done={};function step(){const h=location.hash.slice(1),k=h==='forecasts'?'trials':STEPS[h]?h:'play';for(const s of Object.keys(STEPS)){$('s-'+s).hidden=s!==k}document.querySelectorAll('.path button').forEach(b=>b.dataset.go===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  if(k==='play'){if(!cur)begin(first());else game()}if(k==='trust'&&!done.trust){done.trust=1;trust()}if(k==='ahead')look();if(k==='trials'&&!done.trials){done.trials=1;trials()}}
+const go=k=>{if(location.hash.slice(1)===k)step();else location.hash=k;$('path').scrollIntoView({block:'start'})};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);if(e.target.closest('[data-join]'))join(B,B.problems.find(p=>p.id===B.focus))});
+/* Start on the mission the simulation did middling on, so the first thing seen is neither its best nor its worst. */
+const first=()=>{const s=counts('peacekeepers').sort((a,b)=>Math.abs(a.real-a.mid)-Math.abs(b.real-b.mid));return s[Math.floor(s.length/2)]};
+addEventListener('hashchange',step);step();
+const open=Object.entries(B.talk).filter(([k])=>k.split('/')[0]==='simulation').flatMap(([k,a])=>a).filter(t=>t.open).sort((a,b)=>a.at<b.at?1:-1);
+$('argue').innerHTML=`<h2>What people dispute</h2><p class="sub soft" style="margin-top:10px">${open.length?`${many(open.length,'point is','points are')} open now. Every one stays public.`:'Nothing is open yet.'} Pick “Dispute this” on any step, or start here.</p>${open.length?`<ul style="margin-top:18px;border-top:1.5px solid var(--line)">${open.slice(0,8).map(t=>`<li style="border-bottom:1.5px solid var(--line);padding-block:12px"><a href="${esc(t.url)}" target="_blank" rel="noopener"><b>${esc(t.title)}</b></a><p class="small soft">@${esc(t.by)}. ${t.replies?many(t.replies,'reply','replies'):'No reply yet'}.</p></li>`).join('')}</ul>`:''}<div class="acts"><button class="btn" data-dispute="simulation" data-about="The simulation as a whole">Dispute the simulation</button><a class="btn alt" href="${REPO}/tree/main/world" target="_blank" rel="noopener">Open every record and rule</a></div>`;
+let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth===wide)return;wide=innerWidth;if(!$('s-play').hidden&&stage!=='run')game();if(!$('s-ahead').hidden)view?.();paintWorld()});
 </script>
 </body>
 </html>
