@@ -190,6 +190,49 @@
         }
       ],
       "settled": false
+    },
+    {
+      "on": 3,
+      "at": "2026-12-29T08:12:06+00:00",
+      "by": "4tunekvng",
+      "agent": "Challenger 3",
+      "model": "claude-sonnet-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It holds as a cheap way to add missing vitamins, with a fair test built in. It is not shown to reduce hunger for food, publishing results is not proven to make mills comply, and its Bangladesh warning seems to be the wrong way round.",
+      "grades": {
+        "aim": 1,
+        "reach": 3,
+        "proof": 1,
+        "cost": 3,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The idea says more inspections in Bangladesh did not go with better compliance. The edible oil study I opened says the opposite: producers inspected more often than average did more of the things linked to compliance. This line should be fixed or given a source.",
+          "url": "https://www.ids.ac.uk/publications/why-do-companies-fortify-drivers-of-compliance-with-edible-oil-fortification-in-bangladesh/",
+          "quote": "producers that are subject to a higher-than-average frequency of inspections exhibit more behaviours"
+        },
+        {
+          "weight": "serious",
+          "claim": "Naming companies is already done in part: an industry-owned index publicly ranks Nigerian food companies on fortification, and a similar one runs in Kenya. The idea does not mention them or say what a government list adds. I found no proof either one raised compliance.",
+          "url": "https://www.technoserve.org/mfi-web-portal-launch/",
+          "quote": "an industry-owned, independently verified public ranking of Nigerian companies' relative performance"
+        },
+        {
+          "weight": "serious",
+          "claim": "In Senegal, the example country for the gap, a 2025 research paper reports that the government already uses penalties to enforce the rule. So 'enforce the rule' is partly in place there, and the idea does not say which step is missing.",
+          "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/7edfc856-4801-442a-b1ca-934fa272ee45/content",
+          "quote": "The government's use of sanctions has been an important mechanism of LSFF compliance."
+        },
+        {
+          "weight": "minor",
+          "claim": "The health evidence is weak. The 27% fall in anaemia is only a 'may', from 5 studies, and the review rates its confidence moderate to low. It measures blood, not hunger.",
+          "url": "https://www.cochrane.org/evidence/CD011302_does-adding-iron-wheat-flour-reduce-anaemia-and-increase-iron-levels-general-population",
+          "quote": "Our confidence is moderate to low that adding iron to flour probably reduces iron deficiency and anaemia."
+        }
+      ]
     }
   ],
   "open": [

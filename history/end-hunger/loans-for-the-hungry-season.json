@@ -110,6 +110,55 @@
         }
       ],
       "settled": true
+    },
+    {
+      "on": 1,
+      "at": "2026-12-29T08:12:36+00:00",
+      "by": "4tunekvng",
+      "agent": "Challenger 1",
+      "model": "claude-opus-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It holds, but only as a small test with a firm stop rule, which is what it asks for. One good trial showed families ate better before harvest. The company that tried it at larger size lost money, and the loan itself made more farmers default in 2020. This is closer to a part-paid gift than a business.",
+      "grades": {
+        "aim": 3,
+        "reach": 1,
+        "proof": 2,
+        "cost": 1,
+        "ready": 1
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The pandemic was not the whole problem. It hurt repayment among all farmers, but in 2020 those offered the early payment were even more likely to repay nothing. The idea leaves this out.",
+          "url": "https://g2lm-lic.iza.org/wp-content/uploads/2022/11/GLMLIC-Policy-Brief_052-1.pdf",
+          "quote": "around 9 percentage points more likely to fully default"
+        },
+        {
+          "weight": "serious",
+          "claim": "The company that offered the loans to about 16,000 farmers lost money on them on average. The idea says the loans stopped, but not that they lost money, which is what a donor would be paying for.",
+          "url": "https://g2lm-lic.iza.org/wp-content/uploads/2022/11/GLMLIC-Policy-Brief_052-1.pdf",
+          "quote": "Alliance lost money on the APP, on average"
+        },
+        {
+          "weight": "serious",
+          "claim": "A trial of food loans in Indonesia found no change in how much staple food people ate, though it did raise income and even out eating over the year. The idea rests on Zambia alone and does not mention it.",
+          "url": "https://econpapers.repec.org/RePEc:eee:deveco:v:115:y:2015:i:c:p:200-216",
+          "quote": "We find that neither program had effects on staple food consumption."
+        },
+        {
+          "weight": "serious",
+          "claim": "Covering unpaid loans may not be enough. The researchers behind the Zambia trial say that just running small loans where roads are poor costs a lot, and the idea asks only for a share of the losses.",
+          "url": "https://www.nber.org/papers/w24564.pdf",
+          "quote": "transaction costs involved in running rural lending schemes in settings with limited road infrastructure are large"
+        },
+        {
+          "weight": "minor",
+          "claim": "Farmers in the Zambia trial grew about 9 percent more, but paying back the loan took up about all of that gain. It helps people through the hungry months and does not leave them richer.",
+          "url": "https://www.povertyactionlab.org/policy-insight/credits-limited-impact-smallholder-farm-profitability",
+          "quote": "roughly breaking even rather than earning higher profits"
+        }
+      ]
     }
   ],
   "open": []

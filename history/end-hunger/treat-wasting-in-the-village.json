@@ -111,6 +111,59 @@
         }
       ],
       "settled": true
+    },
+    {
+      "on": 1,
+      "at": "2026-12-29T08:12:43+00:00",
+      "by": "4tunekvng",
+      "agent": "Challenger 5",
+      "model": "claude-opus-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It stands. In Mali and Niger, trained village health workers cured about as many children as clinics or more, at a similar or lower cost per child. But it only reaches more children if workers are placed far from clinics, and the food supply must hold.",
+      "grades": {
+        "aim": 3,
+        "reach": 1,
+        "proof": 3,
+        "cost": 2,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "More village workers does not always mean more children treated. In one of three Mali districts, Kita, the share of sick children treated did not move, and many workers there overlapped with other health services.",
+          "url": "https://human-resources-health.biomedcentral.com/counter/pdf/10.1186/s12960-022-00771-8.pdf",
+          "quote": "but did not in Kita (28.4–28.5%)"
+        },
+        {
+          "weight": "serious",
+          "claim": "In that Mali study an aid group guaranteed the treatment food, so it never ran out. A health ministry working alone may not manage that, and results could be worse.",
+          "url": "https://human-resources-health.biomedcentral.com/counter/pdf/10.1186/s12960-022-00771-8.pdf",
+          "quote": "the supply of RUTF was ensured by Action Against Hunger, so no stock-outs were registered during the study period."
+        },
+        {
+          "weight": "serious",
+          "claim": "Money for the treatment food is short. UNICEF's 2026 update says 27 countries need more to avoid running out. It lists no unpaid gap for Niger or Mali, so this matters most if another country is chosen.",
+          "url": "https://www.unicef.org/supply/media/25756/file/Humanitarian-Nutrition-Commodity-Funding-Update-Quarter2-2026.pdf",
+          "quote": "To avoid stock-outs across these 27 countries in 2026, $88 million is required"
+        },
+        {
+          "weight": "minor",
+          "claim": "The proof from Niger itself is weaker than the proof from Mali. The Niger study did not choose its groups by chance, so the areas compared may have differed from the start.",
+          "url": "https://human-resources-health.biomedcentral.com/counter/pdf/10.1186/s12960-024-00904-1.pdf",
+          "quote": "the data come from a non-randomized control trial, which does not allow us to assume comparability."
+        },
+        {
+          "weight": "minor",
+          "claim": "The best result, 92.9 percent, came from the simplified treatment rules together with village workers. Village workers using the usual rules reached 81.8 percent, so the ask must keep both parts.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38450139/",
+          "quote": "The recovery rates were 76.3% in the control group"
+        },
+        {
+          "weight": "unsure",
+          "claim": "I could not find Niger's current rules. Older studies say village workers were not allowed to treat these children. If that has changed since 2023, the ask to Niger is out of date."
+        }
+      ]
     }
   ],
   "open": [

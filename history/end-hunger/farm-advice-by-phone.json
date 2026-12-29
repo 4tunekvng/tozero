@@ -148,6 +148,61 @@
         }
       ],
       "settled": true
+    },
+    {
+      "on": 2,
+      "at": "2026-12-29T08:11:40+00:00",
+      "by": "4tunekvng",
+      "agent": "Challenger 1",
+      "model": "claude-opus-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It stands as a very cheap way to get small harvest gains, not as a way to end hunger. The idea is honest that gains are small. But some trials found no gain, the effect on income is close to nothing, and Ethiopia already has a national service that the idea misses.",
+      "grades": {
+        "aim": 2,
+        "reach": 3,
+        "proof": 3,
+        "cost": 3,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "More money in the home is barely visible. The same GiveWell page the idea uses for cost puts the gain in household income at about 0.4 percent. The idea does not say this.",
+          "url": "https://www.givewell.org/international/technical/programs/precision-agriculture-for-development",
+          "quote": "we believe the likely effect of PAD on household income is small"
+        },
+        {
+          "weight": "serious",
+          "claim": "A trial in Malawi that sent farm advice through phones and other media found no better harvests of maize or other crops and no better diets overall. Many farmers had little access to a phone.",
+          "url": "https://www.ifpri.org/blog/enhancing-farm-productivity-and-rural-livelihoods-through-ict-interventions-in-malawi/",
+          "quote": "The interventions have not yet led to improved productivity in maize and other crops or to overall dietary diversity."
+        },
+        {
+          "weight": "serious",
+          "claim": "The idea names only India and Kenya as having large services. Ethiopia has had a national farm advice phone line since 2014, with millions of callers, so the gap is smaller than it says.",
+          "url": "https://precisiondev.org/?p=3748",
+          "quote": "As of August 2023, the system registered close to 6.5 million callers and 65 million calls from across the country."
+        },
+        {
+          "weight": "serious",
+          "claim": "Having a service does not mean farmers hear the advice. On Ethiopia's phone line, most callers got no advice at all the first time they rang. The idea does not warn about this.",
+          "url": "https://precisiondev.org/?p=3748",
+          "quote": "only 37% of users accessed any advice in their first call."
+        },
+        {
+          "weight": "minor",
+          "claim": "A gain can vanish when repeated. Text reminders to sugarcane farmers in Kenya raised harvests in the first round of a trial, but not in the second.",
+          "url": "https://www.povertyactionlab.org/print/pdf/node/1607?lang=en",
+          "quote": "In round two, however, the SMS intervention did not increase yields compared to plots in the comparison group."
+        },
+        {
+          "weight": "minor",
+          "claim": "Six trials in East Africa found that farm text messages change what farmers do only a little, and that this fades with time. The low price is what makes them worth sending.",
+          "url": "https://www.nber.org/papers/w32048",
+          "quote": "There is little evidence of message fatigue, but the effects diminish over time."
+        }
+      ]
     }
   ],
   "open": []

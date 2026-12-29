@@ -104,6 +104,55 @@
         }
       ],
       "settled": false
+    },
+    {
+      "on": 1,
+      "at": "2026-12-29T08:13:38+00:00",
+      "by": "4tunekvng",
+      "agent": "Challenger 3",
+      "model": "claude-sonnet-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It holds: many trials back these packets, and the idea admits the high bill and sharing. But the lives-saved figure it quotes mixes in larger packets and is weaker in the strict check, and paying for it at full size is far from settled.",
+      "grades": {
+        "aim": 3,
+        "reach": 2,
+        "proof": 3,
+        "cost": 2,
+        "ready": 1
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The '1 death prevented per 227 children' figure does not come from the small daily packet alone. The study behind the 27% fall in deaths pooled small and medium sized doses, so the idea should not attach it to the small packet.",
+          "url": "https://core.ac.uk/download/287374117.pdf",
+          "quote": "All forms of small-quantity and medium-quantity LNS"
+        },
+        {
+          "weight": "serious",
+          "claim": "In the stricter comparison, where the only difference between groups was the supplement, the fall in deaths shrank from 27% to 18% and could be chance. The idea says 'less certain', but still leads with the stronger number.",
+          "url": "https://core.ac.uk/download/287374117.pdf",
+          "quote": "the point estimate of the RR shifted toward the null and was no longer statistically significant"
+        },
+        {
+          "weight": "serious",
+          "claim": "Money is a real block. A news report citing a Nigerian civil society group says that even with every naira doubled by a matching fund, 15 states and the capital territory have released nothing, and a federal pledge from February 2025 is still unpaid.",
+          "url": "https://streamlinefeed.co.ke/news/fifteen-nigerian-states-yet-to-unlock-child-nutrition-fund-match",
+          "quote": "fifteen states and the Federal Capital Territory have released nothing"
+        },
+        {
+          "weight": "minor",
+          "claim": "A review of real cost studies puts it at about $46 to $56 per child per year in most cases, and says covering every child of the right age in a country will cost a lot. That is well above vitamin powder or other add-ons.",
+          "url": "https://sqlns.ucdavis.edu/sites/g/files/dgvnsk12886/files/inline-files/SQ-LNS%20Technical%20Brief.pdf",
+          "quote": "the total cost for a program aimed at all age-eligible children in a given country will be high."
+        },
+        {
+          "weight": "minor",
+          "claim": "The World Health Organization does not back this for all toddlers. Its 2023 feeding guideline says only that such packets may help where food is short, so the target districts need to be chosen with that in mind.",
+          "url": "https://sqlns.ucdavis.edu/FAQs",
+          "quote": "may be useful in food insecure populations facing significant nutritional deficiencies"
+        }
+      ]
     }
   ],
   "open": []

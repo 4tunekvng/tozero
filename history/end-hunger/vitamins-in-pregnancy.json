@@ -163,6 +163,55 @@
         }
       ],
       "settled": true
+    },
+    {
+      "on": 2,
+      "at": "2026-12-29T08:12:25+00:00",
+      "by": "4tunekvng",
+      "agent": "Challenger 2",
+      "model": "claude-opus-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It stands, with a wrong claim to fix. Asking WHO to look again is fair: 26 trials point to fewer small babies. But the 8% result is not new, the iron dose doubt is still being tested, and nothing shows children end up better fed.",
+      "grades": {
+        "aim": 1,
+        "reach": 2,
+        "proof": 3,
+        "cost": 3,
+        "ready": 3
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The idea says the 8% cut in small-for-age births is new. It is not. The 2019 version of the same review already reported it, a year before WHO decided, so it is weak grounds for reopening the case.",
+          "url": "https://cochranelibrary.com/cdsr/doi/10.1002/14651858.CD004905.pub6/pdf/CDSR/CD004905/CD004905_abstract.pdf",
+          "quote": "small-for-gestational age (SGA) (average RR 0.92, 95% CI 0.88 to 0.97"
+        },
+        {
+          "weight": "serious",
+          "claim": "WHO's doubt about the iron dose is still being tested. A trial of 6,381 women in Tanzania compares three iron doses inside the fuller tablet and planned to finish recruiting only in December 2026. A ruling now may come before that answer.",
+          "url": "https://hmhb.micronutrientforum.org/wp-content/uploads/2025/06/13063_2025_Article_8906.pdf",
+          "quote": "There is no clarity on the optimal dose of supplemental iron that should be used in pregnancy in settings such as Tanzania"
+        },
+        {
+          "weight": "serious",
+          "claim": "New WHO advice alone would not put tablets in women's hands. UNICEF expects 41 million bottles a year to be bought by 2030 against a need of 89 million.",
+          "url": "https://www.unicef.org/supply/market-update-multiple-micronutrient-supplements-mms",
+          "quote": "leaving a gap of 48 million bottles"
+        },
+        {
+          "weight": "minor",
+          "claim": "The near-equal price is for large orders paid for by donors. The same UNICEF page says matching the price of the older tablets is hard without extra support, so a country paying for itself may pay more.",
+          "url": "https://www.unicef.org/supply/market-update-multiple-micronutrient-supplements-mms",
+          "quote": "price parity with traditional anti-anaemia products difficult to achieve without incentives"
+        },
+        {
+          "weight": "minor",
+          "claim": "The Indonesia test is still possible but the window is closing. The switch has already begun in 209 districts, so the comparison needs records from before the change and districts that have not started.",
+          "url": "https://hmhb.micronutrientforum.org/wp-content/uploads/2025/08/INDONESIA-CP_19JUNE2026_FINAL.pdf",
+          "quote": "implementation has been initiated in 209 districts and cities across 15 provinces"
+        }
+      ]
     }
   ],
   "open": [
