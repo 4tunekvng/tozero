@@ -1,6 +1,7 @@
 """The simulated world: it must not see the future, and its page must show what its tests found."""
 
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -115,3 +116,44 @@ def test_moving_a_rule_moves_that_belief_and_learns_the_rest_again():
     assert around > 0.001
     assert average < 1e-6
 
+
+def forecast_desk(tmp_path):
+    """A scratch copy of the files that freeze and grade a forecast."""
+    for folder in ("site", "world"):
+        (tmp_path / folder).mkdir()
+    for name in ("site/engine.js", "site/trials.js", "site/past.json", "site/2027.json", "world/score.mjs"):
+        shutil.copy(ROOT / name, tmp_path / name)
+    (tmp_path / "package.json").write_text('{"type": "module"}', "utf-8")
+    return lambda *do: subprocess.run(["node", "world/score.mjs", *do], cwd=tmp_path,
+                                      capture_output=True, text=True, check=False)
+
+
+def test_a_result_on_the_edge_of_the_range_is_inside_it(tmp_path):
+    desk = forecast_desk(tmp_path)
+    past = json.loads((tmp_path / "site/past.json").read_text("utf-8"))
+    frozen = json.loads((tmp_path / "site/2027.json").read_text("utf-8"))["countries"]
+    past["last"] = 2027
+    for iso, c in past["countries"].items():
+        c["war"] += [0, frozen[iso]["killed"][0]]
+        c["income"] += [None, None]
+    (tmp_path / "site/past.json").write_text(json.dumps(past), "utf-8")
+    assert json.loads(desk("--grade", "2027").stdout)["in_range"] == 1
+
+
+def test_a_year_that_has_begun_is_neither_frozen_nor_graded(tmp_path):
+    desk = forecast_desk(tmp_path)
+    late = desk("--freeze", "2026")
+    assert late.returncode != 0 and "already begun" in late.stderr
+    path = tmp_path / "site/2027.json"
+    path.write_text(path.read_text("utf-8").replace('"made": "2026-', '"made": "2027-'), "utf-8")
+    past = json.loads((tmp_path / "site/past.json").read_text("utf-8"))
+    past["last"] = 2027
+    (tmp_path / "site/past.json").write_text(json.dumps(past), "utf-8")
+    assert "not graded" in desk("--grade", "2027").stderr
+
+
+def test_a_plan_is_compared_only_where_something_like_it_exists():
+    plans = json.loads((ROOT / "site/trial.json").read_text("utf-8"))["plans"]
+    assert all(0 < p["matched"] <= p["n"] for p in plans.values())
+    assert sum(p["matched"] for p in plans.values()) == 130
+    assert plans["peacekeepers"]["matched"] < plans["peacekeepers"]["n"]

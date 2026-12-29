@@ -22,7 +22,11 @@ countries. War next door matters, war slows income, and income moves hunger.
 Settle a new rule on the practice years (2001 to 2007 for war, 2008 to 2012 for hunger), then look
 at 2013 to 2020 once. Those years are public, so anyone can fit them, on purpose or not. Only
 forecasts frozen before the year begins settle it: `node world/score.mjs --freeze 2028`, and
-`--grade 2027` once the records hold 2027.
+`--grade 2027` once the records hold 2027. Both refuse a
+forecast made after its year began.
+
+To add a year, put the new column in `war-deaths.txt` or `hunger.txt`, move `LAST` or `HUNGER_LAST`
+at the top of `build.py`, and run step 3. Update `missions.txt` for missions that ended or began.
 
 ## Records
 
@@ -49,5 +53,8 @@ stops in 2022. The first four were copied from a browser and checked against a c
   and the years were run again. No rule was tuned on them.
 - Peace agreements after 2021 are not in the records, so the simulation treats those years as having
   none. This touches the forecasts from 2025 on, not the tests to 2020.
-- Comparing places with and without a plan does not make the plan the cause.
+- Comparing places with and without a plan does not make the plan the cause. A start counts only if
+  the ten places compared with it began, on average, within three times its deaths or 5 points of its
+  hunger. That rule was added after a review showed that two very large wars with nothing like them
+  decided the peacekeeper result. With every start in, missions look 73% better (11% to 93%).
 - Israel's deaths include Gaza and the West Bank, as in Uppsala's table.

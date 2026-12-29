@@ -14,7 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RECORDS = ROOT / "world" / "records"
+# Move these when a year is added to the records.
 FIRST, LAST = 1989, 2025
+HUNGER_FIRST, HUNGER_LAST = 2001, 2024
 
 # Uppsala numbers countries its own way.
 UCDP_LIST = """
@@ -116,10 +118,10 @@ def build(population, owid):
         }
         for key in ("people", "income", "war"):
             assert len(countries[iso][key]) == LAST - FIRST + 1, (iso, key)
-        assert hunger.get(iso) is None or len(hunger[iso]) == 24, iso
+        assert hunger.get(iso) is None or len(hunger[iso]) == HUNGER_LAST - HUNGER_FIRST + 1, iso
     lost = (set(war) | set(hunger)) - set(countries)
     print(len(countries), "countries; in the records but left out:", sorted(lost))
-    return {"first": FIRST, "last": LAST, "hunger_first": 2001,
+    return {"first": FIRST, "last": LAST, "hunger_first": HUNGER_FIRST, "hunger_last": HUNGER_LAST,
             "printed_years": [[2011, 2006, "October 2013"], [2013, 2008, "December 2015"],
                               [2016, 2011, "October 2018"], [2017, 2012, "December 2019"]],
             "programs": json.loads((ROOT / "world/programs.json").read_text("utf-8")),

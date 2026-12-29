@@ -64,11 +64,11 @@ earlier years, then tested on starts from 2013 to 2020:
   deaths scores 0.146. For the number killed it only ties with "same as last year".
 - **Hunger.** It loses to assuming nothing changes: off by 4.7 points against 4.1. Do not use it to
   judge a hunger plan.
-- **Plans that were tried**, 150 starts, against similar places without them. Killing was lower
-  after UN missions, by 73% with a range from 11% to 93%, which is a hint and not proof. Peace
-  agreements and Feed the Future are too uncertain to call. Hunger ended about 3 points higher than
-  in similar places after the African farm pact and Scaling Up Nutrition. Places were matched only
-  on how bad things were at the start, so none of this shows cause.
+- **Plans that were tried**, 150 starts, each against ten places without the plan that began closest
+  to it. 130 had a fair match and are compared. Killing was 68% lower after UN missions, but the
+  range runs from 93% lower to 11% higher, so it is too uncertain to call. So are peace agreements
+  and Feed the Future. Hunger ended about 3 points higher after the African farm pact and Scaling Up
+  Nutrition. Places were matched only on how bad things were at the start, so none of this shows cause.
 
 So it cannot yet verify the hunger ideas in the tree. `site/2027.json` holds its forecasts of war
 deaths in 2027, made before that year began. What is in the records and how to add to them is in

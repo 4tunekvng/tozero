@@ -89,7 +89,7 @@ export function backtest(w, years, moves) {
     const { out, rules } = at(w, T, moves), rival = simple(w, T);
     w.c.forEach((_, i) => {
       if (T + 5 <= w.last) { const k = killing(w, T, out, i); if (k) kill.push({ ...k, line: rival?.line(k.usual) ?? null, rate: rival?.rate[k.was] ?? null, formula: rival?.formula(w.c[i].L.slice(T - 5 - w.first, T - w.first).map(x => x ?? 0)) ?? null }); }
-      if (rules.hunger && T + 5 <= 2024) { const h = hunger(w, T, out, i); if (h) food.push(h); }
+      if (rules.hunger && T + 5 <= w.hungerLast) { const h = hunger(w, T, out, i); if (h) food.push(h); }
     });
   }
   const brier = key => mean(kill.filter(r => r[key] != null).map(r => (r[key] - r.war) ** 2));
@@ -124,7 +124,7 @@ export function tried(w, moves, first = 1996) {
     : all.some(s => s.plan === plan && s.id === c.id && Math.abs(s.T - T) <= 4);
   for (const s of all) {
     const food = !["peacekeepers", "agreement"].includes(s.plan), i = w.at[s.id];
-    if (i == null || s.T < (food ? 2009 : first) || s.T + 5 > (food ? 2024 : w.last)) { left.push({ ...s, why: i == null ? "no records" : "too early or too recent" }); continue; }
+    if (i == null || s.T < (food ? 2009 : first) || s.T + 5 > (food ? w.hungerLast : w.last)) { left.push({ ...s, why: i == null ? "no records" : "too early or too recent" }); continue; }
     const base = cache[s.T] ??= at(w, s.T, moves);
     const without = (food ? hunger : killing)(w, s.T, base.out, i);
     if (!without) { left.push({ ...s, why: food ? "hunger was already under 5%, or no figure" : "under 25 deaths a year before it, or no figure" }); continue; }
@@ -149,22 +149,28 @@ export function tried(w, moves, first = 1996) {
     // of it, less the same miss for the ten without the plan that began nearest to its level.
     const food = mine[0].food, rest = {};
     for (const T of new Set(mine.map(r => r.T))) rest[T] = w.c.map((c, i) => has(c, T, plan) ? null : (food ? hunger : killing)(w, T, cache[T].out, i)).filter(Boolean);
-    const gap = r => r.real - r.mid - mean(rest[r.T].filter(o => o.id !== r.id)
-      .sort((a, b) => Math.abs(a.same - r.same) - Math.abs(b.same - r.same)).slice(0, 10).map(o => o.real - o.mid));
-    const pairs = mine.map(r => ({ id: r.id, d: gap(r) })), ids = [...new Set(pairs.map(p => p.id))];
-    let x = 7;
-    const rnd = () => (x = x * 48271 % 2147483647) / 2147483647, one = a => a[Math.floor(rnd() * a.length)];
-    const g = mean(pairs.map(p => p.d)), boot = [], fake = [];
+    const ten = r => rest[r.T].filter(o => o.id !== r.id).sort((a, b) => Math.abs(a.same - r.same) - Math.abs(b.same - r.same)).slice(0, 10);
+    const gap = r => r.real - r.mid - mean(ten(r).map(o => o.real - o.mid));
+    // The largest wars have nobody like them. A start has a fair match when the ten began, on
+    // average, within three times its deaths, or within 5 points of its hunger.
+    const fair = r => Math.abs(mean(ten(r).map(o => o.same)) - r.same) <= (food ? 5 : Math.log(3));
     const other = Object.fromEntries(Object.entries(rest).map(([T, a]) => [T, a.map(gap)]));
-    for (let b = 0; b < 2000; b++) {
-      boot.push(mean(ids.map(() => one(ids)).flatMap(id => pairs.filter(p => p.id === id).map(p => p.d)))); // shuffle whole countries
-      fake.push(mean(mine.map(r => one(other[r.T])))); // the gap a group that got nothing shows by luck
-    }
-    boot.sort((a, b) => a - b); fake.sort((a, b) => a - b);
-    // Keep the wider of the two answers to "how much of this could be luck".
-    const lo = Math.min(quantile(boot, 0.025), g - quantile(fake, 0.975)), hi = Math.max(quantile(boot, 0.975), g - quantile(fake, 0.025));
+    const weigh = some => {
+      const pairs = some.map(r => ({ id: r.id, d: gap(r) })), ids = [...new Set(pairs.map(p => p.id))];
+      let x = 7;
+      const rnd = () => (x = x * 48271 % 2147483647) / 2147483647, one = a => a[Math.floor(rnd() * a.length)];
+      const g = mean(pairs.map(p => p.d)), boot = [], fake = [];
+      for (let b = 0; b < 2000; b++) {
+        boot.push(mean(ids.map(() => one(ids)).flatMap(id => pairs.filter(p => p.id === id).map(p => p.d)))); // shuffle whole countries
+        fake.push(mean(some.map(r => one(other[r.T])))); // the gap a group that got nothing shows by luck
+      }
+      boot.sort((a, b) => a - b); fake.sort((a, b) => a - b);
+      // Keep the wider of the two answers to "how much of this could be luck".
+      return { n: some.length, gap: g, lo: Math.min(quantile(boot, 0.025), g - quantile(fake, 0.975)), hi: Math.max(quantile(boot, 0.975), g - quantile(fake, 0.025)) };
+    };
+    const { n: matched, ...answer } = weigh(mine.filter(fair));
     plans[plan] = { n: mine.length, food, caught: caught(mine), sim: off(mine, "mid"), with: off(mine, "with"), same: off(mine, "same"),
-      gap: g, lo, hi, better: mean(mine.map(r => r.real < r.mid ? 1 : 0)) };
+      matched, ...answer, everyone: weigh(mine), better: mean(mine.map(r => r.real < r.mid ? 1 : 0)) };
   }
   return { rows, left, plans };
 }
@@ -199,8 +205,8 @@ export function everFell(w, cut, minimum = 100) {
 
 // What would happen from here. `plan` as in the engine; returns yearly ranges for one country.
 export function ahead(w, id, { plan, moves, runs = 300, until = w.last + 6 } = {}) {
-  const rules = learn(w, w.last, 2024, moves), i = w.at[id];
-  const o = run(w, rules, { warYear: w.last, hungerYear: 2024, until, runs, seed: 1, plan });
+  const rules = learn(w, w.last, w.hungerLast, moves), i = w.at[id];
+  const o = run(w, rules, { warYear: w.last, hungerYear: w.hungerLast, until, runs, seed: 1, plan });
   const years = Array.from({ length: until - w.last }, (_, k) => w.last + 1 + k);
   const total = band(Array.from({ length: runs }, (_, r) => years.reduce((s, y) => s + Math.expm1(o.war[y][i][r]), 0)));
   return { years, war: path(o, "war", years, i), hunger: isNaN(o.hunger[until][i][0]) ? null : path(o, "hunger", years, i),

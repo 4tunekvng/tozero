@@ -24,9 +24,10 @@ if (!job) {
   console.log(short(past.kept), short(past.plans));
 } else if (job === "--freeze") {
   if (existsSync(frozen)) throw new Error(`${year} is already frozen, and a forecast is never rewritten`);
-  const y = +year, rules = learn(w, w.last, 2024), formula = oneYear(w, y - w.last);
+  const y = +year, rules = learn(w, w.last, w.hungerLast), formula = oneYear(w, y - w.last);
+  if (y <= new Date().getUTCFullYear()) throw new Error(`${y} has already begun, so it would not be a forecast`);
   if (y <= w.last) throw new Error(`${y} is already in the records`);
-  const runs = 1000, o = run(w, rules, { warYear: w.last, hungerYear: 2024, until: y, runs, seed: 1 });
+  const runs = 1000, o = run(w, rules, { warYear: w.last, hungerYear: w.hungerLast, until: y, runs, seed: 1 });
   const countries = Object.fromEntries(w.c.map((c, i) => {
     const s = [...o.war[y][i]].sort((a, b) => a - b), last = c.L.slice(-5), active = Math.max(...last) >= Math.log(26);
     return [c.id, { chance: s.filter(x => x >= Math.log(1001)).length / runs, killed: [0.1, 0.5, 0.9].map(q => Math.round(Math.expm1(quantile(s, q)))), rival: +formula(last).toFixed(3), active }];
@@ -37,7 +38,8 @@ if (!job) {
 } else if (job === "--grade") {
   const f = JSON.parse(readFileSync(frozen, "utf8")), y = f.year - w.first;
   if (f.year > w.last) { console.log(`The records stop at ${w.last}. Nothing to grade yet.`); process.exit(0); }
-  const rows = Object.entries(f.countries).filter(([id, p]) => p.active && w.c[w.at[id]].L[y] != null).map(([id, p]) => ({ ...p, before: w.c[w.at[id]].L[f.records_to - w.first] >= Math.log(1001) ? 1 : 0, real: Math.expm1(w.c[w.at[id]].L[y]) }));
+  if (f.made >= `${f.year}-01-01`) throw new Error(`${year}.json was made after ${year} began, so it is not graded`);
+  const rows = Object.entries(f.countries).filter(([id, p]) => p.active && w.c[w.at[id]].L[y] != null).map(([id, p]) => ({ ...p, before: w.c[w.at[id]].L[f.records_to - w.first] >= Math.log(1001) ? 1 : 0, real: Math.round(Math.expm1(w.c[w.at[id]].L[y])) }));
   const brier = g => rows.reduce((s, r) => s + (g(r) - (r.real >= 1000 ? 1 : 0)) ** 2, 0) / rows.length;
   console.log(short({ n: rows.length, simulation: brier(r => r.chance), formula: brier(r => r.rival), "same as the last year on record": brier(r => r.before),
     in_range: rows.filter(r => r.real >= r.killed[0] && r.real <= r.killed[2]).length / rows.length }));

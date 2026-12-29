@@ -38,7 +38,7 @@ export function load(past) {
   const ids = Object.keys(past.countries), n = past.last - past.first + 1;
   const at = Object.fromEntries(ids.map((id, i) => [id, i]));
   return {
-    past, ids, at, first: past.first, last: past.last,
+    past, ids, at, first: past.first, last: past.last, hungerLast: past.hunger_last,
     c: ids.map(id => {
       const c = past.countries[id];
       const inc = c.income.map(x => x ?? null);
