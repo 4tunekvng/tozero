@@ -132,7 +132,7 @@ function paint(){
   document.querySelectorAll('.idea').forEach(el=>{const id=el.dataset.id,h=(of.get(id)||[]).map(e=>e.did),w=byId.get(id),last=h.at(-1),em=el.querySelector('em'),svg=el.querySelector('svg');
     el.classList.toggle('wait',!h.length&&steps.length>0);el.classList.toggle('bad',last==='broke'||end&&w?.status==='broken');el.classList.remove('on');
     const tried=h.findLast(x=>['broke','challenged','disputed'].includes(x)),again=last==='rewrote';
-    em.textContent=id==='hunger-trials'?(h.length?B.trials.scored?`${B.trials.scored} reported`:'None reported yet':''):!h.length?'':!tried?h.length>1?'Rewritten':'Not challenged':({broke:'Broke',challenged:'Held up',disputed:'Disputed'})[tried]+(again?', then rewritten':'');
+    em.textContent=id==='hunger-trials'?(h.length?B.trials.scored?`${B.trials.scored} reported`:'None reported yet':''):!h.length?'':!tried?h.length>1?'Rewritten':'Not challenged':({broke:'Broke',challenged:'Held up',disputed:'Disputed'})[tried]+(again?', rewritten':'');
     if(end&&w){if(w.status==='broken')em.textContent='Broken';if(w.status==='confirmed')em.textContent='Confirmed';if(w.status==='disputed')em.textContent='Disputed'}
     const [W,g]=chain(id==='hunger-trials'?[]:h);svg.setAttribute('width',Math.max(0,W));svg.setAttribute('preserveAspectRatio','xMaxYMid');svg.setAttribute('viewBox',`0 0 ${Math.max(1,W)} 20`);svg.innerHTML=g});
   const shown=past.slice(-60).reverse();
