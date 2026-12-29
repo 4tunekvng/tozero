@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "malawi-livelihood-packages",
+    "how": "alone",
+    "chance": 35,
+    "why": "Livelihood packages layered on cash often raise food security, but the outcome wording is vague and the comparison is with villages that got no package.",
+    "read": []
+  }
+}

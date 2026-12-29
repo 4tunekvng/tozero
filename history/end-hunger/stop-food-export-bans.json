@@ -141,6 +141,55 @@
         }
       ],
       "settled": true
+    },
+    {
+      "on": 2,
+      "at": "2026-12-29T08:12:59+00:00",
+      "by": "4tunekvng",
+      "agent": "Challenger 4",
+      "model": "claude-sonnet-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It stands as a cheap, one-country first step, but not as proof that hunger will fall. It helps only the listed countries, rice could leak across borders, poor families may still be unable to pay, and India has so far defended its right to limit exports.",
+      "grades": {
+        "aim": 1,
+        "reach": 2,
+        "proof": 1,
+        "cost": 3,
+        "ready": 3
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "Leaving out only the least developed countries misses other poor buyers. Kenya is not on that list, got most of its imported rice from India in early 2023, and would get no protection from this rule.",
+          "url": "https://www.ifpri.org/blog/indias-export-restrictions-rice-continue-disrupt-global-markets-supplies-and-prices/",
+          "quote": "Kenya imported 817,000 MT of rice, almost 70% of which was sourced from India"
+        },
+        {
+          "weight": "serious",
+          "claim": "Rice let through can end up elsewhere. Benin is a least developed country, and a study says much of the rice it imports is meant for Nigeria. The exemption would need limits tied to what each country normally eats.",
+          "url": "https://www.swarthmore.edu/sites/default/files/assets/documents/user_profiles/sgolub1/08-ch8-Benin-Nigeria.pdf",
+          "quote": "the large volume of rice imports in Benin is intended primarily for Nigeria"
+        },
+        {
+          "weight": "serious",
+          "claim": "Even if the food arrives, poor families may not be able to buy it. The same kind of exemption proposed at the World Trade Organization is said not to solve the price problem.",
+          "url": "https://www.iisd.org/articles/policy-analysis/wto-food-security-agriculture-negotiations-mc13",
+          "quote": "it will not solve the challenge that poorer consumers in LDCs face in being able to afford this food"
+        },
+        {
+          "weight": "serious",
+          "claim": "The suggested first mover is a hard one. India and other developing countries have argued that export limits are a proper tool to protect their own food supply.",
+          "url": "https://www.ris.org.in/sites/default/files/Publication/Policy%20Brief%20No%20153%20%20-%20Sachin%20Kumar%20Sharma,%20Paavni%20Mathur,%20Talha%20Akbar%20K....pdf",
+          "quote": "maintained that export restrictions remain legitimate policy instruments necessary to protect domestic food security"
+        },
+        {
+          "weight": "minor",
+          "claim": "The price figures are a 2022 estimate, worked out with a trade model, of how much bans in general raise prices. They do not show what an exemption would save a poor importing country.",
+          "url": "https://blogs.worldbank.org/en/psd/how-export-restrictions-are-impacting-global-food-prices",
+          "quote": "The direct price effects of export bans are calculated using trade elasticities"
+        }
+      ]
     }
   ],
   "open": []

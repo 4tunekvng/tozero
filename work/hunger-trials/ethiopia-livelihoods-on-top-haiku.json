@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "ethiopia-livelihoods-on-top",
+    "how": "alone",
+    "chance": 35,
+    "why": "Livelihood support bundled with a safety net often reduces food insecurity, but the extra effect on top of transfers tends to be smaller than the transfer itself.",
+    "read": []
+  }
+}

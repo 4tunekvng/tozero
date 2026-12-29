@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "niger-village-nutrition",
+    "how": "alone",
+    "chance": 14,
+    "why": "Height-for-age is slow to change, and 105 villages is a small sample for detecting the modest stunting gains that nutrition programs usually produce.",
+    "read": []
+  }
+}

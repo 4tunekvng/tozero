@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "malawi-school-meals",
+    "how": "alone",
+    "chance": 18,
+    "why": "Height-for-age rarely moves within a short school-meal window, and a 4,800-pupil trial is probably underpowered to detect a small gain in stature.",
+    "read": []
+  }
+}

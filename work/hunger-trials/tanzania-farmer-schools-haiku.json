@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "tanzania-farmer-schools",
+    "how": "alone",
+    "chance": 27,
+    "why": "Farmer field business schools have shown mixed results, and food security is self-reported across roughly 1,100 households in about 80 villages.",
+    "read": []
+  }
+}

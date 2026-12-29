@@ -5,9 +5,9 @@
   "kind": "bet",
   "body": {
     "do": "Buy grain for United States food aid close to where it is needed instead of shipping it across the ocean",
-    "yes": "The United States Secretary of Agriculture, who now runs Food for Peace, and Congress in the yearly budget",
-    "ask": "Spend the share of Food for Peace that the 2026 farm bill does not reserve for American crops and shipping on grain bought nearby, whenever that is cheaper.",
-    "gap": "The December 2026 farm bill keeps at least 45 percent for American crops and their shipping, across the whole programme. That section does not say how the rest must be spent. Other food aid rules may, so a lawyer must check.",
+    "yes": "The United States Congress, in the yearly budget, then the Secretary of Agriculture",
+    "ask": "Put money into the separate program that the law already lets buy food near a crisis, instead of trying to redirect Food for Peace.",
+    "gap": "The law counts Food for Peace food as grown in the United States. A separate program may buy nearby, but only with what Congress gives it each year. The December 2026 farm bill may have changed this, so a lawyer must check.",
     "test": "Compare price and delivery time for the next ten shipments with a quote from the nearest market on the same day.",
     "fails_when": "The whole programme is cut, local harvests fail, or buying pushes up prices for neighbours. Processed food is often no cheaper nearby. The figures are more than ten years old.",
     "angle": "cheaper",

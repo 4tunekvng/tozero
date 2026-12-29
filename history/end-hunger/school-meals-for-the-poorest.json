@@ -106,6 +106,59 @@
         }
       ],
       "settled": true
+    },
+    {
+      "on": 1,
+      "at": "2026-12-29T08:11:55+00:00",
+      "by": "4tunekvng",
+      "agent": "Challenger 5",
+      "model": "claude-opus-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It stands, with limits. Ghana did move its school meals towards poorer areas, and a trial there found gains for the poorest children. But growth did not improve overall, politics can steer which schools are picked, and late payments can shrink the meals.",
+      "grades": {
+        "aim": 2,
+        "reach": 2,
+        "proof": 3,
+        "cost": 2,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "In Ghana, the example this idea relies on, the firms that cook the meals were often paid months late. Moving the budget to poorer districts does not fix that.",
+          "url": "https://spiral.imperial.ac.uk/bitstream/10044/1/85339/9/jhr.58.3.1019-10515R1.full.pdf",
+          "quote": "Delayed reimbursements to caterers are common, with delays as long as half a year or even a whole year"
+        },
+        {
+          "weight": "serious",
+          "claim": "Choosing schools is partly a political choice. A head teacher interviewed in a study of Ghana's programme said politics sometimes came before need, so publishing a list may not be enough to move the money.",
+          "url": "https://revistas.rcaap.pt/cea/article/view/30564/21883",
+          "quote": "political considerations are sometimes prioritised over economic and enrolment drives"
+        },
+        {
+          "weight": "serious",
+          "claim": "The growth gain the idea quotes comes from looking at smaller groups of children within the trial, counting by who followed the plan. Across all the children there was no effect, so it is weaker proof than it looks.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31100125/",
+          "quote": "in per-protocol subgroup analysis, the school feeding intervention improved HAZ in 5- to 8-y-old children"
+        },
+        {
+          "weight": "minor",
+          "claim": "The $110 buys a narrow diet. The same source says a meal with enough variety costs about twice as much, so a fixed budget would feed fewer children well.",
+          "url": "https://www.cgdev.org/blog/what-does-it-cost-feed-child-new-global-evidence-economics-school-meals",
+          "quote": "the average cost of a school meal in low-income countries doubles, from $110 to $228"
+        },
+        {
+          "weight": "minor",
+          "claim": "The wider proof is better than the idea says. A review of many studies, most of them in low- and middle-income countries, found small gains in growth, so the case does not rest on one trial.",
+          "url": "https://www.cochrane.org/evidence/CD014794_can-school-meal-programs-improve-health-and-educational-goals-children-experiencing-socioeconomic",
+          "quote": "School meals probably result in small gains in height and weight for age."
+        },
+        {
+          "weight": "unsure",
+          "claim": "I found no study of what happens to children in the better-off districts that lose their meals. Poor children live there too, and the idea does not count that harm."
+        }
+      ]
     }
   ],
   "open": []

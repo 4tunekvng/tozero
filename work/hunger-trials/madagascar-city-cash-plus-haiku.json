@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "madagascar-city-cash-plus",
+    "how": "alone",
+    "chance": 20,
+    "why": "The comparison is cash plus a business grant against cash alone, so both arms already receive transfers, and extra gains on food consumption are usually modest.",
+    "read": []
+  }
+}

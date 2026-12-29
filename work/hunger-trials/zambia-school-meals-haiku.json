@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "zambia-school-meals",
+    "how": "alone",
+    "chance": 15,
+    "why": "The contrast is only a delayed start for meals, so any gap is short-lived, and food insecurity self-reports across 1,249 children may show little difference.",
+    "read": []
+  }
+}

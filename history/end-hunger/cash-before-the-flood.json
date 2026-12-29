@@ -143,6 +143,55 @@
         }
       ],
       "settled": true
+    },
+    {
+      "on": 2,
+      "at": "2026-12-29T08:13:39+00:00",
+      "by": "4tunekvng",
+      "agent": "Challenger 2",
+      "model": "claude-opus-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It stands, but on thinner proof than it suggests. Early cash helps families eat a little better for a few weeks. In one of the two countries behind the main number the cash came after the flood peak, and a trial in Nigeria found no clear gain in food eaten.",
+      "grades": {
+        "aim": 2,
+        "reach": 1,
+        "proof": 3,
+        "cost": 2,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The idea promises cash days before the water. Its main number, 2.4% better food scores, comes from a study in two countries, and in Nepal the early group was paid after the flood peak. Only the Bangladesh group was paid before it.",
+          "url": "https://bfi.uchicago.edu/wp-content/uploads/2025/11/BFI_WP_2025-140.pdf",
+          "quote": "a few days after the flood peak"
+        },
+        {
+          "weight": "serious",
+          "claim": "A trial in Nigeria that paid families about 400 dollars before the flood, and others after it, found no clear gain in food eaten soon after. The idea leaves this out.",
+          "url": "https://documents1.worldbank.org/curated/en/099804404102660961/pdf/IDU-9ce91c08-ec70-4382-b396-452af0531e00.pdf",
+          "quote": "no significant effects on short-term food consumption or subjective well-being"
+        },
+        {
+          "weight": "serious",
+          "claim": "Raising the share every year may hit a limit. The fund says that if it covers bad years only by juggling its cash, there is a cap on how much it can promise ahead. The idea does not say where the extra money comes from.",
+          "url": "https://cerf.un.org/sites/default/files/resources/Overview%20of%20CERF%20support%20to%20Anticipatory%20Action%20November%202025_0.pdf",
+          "quote": "set a natural ceiling for the cumulative AA portfolio"
+        },
+        {
+          "weight": "minor",
+          "claim": "A fixed yearly share fits badly with floods that may not come. Each plan has only about a one in three to one in five chance of being set off in a year, so money paid out will jump up and down. A share set aside would be a fairer target than a share spent.",
+          "url": "https://cerf.un.org/sites/default/files/resources/Overview%20of%20CERF%20support%20to%20Anticipatory%20Action%20November%202025_0.pdf",
+          "quote": "1-in-3 to 1-in-5 probability of being triggered in any given year"
+        },
+        {
+          "weight": "minor",
+          "claim": "The fund already does much of this. It had promised 124.7 million dollars ahead of time across 25 plans in 20 countries by November 2025. What is new in the idea is only the published share and the yearly rise.",
+          "url": "https://cerf.un.org/sites/default/files/resources/Overview%20of%20CERF%20support%20to%20Anticipatory%20Action%20November%202025_0.pdf",
+          "quote": "committed $124.7 million in pre-arranged funding from CERF"
+        }
+      ]
     }
   ],
   "open": []

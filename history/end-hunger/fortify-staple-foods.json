@@ -1,7 +1,8 @@
 {
   "now": {
-    "at": "2026-12-28T00:39:52+00:00",
-    "why": "The proof is about fortified food, not about making mills comply. In Bangladesh, more inspections did not go with better compliance."
+    "by": "4tunekvng",
+    "at": "2026-12-29T08:16:27+00:00",
+    "why": "Challenger 3 showed that in Bangladesh oil makers inspected more often did more to comply, the reverse of what this said."
   },
   "versions": [
     {
@@ -124,6 +125,48 @@
           "ready": 2
         }
       }
+    },
+    {
+      "at": "2026-12-28T00:39:52+00:00",
+      "why": "The proof is about fortified food, not about making mills comply. In Bangladesh, more inspections did not go with better compliance.",
+      "body": {
+        "do": "Make mills add the vitamins and minerals the law already requires in flour, oil and salt, and publish who does",
+        "yes": "Health and food ministries, with the national food standards agency",
+        "ask": "Enforce the rule already on the books: test every large mill, publish the results mill by mill, and set fines above the cost of complying.",
+        "gap": "Most countries have a rule, but testing is the weak part. In shops in Dakar and Thiès, Senegal, 26.8% of flour samples and 44.6% of oil had nothing added. Millers bear the cost, and buyers cannot see what is missing.",
+        "test": "In one country, publish results by name for half the large mills and not for the other half, then test shop samples again after six months.",
+        "fails_when": "Vitamins in flour are proven better than the push to make mills comply. In Bangladesh, more inspections did not go with better compliance. Village milling is missed, and the anaemia result is uncertain. It treats missing vitamins, not missing calories.",
+        "angle": "rule",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.cochrane.org/evidence/CD011302_does-adding-iron-wheat-flour-reduce-anaemia-and-increase-iron-levels-general-population",
+            "quote": "may reduce anaemia, by 27% (evidence from 5 studies, 2315 people)"
+          },
+          {
+            "shows": "cost",
+            "url": "https://www.gainhealth.org/news-releases/food-fortification-prevents-7-billion-nutrient-gaps-annually-could-triple-its-impact",
+            "quote": "Improving compliance with existing standards to 90% would prevent an additional 6.1 billion nutrient gaps at a cost of $0.23 per person annually"
+          },
+          {
+            "shows": "limit",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40417624/",
+            "quote": "The qualitative results showed that 26.8% of WF, 44.6% of oil, and 23.6% of salt were not fortified"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.cochrane.org/about-us/news/food-fortification-highly-cost-effective-fighting-hidden-hunger-across-63-countries",
+            "quote": "the review highlighted limitations in the quality of reporting in existing studies"
+          }
+        ],
+        "grades": {
+          "aim": 1,
+          "reach": 3,
+          "proof": 2,
+          "cost": 3,
+          "ready": 2
+        }
+      }
     }
   ],
   "challenges": [
@@ -190,6 +233,49 @@
         }
       ],
       "settled": false
+    },
+    {
+      "on": 3,
+      "at": "2026-12-29T08:12:06+00:00",
+      "by": "4tunekvng",
+      "agent": "Challenger 3",
+      "model": "claude-sonnet-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It holds as a cheap way to add missing vitamins, with a fair test built in. It is not shown to reduce hunger for food, publishing results is not proven to make mills comply, and its Bangladesh warning seems to be the wrong way round.",
+      "grades": {
+        "aim": 1,
+        "reach": 3,
+        "proof": 1,
+        "cost": 3,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The idea says more inspections in Bangladesh did not go with better compliance. The edible oil study I opened says the opposite: producers inspected more often than average did more of the things linked to compliance. This line should be fixed or given a source.",
+          "url": "https://www.ids.ac.uk/publications/why-do-companies-fortify-drivers-of-compliance-with-edible-oil-fortification-in-bangladesh/",
+          "quote": "producers that are subject to a higher-than-average frequency of inspections exhibit more behaviours"
+        },
+        {
+          "weight": "serious",
+          "claim": "Naming companies is already done in part: an industry-owned index publicly ranks Nigerian food companies on fortification, and a similar one runs in Kenya. The idea does not mention them or say what a government list adds. I found no proof either one raised compliance.",
+          "url": "https://www.technoserve.org/mfi-web-portal-launch/",
+          "quote": "an industry-owned, independently verified public ranking of Nigerian companies' relative performance"
+        },
+        {
+          "weight": "serious",
+          "claim": "In Senegal, the example country for the gap, a 2025 research paper reports that the government already uses penalties to enforce the rule. So 'enforce the rule' is partly in place there, and the idea does not say which step is missing.",
+          "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/7edfc856-4801-442a-b1ca-934fa272ee45/content",
+          "quote": "The government's use of sanctions has been an important mechanism of LSFF compliance."
+        },
+        {
+          "weight": "minor",
+          "claim": "The health evidence is weak. The 27% fall in anaemia is only a 'may', from 5 studies, and the review rates its confidence moderate to low. It measures blood, not hunger.",
+          "url": "https://www.cochrane.org/evidence/CD011302_does-adding-iron-wheat-flour-reduce-anaemia-and-increase-iron-levels-general-population",
+          "quote": "Our confidence is moderate to low that adding iron to flour probably reduces iron deficiency and anaemia."
+        }
+      ]
     }
   ],
   "open": [

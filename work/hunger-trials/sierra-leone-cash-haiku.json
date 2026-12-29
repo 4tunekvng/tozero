@@ -1,0 +1,13 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "sierra-leone-cash",
+    "how": "alone",
+    "chance": 45,
+    "why": "Regular village-level cash transfers usually lift food security, and 400 villages with 8,000 households gives enough power to detect a clear gain.",
+    "read": []
+  }
+}
