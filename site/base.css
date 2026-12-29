@@ -2,7 +2,7 @@
 :root{--paper:#fff;--board:#f1f3f6;--ink:#14161b;--soft:#565d6b;--line:#c9cfd9;--red:#cf2a1e;--gold:#f7b500;--r:14px;color-scheme:light}
 *,::before,::after{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Hanken Grotesk",-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--board);color:var(--ink);font:17px/1.5 "Hanken Grotesk",-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid #1f4fff;outline-offset:2px}[tabindex="-1"]:focus{outline:0}
@@ -24,10 +24,24 @@ header.top nav a{text-decoration:none;font-weight:600;min-height:44px;display:fl
 header.top nav a:hover,header.top nav [aria-current]{color:var(--ink)}header.top nav [aria-current]{box-shadow:inset 0 -2px var(--ink)}
 /* an agent: a pointer in its own colour with its name */
 .ptr{width:18px;height:20px;flex:none;display:block}
+/* one frame for every page: the work fills the left, the talk about it stays on the right */
+header.top{background:var(--paper);padding-inline:clamp(16px,2vw,28px);border-bottom:1.5px solid var(--line);min-height:62px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,31vw,500px);min-height:calc(100dvh - 63px)}
+.canvas{display:flex;flex-direction:column;min-width:0}
+/* the panel beside it: what is being said, and a box to answer */
+.talk{background:var(--paper);border-left:1.5px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:min(100dvh,calc(100dvh - 63px));min-width:0}
+.th{padding:20px 24px 14px;border-bottom:1.5px solid var(--line)}.th h2{font-size:25px;line-height:1.12;overflow-wrap:anywhere}.th .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-8px 0 6px}
+.tb{flex:1;overflow:auto;overscroll-behavior:contain;padding:18px 24px 24px;min-height:0}
+.act{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 16px}.act .btn{flex:1 1 auto;padding-inline:14px}
+.fb{border-top:1.5px solid var(--line);padding:14px 24px 16px}.fb form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.fb input{border:1.5px solid #97a0af;border-radius:14px;min-height:48px;padding:0 15px;width:100%}.fb .under{display:flex;justify-content:space-between;align-items:center;gap:4px 14px;flex-wrap:wrap}.fb .under .text{min-height:36px}
+.below{background:var(--paper);border-top:1.5px solid var(--line);position:relative;z-index:7}
+@media(max-width:1280px){.desk{grid-template-columns:minmax(0,1fr) 360px}.th,.tb,.act,.fb{padding-inline:18px}}
+@media(max-width:1000px){.desk{grid-template-columns:minmax(0,1fr)}.talk{position:static;height:auto;border-left:0;border-top:1.5px solid var(--line)}.tb{max-height:70dvh}}
 /* sheets */
 dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:none;max-height:none}
 dialog::backdrop{background:rgb(20 22 27/.34)}
 .sheet{margin:auto;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:22px;overscroll-behavior:contain}
+.pin{position:sticky;bottom:0;background:var(--paper);border-top:1.5px solid var(--line);padding:12px clamp(20px,3vw,34px)}.pin .btn{width:100%}
 .side{margin:0 0 0 auto;width:min(620px,100vw);height:100dvh;overflow:auto;overscroll-behavior:contain}
 .in{padding:clamp(20px,3vw,34px)}
 .bar{display:flex;align-items:center;gap:18px;justify-content:space-between}
