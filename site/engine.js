@@ -42,11 +42,10 @@ export function load(past) {
     past, ids, at, first: past.first, last: past.last,
     c: ids.map(id => {
       const c = past.countries[id];
-      let income = c.income.findLast(x => x) ?? null;
       const inc = c.income.map(x => x ?? null);
       return {
         id, name: c.name, near: c.near.map(x => at[x]), peace: c.peace, missions: c.missions,
-        people: c.people, income, inc,
+        people: c.people, inc,
         L: c.war.map(x => x == null ? null : Math.log1p(x)),
         g: inc.map((x, i) => i && x && inc[i - 1] ? Math.max(-0.4, Math.min(0.4, Math.log(x / inc[i - 1]))) : null),
         z: Array.from({ length: n }, (_, i) => {

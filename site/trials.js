@@ -35,12 +35,14 @@ export function hunger(w, T, out, i) {
   return { id: c.id, T, real: real / 10, ...b, same: now / 10,
     trend: then == null ? null : Math.min(95, Math.max(2.5, (now + (now - then) * 7 / 5) / 10)) };
 }
+// Year by year, for the drawing: the range without the plan, and the middle.
+const path = (o, key, years, i) => years.map(y => { const b = band(Array.from(o[key][y][i])); return [b.lo, b.mid, b.hi].map(x => +x.toFixed(4)); });
 const off = (rows, key) => mean(rows.filter(r => r[key] != null).map(r => Math.abs(r[key] - r.real)));
 const caught = rows => mean(rows.map(r => r.real >= r.lo - 1e-9 && r.real <= r.hi + 1e-9 ? 1 : 0));
 
 // A harder rival than "nothing changes": one straight line from the last five years to the next
 // five, and the plain share of places that went to war, both learned from years before T.
-function simple(w, T) {
+export function simple(w, T) {
   const f = w.first, xy = [], war = [[0, 0], [0, 0]];
   for (const c of w.c) for (let t = f + 5; t + 5 <= T - 1; t++) {
     const a = c.L.slice(t - 5 - f, t - f), b = AHEAD.map(k => c.L[t + k - f]);
@@ -89,7 +91,7 @@ export function starts(w) {
 // For each start: what the world without the plan expected, what the learned rules said the plan
 // would do, and what happened. Then the same miss for places that did not get the plan that year.
 export function tried(w, edit, first = 1996) {
-  const all = starts(w), rows = [], left = [], cache = {};
+  const all = starts(w), rows = [], left = [], cache = {}, planned = {};
   const has = (id, T, plan) => all.some(s => s.plan === plan && s.id === id && Math.abs(s.T - T) <= 4);
   for (const s of all) {
     const food = !["peacekeepers", "agreement"].includes(s.plan), i = w.at[s.id];
@@ -97,13 +99,17 @@ export function tried(w, edit, first = 1996) {
     const base = cache[s.T] ??= at(w, s.T, edit);
     const without = (food ? hunger : killing)(w, s.T, base.out, i);
     if (!without) { left.push({ ...s, why: food ? "hunger was already under 5%, or no figure" : "under 25 deaths a year before it, or no figure" }); continue; }
-    let withIt = null;
+    const years = Array.from({ length: food ? 7 : 6 }, (_, k) => s.T + 5 - (food ? 6 : 5) + k);
+    const row = { ...s, food, ...without, years, path: path(base.out, food ? "hunger" : "war", years, i), with: null };
+    delete row.s;
     if (!food) {
-      const push = c => c.id !== s.id ? undefined : s.plan === "peacekeepers" ? { guard: 1 } : { sign: 1 };
-      const o = run(w, base.rules, { ...known(s.T), runs: RUNS, seed: s.T, plan: (c, y) => y >= s.T ? push(c) : undefined });
-      withIt = killing(w, s.T, o, i);
+      // One run holds every start of this kind of plan in this year.
+      const o = planned[s.plan + s.T] ??= run(w, base.rules, { ...known(s.T), runs: RUNS, seed: s.T, plan: (c, y) =>
+        y >= s.T && all.some(a => a.plan === s.plan && a.T === s.T && a.id === c.id) ? (s.plan === "peacekeepers" ? { guard: 1 } : { sign: 1 }) : undefined });
+      row.with = killing(w, s.T, o, i).mid;
+      row.planned = path(o, "war", years, i).map(b => b[1]);
     }
-    rows.push({ ...s, food, ...without, with: withIt?.mid ?? null });
+    rows.push(row);
   }
   const plans = {};
   for (const plan of new Set(all.map(s => s.plan))) {
@@ -154,4 +160,15 @@ export function everFell(w, cut, minimum = 100) {
     n++; if (c.raw[i + 5] <= c.raw[i] * (1 - cut)) { hit++; who.push([c.name, w.first + i]); }
   }
   return { n, hit, who };
+}
+
+// What would happen from here. `plan` as in the engine; returns yearly ranges for one country.
+export function ahead(w, id, { plan, edit, runs = 300, until = w.last + 6 } = {}) {
+  const rules = learn(w, w.last, 2024), i = w.at[id];
+  edit?.(rules);
+  const o = run(w, rules, { warYear: w.last, hungerYear: 2024, until, runs, seed: 1, plan });
+  const years = Array.from({ length: until - w.last }, (_, k) => w.last + 1 + k);
+  const total = band(Array.from({ length: runs }, (_, r) => years.reduce((s, y) => s + Math.expm1(o.war[y][i][r]), 0)));
+  return { years, war: path(o, "war", years, i), hunger: isNaN(o.hunger[until][i][0]) ? null : path(o, "hunger", years, i),
+    odds: mean(Array.from({ length: runs }, (_, r) => years.some(y => o.war[y][i][r] >= Math.log(1001)) ? 1 : 0)), total: [total.lo, total.mid, total.hi] };
 }

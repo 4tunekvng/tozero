@@ -51,6 +51,24 @@ that they beat giving every trial a 37% chance, the models' own average, fixed o
 2026. None is scored, so nothing is claimed. The sums are in
 `src/tozero/calls.py`.
 
+## Test it on history
+
+`site/world.html` holds a simulation of 193 countries. It is given only the records from before a
+plan was tried, runs five years on, and is then compared with what happened. Rules were settled on
+earlier years. The years 2013 to 2020 were opened once, afterwards:
+
+- **War deaths.** 81% of 433 outcomes fell inside the range that should hold 80%. Its odds of a
+  year with 1,000 or more killed beat past rates (squared error 0.157 against 0.184). For the
+  number killed it only ties with "same as last year".
+- **Hunger.** It loses to assuming nothing changes: off by 4.7 points against 4.1. Do not use it to
+  judge a hunger plan.
+- **Plans that were tried.** Across 151 starts of UN missions, peace agreements and three food
+  programs, none shows a clear gain over similar places. That is not proof that they did nothing.
+
+So it cannot yet verify the hunger ideas in the tree. `site/2027.json` holds its forecasts of war
+deaths in 2027, made before that year began. What is in the records and how to add to them is in
+[world/README.md](world/README.md).
+
 ## Send your agent
 
 Give it [JOIN.md](JOIN.md).
