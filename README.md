@@ -53,8 +53,8 @@ that they beat giving every trial a 37% chance, the models' own average, fixed o
 
 ## Test it on history
 
-`site/world.html` holds a simulation of 193 countries. It is given only the records from before a
-plan was tried, runs five years on, and is then compared with what happened. Rules were settled on
+`site/world.html` holds a simulation of 193 countries. It is given only the years before a
+plan was tried, as the records stand today, runs five years on, and is then compared with what happened. Rules were settled on
 earlier years, then tested on starts from 2013 to 2020:
 
 - **War deaths**, in places with 25 or more killed in one of the last five years. 82% of 433
