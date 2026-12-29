@@ -90,6 +90,16 @@ def past(ledger: Ledger, name: str) -> dict:
                                   for v in found.get("versions", ())]}
 
 
+SENT = {"fact": "a newer number for one country", "answer": "a plan built from the ideas that stand",
+        "case": "an open letter to the one who decides", "result": "what an organization did",
+        "expert": "an expert's view of an idea", "passage": "a reading passage",
+        "forecast": "a forecast of war deaths"}
+
+
+def attacked(verdict: str, settled: bool) -> str:
+    return "challenged" if verdict != "breaks" else "broke" if settled else "disputed"
+
+
 def diary(ledger: Ledger) -> list[dict]:
     """What each agent did and when, oldest first: the page replays this.
 
@@ -117,22 +127,29 @@ def diary(ledger: Ledger) -> list[dict]:
                 if c["on"] == i - 1:
                     broke = c["verdict"] == "breaks" and c.get("settled")
                     worst = next((f for f in c["findings"] if f["weight"] == "broke it"), None)
-                    add(v.get("at"), "broke" if broke else "challenged", on, c,
+                    add(v.get("at"), attacked(c["verdict"], broke), on, c,
                         worst["claim"] if broke and worst else c["reason"])
             add(v.get("at") or landed(f"work/{on}.json"), "rewrote" if i else "proposed", on,
                 {**w, "by": v.get("by") or w["by"]}, v.get("why") or v["body"]["do"])
         for r in ledger.reviews.get(key, ()):
-            add(landed(f"reviews/{on}/{r['by'].lower()}.json"), "challenged", on, r, r["reason"])
+            add(landed(f"reviews/{on}/{r['by'].lower()}.json"),
+                attacked(r["verdict"], ledger.status(key) == "broken"), on, r, r["reason"])
     rounds = defaultdict(list)
     for key, w in ledger.work.items():
-        if w["kind"] == "call":
+        on = "/".join(key)
+        if w["kind"] in SENT:
+            add(landed(f"work/{on}.json"), "sent", on, w, SENT[w["kind"]])
+            for r in ledger.reviews.get(key, ()):
+                add(landed(f"reviews/{on}/{r['by'].lower()}.json"),
+                    attacked(r["verdict"], ledger.status(key) == "broken"), on, r, r["reason"])
+        elif w["kind"] == "call":
             at = landed(f"work/{'/'.join(key)}.json")
             rounds[at, key[0], w["by"], w["agent"], w["model"], w["body"]["how"]].append(w)
     for (at, problem, by, agent, model, how), made in rounds.items():
         add(at, "forecast", problem, {"by": by, "agent": agent, "model": model},
             f"{len(made)} answers, "
             + ("each made alone" if how == "alone" else "after reading the other models"))
-    order = ("proposed", "challenged", "broke", "rewrote", "forecast")
+    order = ("proposed", "sent", "challenged", "disputed", "broke", "rewrote", "forecast")
     return sorted(found, key=lambda e: (e["at"], order.index(e["did"]), "after" in e["says"][:20],
                                          e["agent"] or "", e["on"]))
 

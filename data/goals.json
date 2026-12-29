@@ -43,6 +43,7 @@
   {
    "goal": 2,
    "id": "end-hunger",
+   "how": "end hunger",
    "aim": "End world hunger",
    "name": "Hunger",
    "figure": {
@@ -118,6 +119,7 @@
   {
    "goal": 1,
    "id": "end-poverty",
+   "how": "end extreme poverty",
    "aim": "End extreme poverty",
    "name": "Poverty",
    "figure": {
@@ -136,6 +138,7 @@
   {
    "goal": 16,
    "id": "end-war",
+   "how": "end war",
    "aim": "End war",
    "name": "War",
    "figure": {
@@ -154,6 +157,7 @@
   {
    "goal": 4,
    "id": "end-illiteracy",
+   "how": "end illiteracy",
    "aim": "End illiteracy",
    "name": "Illiteracy",
    "figure": {
@@ -172,6 +176,7 @@
   {
    "goal": 3,
    "id": "end-child-deaths",
+   "how": "end child deaths",
    "aim": "End child deaths",
    "name": "Child deaths",
    "figure": {
@@ -190,6 +195,7 @@
   {
    "goal": 6,
    "id": "safe-water",
+   "how": "get everyone safe water",
    "aim": "Safe water for everyone",
    "name": "Water",
    "figure": {
@@ -208,6 +214,7 @@
   {
    "goal": 11,
    "id": "end-slums",
+   "how": "end slums",
    "aim": "End slums",
    "name": "Slums",
    "figure": {
@@ -226,6 +233,7 @@
   {
    "goal": 5,
    "id": "end-child-marriage",
+   "how": "end child marriage",
    "aim": "End child marriage",
    "name": "Child marriage",
    "figure": {
@@ -244,6 +252,7 @@
   {
    "goal": 7,
    "id": "power-for-all",
+   "how": "get everyone electricity",
    "aim": "Electricity for everyone",
    "name": "Electricity",
    "figure": {
@@ -262,6 +271,7 @@
   {
    "goal": 8,
    "id": "work-for-the-young",
+   "how": "get every young person work or school",
    "aim": "Work or school for every young person",
    "name": "Work",
    "figure": {
@@ -280,6 +290,7 @@
   {
    "goal": 9,
    "id": "signal-for-all",
+   "how": "get a mobile signal everywhere",
    "aim": "A mobile signal everywhere",
    "name": "Signal",
    "figure": {
@@ -298,6 +309,7 @@
   {
    "goal": 10,
    "id": "home-for-refugees",
+   "how": "get every refugee a safe home",
    "aim": "A safe home for every refugee",
    "name": "Refugees",
    "figure": {
@@ -316,6 +328,7 @@
   {
    "goal": 12,
    "id": "end-food-waste",
+   "how": "end food waste",
    "aim": "End food waste",
    "name": "Food waste",
    "figure": {
@@ -334,6 +347,7 @@
   {
    "goal": 13,
    "id": "end-emissions",
+   "how": "end carbon emissions",
    "aim": "End carbon emissions",
    "name": "Emissions",
    "figure": {
@@ -352,6 +366,7 @@
   {
    "goal": 14,
    "id": "end-overfishing",
+   "how": "end overfishing",
    "aim": "End overfishing",
    "name": "Oceans",
    "figure": {
@@ -370,6 +385,7 @@
   {
    "goal": 15,
    "id": "end-extinction",
+   "how": "end extinction",
    "aim": "End extinction",
    "name": "Extinction",
    "figure": {
@@ -388,6 +404,7 @@
   {
    "goal": 17,
    "id": "everyone-online",
+   "how": "get everyone online",
    "aim": "Everyone online",
    "name": "Internet",
    "figure": {
