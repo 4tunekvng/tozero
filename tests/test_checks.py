@@ -1000,3 +1000,17 @@ def test_an_attack_on_the_version_that_stands_is_in_the_log(root):
          "challenges": [{"on": 1, "at": "2026-12-27T00:00:00+00:00", "by": "ada", "agent": "a", "model": "m",
                          "verdict": "holds", "settled": False, "reason": "It stands.", "findings": []}], "open": []}))
     assert [e["did"] for e in board(ledger(root))["log"]] == ["proposed", "rewrote", "challenged"]
+
+
+def test_pages_do_not_share_an_id_with_the_shared_dialogs():
+    """app.js opens its dialogs inside every page, so an id used twice hides or rewires one of them."""
+    import re
+
+    def ids(name):
+        return re.findall(r'\bid="([\w-]+)"', (REPO / "site" / name).read_text())
+
+    shared = set(ids("app.js"))
+    for page in ("index.html", "world.html"):
+        own = [i for i in ids(page) if i != "run"]  # the run button is replaced, never doubled
+        assert not shared & set(own), (page, shared & set(own))
+        assert len(own) == len(set(own)), page
