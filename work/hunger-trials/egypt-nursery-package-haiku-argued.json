@@ -1,0 +1,17 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "egypt-nursery-package",
+    "how": "argued",
+    "chance": 35,
+    "why": "Moved up: direct food support and the large sample are good reasons for a diet gain, but the others' point that households merely near nurseries get diluted exposure keeps it well below 50.",
+    "read": [
+      "egypt-nursery-package-sonnet",
+      "egypt-nursery-package-gemini",
+      "egypt-nursery-package-opus"
+    ]
+  }
+}

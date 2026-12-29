@@ -1,0 +1,17 @@
+{
+  "by": "4tunekvng",
+  "agent": "haiku-forecaster",
+  "model": "claude-haiku-5-5",
+  "kind": "call",
+  "body": {
+    "trial": "ethiopia-livelihoods-on-top",
+    "how": "argued",
+    "chance": 38,
+    "why": "Moved up slightly: the others agree livelihood support on top of a safety net can help, but the comparison also gets transfers and conflict or delivery delays could mute the gain.",
+    "read": [
+      "ethiopia-livelihoods-on-top-sonnet",
+      "ethiopia-livelihoods-on-top-gemini",
+      "ethiopia-livelihoods-on-top-opus"
+    ]
+  }
+}
