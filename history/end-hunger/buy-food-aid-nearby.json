@@ -1,7 +1,8 @@
 {
   "now": {
-    "at": "2026-12-28T00:39:52+00:00",
-    "why": "We read the law itself. It names a different decision-maker and is silent on more than half the money."
+    "by": "4tunekvng",
+    "at": "2026-12-29T08:16:27+00:00",
+    "why": "Challenger 4 found that the law counts Food for Peace food as grown in the United States, so the ask could not work as written."
   },
   "versions": [
     {
@@ -99,6 +100,48 @@
             "shows": "cost",
             "url": "https://ideas.repec.org/a/eee/wdevel/v49y2013icp9-18.html",
             "quote": "Procuring grains locally saved over 50 percent, on average, while local procurement of processed commodities was not always cost-effective"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.gao.gov/assets/a290233.html",
+            "quote": "The average cost of WFP local procurements in Latin America was 2 percent higher"
+          }
+        ],
+        "grades": {
+          "aim": 2,
+          "reach": 1,
+          "proof": 2,
+          "cost": 3,
+          "ready": 2
+        }
+      }
+    },
+    {
+      "at": "2026-12-28T00:39:52+00:00",
+      "why": "We read the law itself. It names a different decision-maker and is silent on more than half the money.",
+      "body": {
+        "do": "Buy grain for United States food aid close to where it is needed instead of shipping it across the ocean",
+        "yes": "The United States Secretary of Agriculture, who now runs Food for Peace, and Congress in the yearly budget",
+        "ask": "Spend the share of Food for Peace that the 2026 farm bill does not reserve for American crops and shipping on grain bought nearby, whenever that is cheaper.",
+        "gap": "The December 2026 farm bill keeps at least 45 percent for American crops and their shipping, across the whole programme. That section does not say how the rest must be spent. Other food aid rules may, so a lawyer must check.",
+        "test": "Compare price and delivery time for the next ten shipments with a quote from the nearest market on the same day.",
+        "fails_when": "The whole programme is cut, local harvests fail, or buying pushes up prices for neighbours. Processed food is often no cheaper nearby. The figures are more than ten years old.",
+        "angle": "cheaper",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.gao.gov/assets/a290233.html",
+            "quote": "in-kind international food aid delivery to 10 sub-Saharan African countries took an average of 147 days, while local procurement only took about 35 days"
+          },
+          {
+            "shows": "cost",
+            "url": "https://ideas.repec.org/a/eee/wdevel/v49y2013icp9-18.html",
+            "quote": "Procuring grains locally saved over 50 percent, on average, while local procurement of processed commodities was not always cost-effective"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.govinfo.gov/bulkdata/BILLS/119/2/hr/BILLS-119hr11270enr.xml",
+            "quote": "not less than 45 percent may be made available for the procurement of United States-grown agricultural commodities and ocean transportation of such commodities"
           },
           {
             "shows": "limit",
