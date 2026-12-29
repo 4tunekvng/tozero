@@ -1,0 +1,13 @@
+[
+ {"id": "feed-the-future", "name": "Feed the Future", "what": "United States farm and nutrition aid for 20 chosen countries",
+  "source": "Focus countries announced on 6 May 2010", "url": "https://ecals.cals.wisc.edu/2010/05/06/usaid-announces-20-feed-the-future-initiative-focus-countries",
+  "starts": {"2010": ["ETH","GHA","KEN","LBR","MLI","MWI","MOZ","RWA","SEN","TZA","UGA","ZMB","BGD","KHM","NPL","TJK","GTM","HTI","HND","NIC"]}},
+ {"id": "caadp", "name": "Africa's farm pact", "what": "African governments signing a national farm investment compact (CAADP)",
+  "source": "Benin (2016), IFPRI Discussion Paper 01553, table 3.1. It gives periods, so 2010 to 2012 is entered as 2011, and 2013 to 2014 as 2013", "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/80a85460-38e0-4140-abdc-d33508fbdd1b/content",
+  "starts": {"2009": ["BEN","BDI","CPV","ETH","GMB","GHA","LBR","MLI","NER","NGA","SLE","TGO"],
+             "2011": ["BFA","CAF","COD","CIV","DJI","GIN","GNB","KEN","MWI","MRT","MOZ","SEN","SWZ","TZA","UGA","ZMB"],
+             "2013": ["AGO","CMR","TCD","COG","LSO","MDG","SDN","ZWE"]}},
+ {"id": "sun", "name": "Scaling Up Nutrition", "what": "The first 25 governments to join the nutrition movement",
+  "source": "SUN Movement Compendium 2014, countries that joined in 2010 and 2011, entered as 2011", "url": "https://scalingupnutrition.org/sites/default/files/2022-01/SUN_Compendium_ENG_20141026_final_web_pages.pdf",
+  "starts": {"2011": ["BGD","ETH","PER","GTM","ZMB","NER","MWI","UGA","MLI","GHA","LAO","NPL","MRT","TZA","SEN","ZWE","BFA","GMB","MOZ","BEN","NAM","NGA","KGZ","IDN","RWA"]}}
+]

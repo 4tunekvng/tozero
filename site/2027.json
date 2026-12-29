@@ -1,0 +1,1940 @@
+{
+ "year": 2027,
+ "made": "2026-12-29",
+ "records_to": 2025,
+ "rival": "the same chance from a formula that knows only the last five years of deaths",
+ "active": "25 or more killed in one of the last five years; only these are graded",
+ "says": "chance of 1,000 or more people killed in organized violence that year, and a range for how many",
+ "countries": {
+  "AFG": {
+   "chance": 0.325,
+   "killed": [
+    34,
+    546,
+    4901
+   ],
+   "rival": 0.488,
+   "active": true
+  },
+  "AGO": {
+   "chance": 0.014,
+   "killed": [
+    0,
+    10,
+    127
+   ],
+   "rival": 0.017,
+   "active": true
+  },
+  "ALB": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "AND": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "ARE": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "ARG": {
+   "chance": 0.034,
+   "killed": [
+    0,
+    16,
+    208
+   ],
+   "rival": 0.033,
+   "active": true
+  },
+  "ARM": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    2,
+    3
+   ],
+   "rival": 0.005,
+   "active": true
+  },
+  "ATG": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "AUS": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "AUT": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "AZE": {
+   "chance": 0.005,
+   "killed": [
+    2,
+    4,
+    5
+   ],
+   "rival": 0.007,
+   "active": true
+  },
+  "BDI": {
+   "chance": 0.07,
+   "killed": [
+    3,
+    46,
+    665
+   ],
+   "rival": 0.055,
+   "active": true
+  },
+  "BEL": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "BEN": {
+   "chance": 0.09,
+   "killed": [
+    8,
+    104,
+    772
+   ],
+   "rival": 0.083,
+   "active": true
+  },
+  "BFA": {
+   "chance": 0.846,
+   "killed": [
+    366,
+    3951,
+    11654
+   ],
+   "rival": 0.745,
+   "active": true
+  },
+  "BGD": {
+   "chance": 0.018,
+   "killed": [
+    0,
+    20,
+    226
+   ],
+   "rival": 0.03,
+   "active": true
+  },
+  "BGR": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "BHR": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "BHS": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "BIH": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "BLR": {
+   "chance": 0.005,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "BLZ": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "BOL": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "BRA": {
+   "chance": 0.45,
+   "killed": [
+    55,
+    894,
+    7332
+   ],
+   "rival": 0.428,
+   "active": true
+  },
+  "BRB": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "BRN": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "BTN": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "BWA": {
+   "chance": 0.006,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "CAF": {
+   "chance": 0.276,
+   "killed": [
+    22,
+    458,
+    3665
+   ],
+   "rival": 0.269,
+   "active": true
+  },
+  "CAN": {
+   "chance": 0.004,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "CHE": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "CHL": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "CHN": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "CIV": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "CMR": {
+   "chance": 0.256,
+   "killed": [
+    27,
+    425,
+    2803
+   ],
+   "rival": 0.259,
+   "active": true
+  },
+  "COD": {
+   "chance": 0.876,
+   "killed": [
+    538,
+    6809,
+    23225
+   ],
+   "rival": 0.836,
+   "active": true
+  },
+  "COG": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "COL": {
+   "chance": 0.315,
+   "killed": [
+    25,
+    567,
+    3578
+   ],
+   "rival": 0.371,
+   "active": true
+  },
+  "COM": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "CPV": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "CRI": {
+   "chance": 0.035,
+   "killed": [
+    0,
+    30,
+    227
+   ],
+   "rival": 0.056,
+   "active": true
+  },
+  "CUB": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "CYP": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "CZE": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "DEU": {
+   "chance": 0.004,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "DJI": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "DMA": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "DNK": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "DOM": {
+   "chance": 0.005,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "DZA": {
+   "chance": 0.005,
+   "killed": [
+    0,
+    0,
+    3
+   ],
+   "rival": 0.003,
+   "active": false
+  },
+  "ECU": {
+   "chance": 0.198,
+   "killed": [
+    10,
+    289,
+    2743
+   ],
+   "rival": 0.231,
+   "active": true
+  },
+  "EGY": {
+   "chance": 0.031,
+   "killed": [
+    0,
+    4,
+    213
+   ],
+   "rival": 0.012,
+   "active": true
+  },
+  "ERI": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "ESP": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "EST": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "ETH": {
+   "chance": 0.877,
+   "killed": [
+    549,
+    8085,
+    25999
+   ],
+   "rival": 0.908,
+   "active": true
+  },
+  "FIN": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "FJI": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "FRA": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.003,
+   "active": true
+  },
+  "FSM": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "GAB": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "GBR": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "GEO": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "GHA": {
+   "chance": 0.042,
+   "killed": [
+    2,
+    54,
+    338
+   ],
+   "rival": 0.047,
+   "active": true
+  },
+  "GIN": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "GMB": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "GNB": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "GNQ": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "GRC": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "GRD": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "GTM": {
+   "chance": 0.031,
+   "killed": [
+    0,
+    20,
+    251
+   ],
+   "rival": 0.025,
+   "active": true
+  },
+  "GUY": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "HND": {
+   "chance": 0.037,
+   "killed": [
+    0,
+    5,
+    150
+   ],
+   "rival": 0.012,
+   "active": true
+  },
+  "HRV": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "HTI": {
+   "chance": 0.513,
+   "killed": [
+    69,
+    1034,
+    3277
+   ],
+   "rival": 0.537,
+   "active": true
+  },
+  "HUN": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "IDN": {
+   "chance": 0.094,
+   "killed": [
+    4,
+    118,
+    970
+   ],
+   "rival": 0.084,
+   "active": true
+  },
+  "IND": {
+   "chance": 0.353,
+   "killed": [
+    41,
+    617,
+    3848
+   ],
+   "rival": 0.291,
+   "active": true
+  },
+  "IRL": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "IRN": {
+   "chance": 0.284,
+   "killed": [
+    34,
+    579,
+    1719
+   ],
+   "rival": 0.362,
+   "active": true
+  },
+  "IRQ": {
+   "chance": 0.162,
+   "killed": [
+    11,
+    241,
+    2085
+   ],
+   "rival": 0.178,
+   "active": true
+  },
+  "ISL": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "ISR": {
+   "chance": 0.843,
+   "killed": [
+    295,
+    4712,
+    15291
+   ],
+   "rival": 0.88,
+   "active": true
+  },
+  "ITA": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "JAM": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.003,
+   "active": true
+  },
+  "JOR": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "JPN": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "KAZ": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "KEN": {
+   "chance": 0.082,
+   "killed": [
+    5,
+    58,
+    807
+   ],
+   "rival": 0.078,
+   "active": true
+  },
+  "KGZ": {
+   "chance": 0.006,
+   "killed": [
+    0,
+    0,
+    2
+   ],
+   "rival": 0.003,
+   "active": true
+  },
+  "KHM": {
+   "chance": 0.016,
+   "killed": [
+    0,
+    24,
+    237
+   ],
+   "rival": 0.05,
+   "active": true
+  },
+  "KIR": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "KNA": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "KOR": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "KWT": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "LAO": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "LBN": {
+   "chance": 0.095,
+   "killed": [
+    6,
+    146,
+    941
+   ],
+   "rival": 0.224,
+   "active": true
+  },
+  "LBR": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "LBY": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    2
+   ],
+   "rival": 0.002,
+   "active": false
+  },
+  "LCA": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "LIE": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "LKA": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "LSO": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "LTU": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "LUX": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "LVA": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "MAR": {
+   "chance": 0.008,
+   "killed": [
+    0,
+    6,
+    82
+   ],
+   "rival": 0.008,
+   "active": false
+  },
+  "MCO": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "MDA": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "MDG": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "MDV": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "MEX": {
+   "chance": 0.858,
+   "killed": [
+    230,
+    6224,
+    20419
+   ],
+   "rival": 0.861,
+   "active": true
+  },
+  "MHL": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "MKD": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "MLI": {
+   "chance": 0.731,
+   "killed": [
+    155,
+    2215,
+    8087
+   ],
+   "rival": 0.615,
+   "active": true
+  },
+  "MLT": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "MMR": {
+   "chance": 0.714,
+   "killed": [
+    157,
+    2088,
+    7216
+   ],
+   "rival": 0.623,
+   "active": true
+  },
+  "MNE": {
+   "chance": 0.004,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "MNG": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "MOZ": {
+   "chance": 0.312,
+   "killed": [
+    36,
+    557,
+    4646
+   ],
+   "rival": 0.36,
+   "active": true
+  },
+  "MRT": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.002,
+   "active": false
+  },
+  "MUS": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "MWI": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "MYS": {
+   "chance": 0.006,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "NAM": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "NER": {
+   "chance": 0.551,
+   "killed": [
+    41,
+    1172,
+    3601
+   ],
+   "rival": 0.424,
+   "active": true
+  },
+  "NGA": {
+   "chance": 0.816,
+   "killed": [
+    103,
+    3815,
+    11651
+   ],
+   "rival": 0.72,
+   "active": true
+  },
+  "NIC": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "NLD": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "NOR": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "NPL": {
+   "chance": 0.012,
+   "killed": [
+    0,
+    1,
+    57
+   ],
+   "rival": 0.002,
+   "active": false
+  },
+  "NRU": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "NZL": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "OMN": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "PAK": {
+   "chance": 0.745,
+   "killed": [
+    208,
+    2177,
+    7142
+   ],
+   "rival": 0.634,
+   "active": true
+  },
+  "PAN": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "PER": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    2,
+    3
+   ],
+   "rival": 0.003,
+   "active": false
+  },
+  "PHL": {
+   "chance": 0.123,
+   "killed": [
+    12,
+    191,
+    1300
+   ],
+   "rival": 0.143,
+   "active": true
+  },
+  "PLW": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "PNG": {
+   "chance": 0.054,
+   "killed": [
+    1,
+    28,
+    349
+   ],
+   "rival": 0.04,
+   "active": true
+  },
+  "POL": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "PRK": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "PRT": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "PRY": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "QAT": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "ROU": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "RUS": {
+   "chance": 0.592,
+   "killed": [
+    99,
+    1334,
+    4508
+   ],
+   "rival": 0.659,
+   "active": true
+  },
+  "RWA": {
+   "chance": 0.017,
+   "killed": [
+    0,
+    3,
+    138
+   ],
+   "rival": 0.005,
+   "active": false
+  },
+  "SAU": {
+   "chance": 0.022,
+   "killed": [
+    0,
+    2,
+    95
+   ],
+   "rival": 0.005,
+   "active": false
+  },
+  "SDN": {
+   "chance": 0.896,
+   "killed": [
+    559,
+    16068,
+    50126
+   ],
+   "rival": 0.962,
+   "active": true
+  },
+  "SEN": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "SGP": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "SLB": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "SLE": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "SLV": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    2
+   ],
+   "rival": 0.004,
+   "active": true
+  },
+  "SMR": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "SOM": {
+   "chance": 0.782,
+   "killed": [
+    116,
+    2967,
+    9067
+   ],
+   "rival": 0.708,
+   "active": true
+  },
+  "SRB": {
+   "chance": 0.004,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "SSD": {
+   "chance": 0.302,
+   "killed": [
+    17,
+    470,
+    3223
+   ],
+   "rival": 0.323,
+   "active": true
+  },
+  "STP": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "SUR": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "SVK": {
+   "chance": 0.006,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "SVN": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "SWE": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "SWZ": {
+   "chance": 0.018,
+   "killed": [
+    0,
+    0,
+    53
+   ],
+   "rival": 0.004,
+   "active": true
+  },
+  "SYC": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "SYR": {
+   "chance": 0.768,
+   "killed": [
+    115,
+    2671,
+    9142
+   ],
+   "rival": 0.677,
+   "active": true
+  },
+  "TCD": {
+   "chance": 0.137,
+   "killed": [
+    9,
+    198,
+    1638
+   ],
+   "rival": 0.152,
+   "active": true
+  },
+  "TGO": {
+   "chance": 0.059,
+   "killed": [
+    2,
+    32,
+    468
+   ],
+   "rival": 0.043,
+   "active": true
+  },
+  "THA": {
+   "chance": 0.101,
+   "killed": [
+    4,
+    86,
+    1004
+   ],
+   "rival": 0.069,
+   "active": true
+  },
+  "TJK": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    2
+   ],
+   "rival": 0.004,
+   "active": true
+  },
+  "TKM": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "TLS": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "TON": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "TTO": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "TUN": {
+   "chance": 0.005,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.002,
+   "active": false
+  },
+  "TUR": {
+   "chance": 0.025,
+   "killed": [
+    0,
+    15,
+    202
+   ],
+   "rival": 0.024,
+   "active": true
+  },
+  "TUV": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "TZA": {
+   "chance": 0.097,
+   "killed": [
+    8,
+    113,
+    903
+   ],
+   "rival": 0.218,
+   "active": true
+  },
+  "UGA": {
+   "chance": 0.032,
+   "killed": [
+    0,
+    7,
+    252
+   ],
+   "rival": 0.01,
+   "active": true
+  },
+  "UKR": {
+   "chance": 0.912,
+   "killed": [
+    2541,
+    36335,
+    103459
+   ],
+   "rival": 0.976,
+   "active": true
+  },
+  "URY": {
+   "chance": 0.003,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "USA": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "UZB": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "VCT": {
+   "chance": 0.001,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "VEN": {
+   "chance": 0.027,
+   "killed": [
+    0,
+    4,
+    164
+   ],
+   "rival": 0.007,
+   "active": true
+  },
+  "VNM": {
+   "chance": 0,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "VUT": {
+   "chance": 0.004,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "WSM": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "YEM": {
+   "chance": 0.707,
+   "killed": [
+    156,
+    1727,
+    5391
+   ],
+   "rival": 0.7,
+   "active": true
+  },
+  "ZAF": {
+   "chance": 0.012,
+   "killed": [
+    0,
+    8,
+    93
+   ],
+   "rival": 0.02,
+   "active": true
+  },
+  "ZMB": {
+   "chance": 0.002,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  },
+  "ZWE": {
+   "chance": 0.004,
+   "killed": [
+    0,
+    0,
+    0
+   ],
+   "rival": 0.001,
+   "active": false
+  }
+ }
+}
