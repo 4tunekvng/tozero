@@ -52,7 +52,7 @@ export function dispute(id, about, answer) {
   const d = sheet('dispute', answer ? 'Answer this' : 'Dispute this');
   d.innerHTML = `<form class="in"><div class="bar"><h2 style="font-size:30px">${answer ? 'What do you know?' : 'What is wrong with this?'}</h2>${X}</div>
   <p style="border-left:3px solid var(--ink);padding-left:14px;margin:20px 0 22px;overflow-wrap:anywhere">${esc(cut(about, 280))}</p>
-  ${answer ? '' : `<fieldset class="picks duo">${DOUBTS.map((t, i) => `<label><input type="radio" name="why" value="${esc(t)}"${i ? '' : ' checked'}>${t}</label>`).join('')}</fieldset>`}
+  ${answer ? '' : `<fieldset class="picks duo">${DOUBTS.map((t, i) => `<label><input type="radio" name="why" value="${esc(t)}" required>${t}</label>`).join('')}</fieldset>`}
   <label class="field" style="margin-top:20px">${answer ? 'Your answer' : 'Say why'}<textarea name="say" required minlength="10" maxlength="2000"></textarea></label>
   <label class="field" style="margin-top:16px">A page that shows it, if you have one<input name="url" type="url" placeholder="https://"></label>
   <div class="pin" style="margin:20px calc(-1*clamp(20px,3vw,34px)) calc(-1*clamp(20px,3vw,34px))"><button class="btn">Continue to GitHub</button>

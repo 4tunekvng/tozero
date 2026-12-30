@@ -141,10 +141,10 @@
     "lead": {
       "num": "2.4% better",
       "short": "food score",
-      "what": "food score than families paid after the flood",
+      "what": "food score than families paid later",
       "study": "Trial in two countries",
       "evidence": 1,
-      "but": "The gain ends once the later families are paid."
+      "but": "In Nepal the early money came after the flood's peak. The gain ends once others are paid."
     }
   },
   "flood-proof-rice-in-seed-shops": {
@@ -347,7 +347,7 @@
     "name": "A start-up grant and a coach",
     "say": "Give very poor women one bigger sum of money and a coach, so they can start to earn.",
     "how": "Women who already get monthly cash also get a one-time grant, a savings group and lessons in running a small business.",
-    "works": "Yes, in randomized trials in seven countries, taken together. Families had more secure food, but the gains were small to medium.",
+    "works": "Yes, in randomized trials in seven countries. Families had more secure food, but the gains were small to medium.",
     "cost": "About $584 for each woman over two years in Niger, counted in what a dollar buys in the US.",
     "wrong": "The new business can fail. In Honduras, many of the chickens that families were given got sick and died.",
     "who": "The ministry that already pays poor families cash",
