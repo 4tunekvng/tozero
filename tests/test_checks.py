@@ -1053,6 +1053,12 @@ def test_the_number_each_idea_leads_with_is_in_its_quote():
         said = numbers(source["quote"] + " " + lead.get("quote", ""))
         assert source["url"].startswith("https://") and len(lead["num"]) <= 13, name
         assert len(lead["what"]) <= 90 and len(lead["study"]) <= 60, name
+        assert 20 <= len(lead["but"]) <= 110, f"{name}: name the catch beside the number"
+        if against := p.get("against"):
+            kind, *at = against.split("-")
+            found = made.history[f"{made.focus}/{name}"]["challenges"] if kind == "attack" else []
+            findings = found[int(at[0]) - 1]["findings"] if found else evidence
+            assert len(findings) >= int(at[-1]), f"{name}: {against} does not exist"
         pair = [lead["pair"]["a"][1], lead["pair"]["b"][1]] if "pair" in lead else []
         shown = numbers(lead["num"].replace("in 100", "")) | set(pair)
         assert shown and all(any(abs(n - s) <= 0.5 for s in said) for n in shown), (name, shown, said)

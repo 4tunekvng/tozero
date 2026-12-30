@@ -28,10 +28,13 @@
     "of": 2,
     "lead": {
       "num": "21% better",
-      "short": "food security", "what": "food security a year after families got the kits",
+      "short": "food security",
+      "what": "food security a year after families got the kits",
       "study": "Matched comparison, not a trial, Syria",
-      "evidence": 1
-    }
+      "evidence": 1,
+      "but": "Families were matched, not chosen at random, so this is weaker than a trial."
+    },
+    "against": "attack-1-3"
   },
   "phone-money-in-crisis-zones": {
     "icon": "📱",
@@ -62,9 +65,11 @@
     "of": 1,
     "lead": {
       "num": "12 in 100",
-      "short": "fewer skipped meals", "what": "fewer children skipped meals that week",
+      "short": "fewer skipped meals",
+      "what": "fewer children skipped meals that week",
       "study": "Randomized trial, Afghanistan",
-      "evidence": 1
+      "evidence": 1,
+      "but": "That compares with families still waiting for the money, not with cash in hand."
     }
   },
   "ready-made-food-ship-deal": {
@@ -95,9 +100,11 @@
     "of": 1,
     "lead": {
       "num": "8% lower",
-      "short": "wheat price", "what": "world wheat price while the Black Sea deal ran",
+      "short": "wheat price",
+      "what": "world wheat price while the Black Sea deal ran",
       "study": "Price model, 2022 and 2023",
-      "evidence": 1
+      "evidence": 1,
+      "but": "Corn did not get clearly cheaper, and nobody showed that fewer people went hungry."
     }
   },
   "cash-before-the-flood": {
@@ -133,9 +140,11 @@
     "of": 3,
     "lead": {
       "num": "2.4% better",
-      "short": "food score", "what": "food score than families paid after the flood",
+      "short": "food score",
+      "what": "food score than families paid after the flood",
       "study": "Trial in two countries",
-      "evidence": 1
+      "evidence": 1,
+      "but": "The gain ends once the later families are paid."
     }
   },
   "flood-proof-rice-in-seed-shops": {
@@ -167,10 +176,13 @@
     "of": 1,
     "lead": {
       "num": "45% more",
-      "short": "rice after floods", "what": "rice from fields left under water for 10 days",
+      "short": "rice after floods",
+      "what": "rice from fields left under water for 10 days",
       "study": "Randomized trial, India",
-      "evidence": 2
-    }
+      "evidence": 2,
+      "but": "This measures the seed. In the shop trial, only 3 or 4 more farmers in 100 planted it."
+    },
+    "against": "attack-1-4"
   },
   "teach-farmers-to-catch-rain": {
     "icon": "🌧️",
@@ -201,11 +213,14 @@
     "of": 2,
     "lead": {
       "num": "40% lower",
-      "short": "risk of losing the crop", "what": "chance of losing the crop in the first year",
+      "short": "risk of losing the crop",
+      "what": "chance of losing the crop in the first year",
       "study": "Randomized trial, 180 villages, Niger",
       "url": "https://www.povertyactionlab.org/print/pdf/node/2279",
-      "quote": "a 40 percent lower likelihood of crop failure"
-    }
+      "quote": "a 40 percent lower likelihood of crop failure",
+      "but": "The gain in saved crops did not last past the first year."
+    },
+    "against": "attack-1-1"
   },
   "school-meals-for-the-poorest": {
     "icon": "🍲",
@@ -241,22 +256,12 @@
     },
     "of": 2,
     "lead": {
-      "num": "21% to 70%",
-      "short": "money reaching the poorest", "what": "of the school meal money reached the poorest once it was moved",
-      "study": "Government records, Ghana",
+      "num": "70% or more",
+      "short": "to poorer places",
+      "what": "of school meal money went to poorer places after Ghana moved it",
+      "study": "Center for Global Development, on Ghana",
       "evidence": 4,
-      "pair": {
-        "a": [
-          "After",
-          70
-        ],
-        "b": [
-          "Before",
-          21
-        ],
-        "unit": "% of the money"
-      },
-      "quote": "only 21 percent of resources allocated to their school feeding program was directed to their poorest citizens"
+      "but": "Moving the money is not proof of less hunger. Across all children, the meals did not change growth."
     }
   },
   "loans-for-the-hungry-season": {
@@ -293,15 +298,17 @@
     "of": 2,
     "lead": {
       "num": "5% more",
-      "short": "months with food", "what": "months with enough food",
+      "short": "months with food",
+      "what": "months with enough food",
       "study": "Randomized trial, Zambia",
-      "evidence": 1
+      "evidence": 1,
+      "but": "The company that lent the money lost some of it and stopped."
     }
   },
   "monthly-cash-for-poorest-families": {
     "icon": "💵",
     "name": "Monthly cash for families",
-    "say": "Give the poorest families with small children a little money, again and again.",
+    "say": "Give the poorest families with small children a small, regular payment.",
     "how": "The government pays each family about every month or two. The family picks what to buy. The poorest places go first.",
     "works": "In Zambia, 18 more families in every 100 escaped the worst food worries. A big review says cash may help, but is not sure.",
     "cost": "In Zambia, about $12 a month for each family. Running the program costs extra.",
@@ -311,7 +318,7 @@
     "proof": [
       "In Zambia, 18 more families in every 100 were not severely short of food.",
       "Each family in Zambia got about $12 a month.",
-      "In the Philippines, more small children in families without the cash were too short.",
+      "In the Philippines, stunting rose among neighbours' children who got no cash.",
       "A review of many studies says cash may help people have enough food. It is not certain."
     ],
     "points": {
@@ -327,10 +334,13 @@
     "of": 3,
     "lead": {
       "num": "18 in 100",
-      "short": "escaped severe hunger", "what": "more families escaped severe hunger after two years",
+      "short": "more escaped severe hunger",
+      "what": "more families escaped severe hunger after two years",
       "study": "Randomized trial, 2,515 families, Zambia",
-      "evidence": 1
-    }
+      "evidence": 1,
+      "but": "The trial ran in three districts, with families who had a child under three."
+    },
+    "against": "evidence-3"
   },
   "start-up-grant-with-coaching": {
     "icon": "🧵",
@@ -360,11 +370,14 @@
     "of": 1,
     "lead": {
       "num": "15% more",
-      "short": "spent on needs", "what": "spent on food and other needs, 18 months later",
+      "short": "spent on needs",
+      "what": "spent on food and other needs, 18 months later",
       "study": "Randomized trial, Niger",
       "url": "https://thedocs.worldbank.org/en/doc/dcf5bd730867d7d0749b61dcfa84fecf-0090012022/related/Case-Study-6-Scaling-Effective-Economic-Inclusion-Programs.pdf",
-      "quote": "18 months post-intervention, beneficiaries had increased their consumption by 15 percent"
-    }
+      "quote": "18 months post-intervention, beneficiaries had increased their consumption by 15 percent",
+      "but": "A cheaper version with no grant raised food security about as much."
+    },
+    "against": "attack-1-4"
   },
   "farm-advice-by-phone": {
     "icon": "💬",
@@ -403,9 +416,11 @@
     "of": 3,
     "lead": {
       "num": "4% bigger",
-      "short": "harvests", "what": "harvests for farmers who got advice",
+      "short": "harvests",
+      "what": "harvests for farmers who got advice",
       "study": "Several trials together",
-      "evidence": 1
+      "evidence": 1,
+      "but": "A large trial in India found 1.7%, with no clear gain in profit."
     }
   },
   "one-time-seed-and-fertilizer-coupon": {
@@ -435,9 +450,11 @@
     "of": 1,
     "lead": {
       "num": "22% more",
-      "short": "maize per field", "what": "maize per field in the season of the coupon",
+      "short": "maize per field",
+      "what": "maize per field in the season of the coupon",
       "study": "Randomized trial, Mozambique",
-      "evidence": 2
+      "evidence": 2,
+      "but": "The trial chose farmers who could pay their share. This idea is for poorer ones."
     }
   },
   "buy-food-aid-nearby": {
@@ -473,7 +490,8 @@
     "of": 5,
     "lead": {
       "num": "35 days",
-      "short": "to arrive, not 147", "what": "to reach people, against 147 days by ship from the United States",
+      "short": "to arrive, not 147",
+      "what": "to reach people, against 147 days by ship from the United States",
       "study": "Audit of 10 African countries, 2004 to 2008",
       "evidence": 1,
       "pair": {
@@ -486,15 +504,17 @@
           147
         ],
         "unit": "days"
-      }
-    }
+      },
+      "but": "The figures are from 2004 to 2008, and they show speed, not less hunger."
+    },
+    "against": "attack-2-1"
   },
   "stop-food-export-bans": {
     "icon": "🚫",
     "name": "Exempt the poorest from bans",
     "say": "If a country stops selling food to others, it would still sell to the poorest countries.",
     "how": "One big seller, such as India for rice, would write this rule before the next crisis. It would count from the first day of a ban.",
-    "works": "Nobody knows yet. One study guessed that bans raised rice prices by about 12%. It did not test this rule.",
+    "works": "Nobody knows yet. One study estimated that bans raised rice prices by about 12%. It did not test this rule.",
     "cost": "Nobody has worked out the cost.",
     "wrong": "The rice may arrive but still cost too much for poor families, or be sold on to another country.",
     "who": "The trade minister of one big food seller, such as India",
@@ -523,10 +543,13 @@
     "of": 3,
     "lead": {
       "num": "12% higher",
-      "short": "rice price after bans", "what": "rice price when big sellers stopped exporting",
+      "short": "rice price after bans",
+      "what": "rice price, by one estimate, when big sellers stopped exporting",
       "study": "Price model by the World Bank",
-      "evidence": 1
-    }
+      "evidence": 1,
+      "but": "This measures the harm that bans do. Nobody has tested the exemption."
+    },
+    "against": "attack-2-3"
   },
   "airtight-grain-bags-on-farm-vouchers": {
     "icon": "🛍️",
@@ -556,10 +579,13 @@
     "of": 1,
     "lead": {
       "num": "38% fewer",
-      "short": "severely hungry homes", "what": "homes went severely hungry in the lean season",
+      "short": "severely hungry homes",
+      "what": "homes went severely hungry in the lean season, when given free bags and training",
       "study": "Randomized trial, Tanzania",
-      "evidence": 1
-    }
+      "evidence": 1,
+      "but": "This idea gives no free bags and no training, so the gain is likely to be smaller."
+    },
+    "against": "attack-1-2"
   },
   "fortify-staple-foods": {
     "icon": "🍞",
@@ -594,10 +620,13 @@
     "of": 5,
     "lead": {
       "num": "27% less",
-      "short": "anaemia", "what": "anaemia with iron in flour, though a later review was unsure",
+      "short": "anaemia",
+      "what": "anaemia with iron added to flour",
       "study": "Review of 5 studies",
-      "evidence": 1
-    }
+      "evidence": 1,
+      "but": "A 2025 review could not tell whether anaemia goes up or down."
+    },
+    "against": "attack-2-2"
   },
   "vitamins-in-pregnancy": {
     "icon": "💊",
@@ -637,10 +666,13 @@
     "of": 4,
     "lead": {
       "num": "12% fewer",
-      "short": "babies born too small", "what": "babies born too small",
+      "short": "low birth weight",
+      "what": "babies with a low birth weight, most likely",
       "study": "Cochrane review of trials",
-      "evidence": 1
-    }
+      "evidence": 1,
+      "but": "It did not clearly save lives, and the children were not heavier later."
+    },
+    "against": "attack-2-3"
   },
   "treat-wasting-in-the-village": {
     "icon": "🩺",
@@ -678,12 +710,13 @@
     "of": 2,
     "lead": {
       "num": "93 in 100",
-      "short": "children recovered", "what": "children recovered with a health worker near home, against 76 with usual care",
+      "short": "children recovered",
+      "what": "children recovered with a village worker and simpler rules, against 76 with usual care",
       "study": "Randomized trial, Mali",
       "evidence": 1,
       "pair": {
         "a": [
-          "Near home",
+          "In the village",
           93
         ],
         "b": [
@@ -691,7 +724,8 @@
           76
         ],
         "unit": "of 100 recovered"
-      }
+      },
+      "but": "With the usual rules, village workers reached 82 in 100. An aid group also kept the food supplied."
     }
   },
   "daily-supplement-for-toddlers": {
@@ -727,9 +761,12 @@
     "of": 2,
     "lead": {
       "num": "1 life saved",
-      "short": "per 227 children", "what": "for every 227 children who get the packet for six months or more",
+      "short": "per 227 children",
+      "what": "for every 227 children who get the packet for six months or more",
       "study": "13 trials together, 34,051 children",
-      "evidence": 1
-    }
+      "evidence": 1,
+      "but": "That mixes small and medium packets. In the strictest check, the gain could be luck."
+    },
+    "against": "attack-2-3"
   }
 }
