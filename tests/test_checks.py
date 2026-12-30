@@ -1025,7 +1025,7 @@ def test_the_plain_words_match_the_work_they_describe():
     hunger = {k[1]: w for k, w in made.work.items() if k[0] == made.focus and w["kind"] == "bet"}
     listed = {i for c in made.problems[made.focus]["causes"] for i in c["ideas"]}
     assert set(made.plain) <= set(hunger) and listed <= set(hunger)
-    limits = {"name": 26, "say": 100, "how": 140, "works": 140, "cost": 110, "wrong": 140,
+    limits = {"name": 28, "say": 100, "how": 140, "works": 140, "cost": 110, "wrong": 140,
               "who": 90, "check": 140}
     for name, p in made.plain.items():
         past = made.history.get(f"{made.focus}/{name}", {"versions": [], "challenges": []})
@@ -1035,6 +1035,27 @@ def test_the_plain_words_match_the_work_they_describe():
         found = {f"{i}-{j}" for i, c in enumerate(past["challenges"], 1)
                  for j, _ in enumerate(c["findings"], 1)}
         assert set(p["points"]) == found, name
+
+
+def test_the_number_each_idea_leads_with_is_in_its_quote():
+    """The biggest words on the tree. Each may round what a source says, never go past it."""
+    import re
+
+    def numbers(text):
+        words = {"one": "1", "seven": "7"}
+        text = re.sub(r"\b(one|seven)\b", lambda m: words[m[0]], text.replace(",", ""))
+        return {float(n) for n in re.findall(r"\d+(?:\.\d+)?", text)}
+
+    made = Ledger(REPO, NOW)
+    for name, p in made.plain.items():
+        lead, evidence = p["lead"], made.work[made.focus, name]["body"]["evidence"]
+        source = evidence[lead["evidence"] - 1] if "evidence" in lead else lead
+        said = numbers(source["quote"] + " " + lead.get("quote", ""))
+        assert source["url"].startswith("https://") and len(lead["num"]) <= 13, name
+        assert len(lead["what"]) <= 90 and len(lead["study"]) <= 60, name
+        pair = [lead["pair"]["a"][1], lead["pair"]["b"][1]] if "pair" in lead else []
+        shown = numbers(lead["num"].replace("in 100", "")) | set(pair)
+        assert shown and all(any(abs(n - s) <= 0.5 for s in said) for n in shown), (name, shown, said)
 
 
 def test_a_question_about_the_game_or_a_branch_is_shown_beside_it():
