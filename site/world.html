@@ -27,7 +27,7 @@
 </style>
 <script>
 /* The detailed pages used to live at this address. */
-if(/^#(play|trust|rules|ahead|trials|forecasts)\b/.test(location.hash))location.replace('numbers.html'+location.hash);
+const old=()=>{if(/^#(play|trust|rules|ahead|trials|forecasts)\b/.test(location.hash))location.replace('numbers.html'+location.hash)};old();addEventListener('hashchange',old);
 </script>
 </head>
 <body>
