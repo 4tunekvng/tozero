@@ -2,15 +2,15 @@
 // A node is {id, kind, icon, name, state, kids}. This file knows nothing about hunger.
 import { still, hue } from './app.js';
 
-const SIZE = { root: 0, cause: 26, idea: 20, part: 4.6, leaf: 2.1, bud: 9 };
-const INK = '#17202e', BARK = '#6b4a36', PUFF = { stands: '#bfe6c6', changed: '#fbe6a2', fresh: '#fbe6a2', disputed: '#f6d9b0', broke: '#e6d5cd', none: '#d5ecd9' };
-export const TONE = { stands: '#17914f', changed: '#d99400', fresh: '#d99400', disputed: '#d2691e', broke: '#c43d2b', none: '#7d9a86', proof: '#2f6fd0', worry: '#3c4657', small: '#8a94a3' };
+const SIZE = { root: 0, cause: 13, idea: 15, part: 1.5, leaf: 3.1, bud: 6 };
+const INK = '#15181d', BARK = '#3f342c', FONT = '"Hanken Grotesk",sans-serif', TINT = { stands: '47,122,80', broke: '168,62,42', disputed: '185,95,30' };
+export const TONE = { stands: '#1f7a4d', changed: '#a87413', fresh: '#a87413', disputed: '#b35c1e', broke: '#a83e2a', none: '#6d7a70', proof: '#2f7a50', worry: '#b98a2e', small: '#93a886' };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = t => 1 - (1 - t) ** 3;
 
 /* Each node gets a circle of its own with its children on a ring inside it, open towards where it hangs.
    Every level looks the same, so whatever you fly to, you see one thing in the middle and what belongs to it around it. */
 function measure(n) {
-  n.size = n.kind === 'leaf' && n.up?.kind === 'cause' ? 8 : n.kind === 'bud' ? 12 : SIZE[n.kind]; n.kids.forEach(measure);
+  n.size = n.kind === 'leaf' && n.up?.kind === 'cause' ? 6 : n.kind === 'bud' ? 7 : SIZE[n.kind]; n.kids.forEach(measure);
   if (!n.kids.length) { n.ring = 0; n.r = n.size + 1.6; return; }
   /* A crowded branch fills rings from the inside out, so a thousand ideas are still a crown and not a wheel. */
   if (n.kind === 'cause' && n.kids.length > 14 || n.kind === 'root') {
@@ -27,7 +27,7 @@ function measure(n) {
   for (const k of n.kids) { const w = 2 * Math.asin(Math.min(1, (k.r + gap) / rows / hi)) + spare; k.turn = a + w / 2; a += w; }
   n.kids.forEach((k, i) => k.far = i % rows * step);
 }
-function settle(n, x, y, dir) { n.x = x; n.y = y; n.dir = dir; for (const k of n.kids) settle(k, x + Math.cos(dir + k.turn) * (n.ring + (k.far || 0)), y + Math.sin(dir + k.turn) * (n.ring + (k.far || 0)), dir + k.turn); }
+function settle(n, x, y, dir) { let h = 7; for (const c of n.id) h = (h * 31 + c.charCodeAt(0)) % 997; n.lean = (h % 100 / 100 - .5) * 1.1; n.tint = (h % 37 / 37 - .5) * .34; n.x = x; n.y = y; n.dir = dir; for (const k of n.kids) settle(k, x + Math.cos(dir + k.turn) * (n.ring + (k.far || 0)), y + Math.sin(dir + k.turn) * (n.ring + (k.far || 0)), dir + k.turn); }
 /* The branches share the space above the trunk, wide on a wide screen and tall on a tall one. */
 export function layout(root, aspect) {
   root.kids.forEach(measure); root.size = 0; const k = root.kids, n = k.length; if (!n) { root.x = root.y = 0; root.r = 60; root.box = [-70, -70, 70, 20]; return; }
@@ -101,46 +101,50 @@ export class Tree {
   /* While the tree is growing, a node is as big as the time since it was added. */
   grown(n) { return this.time === Infinity ? 1 : n.born == null ? 1 : clamp((this.time - n.born) / 1.6 + .02, 0, 1) * (this.time >= n.born); }
   stateOf(n) { return this.time === Infinity ? n.state : n.states?.findLast(s => s[0] <= this.time)?.[1] ?? (n.states ? 'fresh' : n.state); }
-  /* On a small picture an idea is drawn bigger than its place in the plan, so its face and icon can still be seen. */
-  rad(n) { const r = n.size * this.cam.k; return n.kind === 'idea' ? Math.max(r, Math.min(18, n.r * this.cam.k * .44)) : n.kind === 'cause' ? Math.max(r, Math.min(15, n.r * this.cam.k * .2)) : r; }
+  /* From afar an idea is a dot. As you come closer it opens to its full size. */
+  rad(n) { const r = n.size * this.cam.k, R = n.r * this.cam.k; if (n.kind !== 'idea') return n.kind === 'part' ? Math.min(r, 9) : n.kind === 'cause' ? Math.min(r, 12) : r; const dot = Math.max(4.5, Math.min(r, n.rank ? 12 : 7)); return dot + (Math.max(r, dot) - dot) * clamp((R - 70) / 80, 0, 1); }
   /* Questions and leaves fade in as you come closer, so the whole tree stays calm. */
-  near(n) { const i = n.kind === 'part' ? n.up : n.kind === 'leaf' && n.up.kind === 'part' ? n.up.up : null; return i ? clamp((i.r * this.cam.k - 45) / 70, .22, 1) : n.kind === 'bud' || n.kind === 'leaf' ? clamp((n.up.r * this.cam.k - 130) / 80, n.kind === 'bud' && n.up === this.root ? 1 : .22, 1) : 1; }
+  near(n) { const i = n.kind === 'part' ? n.up : n.kind === 'leaf' && n.up.kind === 'part' ? n.up.up : null; return i ? 1 : n.kind === 'bud' || n.kind === 'leaf' ? clamp((n.up.r * this.cam.k - 130) / 80, n.kind === 'bud' ? n.up === this.root ? 1 : 0 : .85, 1) : 1; }
   draw() { if (!this.wait) { this.wait = true; requestAnimationFrame(() => { this.wait = false; this.paint(); }); } }
   paint() {
     const { g, W, H, d, cam, root } = this; if (!root || !W) return; const k = cam.k; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
     const X = x => (x - cam.x) * k + W / 2, Y = y => (y - cam.y) * k + H / 2, seen = n => { const x = X(n.x), y = Y(n.y), r = n.r * k + 40; return x > -r && x < W + r && y > -r && y < H + r; };
-    // the ground
-    const fat = root.girth || .4, gy = Y(6); g.fillStyle = '#d6e8c4'; g.beginPath(); g.ellipse(X(0), gy + 260 * k * Math.max(1, fat), 2200 * k * Math.max(1, fat), 262 * k * Math.max(1, fat), 0, 0, 7); g.fill(); if (gy < H) { g.beginPath(); g.rect(0, gy + 60 * k, W, H); g.fill(); }
-    const disc = (n, r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(X(n.x), Y(n.y), Math.max(0, r * k), 0, 7); g.fill(); };
+    // the ground is one line that fades out
+    const fat = root.girth || .4, gy = Y(7), far = Math.max(W * .42, 420 * k * Math.max(1, fat)), line = g.createLinearGradient(X(0) - far, 0, X(0) + far, 0); line.addColorStop(0, 'rgba(63,52,44,0)'); line.addColorStop(.5, 'rgba(63,52,44,.5)'); line.addColorStop(1, 'rgba(63,52,44,0)'); g.strokeStyle = line; g.lineWidth = 1.2; g.beginPath(); g.moveTo(X(0) - far, gy); g.lineTo(X(0) + far, gy); g.stroke();
+    const disc = (n, r, rgb, a) => { const x = X(n.x), y = Y(n.y), R = Math.max(1, r * k), f = g.createRadialGradient(x, y, R * .1, x, y, R); f.addColorStop(0, `rgba(${rgb},${a})`); f.addColorStop(.7, `rgba(${rgb},${a * .55})`); f.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = f; g.beginPath(); g.arc(X(n.x), Y(n.y), Math.max(0, r * k), 0, 7); g.fill(); };
     const limb = (a, b, w0, w1, x0 = a.x, y0 = a.y, cx, cy) => { const t = ease(Math.min(1, this.grown(b) * 1.8)); if (!t) return; const qx = X(cx ?? (x0 + b.x) / 2), qy = Y(cy ?? (y0 + b.y) / 2), ax = X(x0), ay = Y(y0), bx = X(b.x), by = Y(b.y); if (w0 * k < 5) { g.lineWidth = Math.max(.7, (w0 + w1) / 2 * k); g.strokeStyle = BARK; g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(ax + (qx - ax) * t, ay + (qy - ay) * t, ax + (bx - ax) * t, ay + (by - ay) * t); g.stroke(); return; }
       const L = [], R = [], N = 18; for (let i = 0; i <= N; i++) { const u = i / N * t, v = 1 - u, px = v * v * ax + 2 * v * u * qx + u * u * bx, py = v * v * ay + 2 * v * u * qy + u * u * by; let tx = 2 * v * (qx - ax) + 2 * u * (bx - qx), ty = 2 * v * (qy - ay) + 2 * u * (by - qy); const l = Math.hypot(tx, ty) || 1, w = (w0 + (w1 - w0) * u) * k / 2; tx /= l; ty /= l; L.push([px - ty * w, py + tx * w]); R.push([px + ty * w, py - tx * w]); } g.fillStyle = BARK; g.beginPath(); [...L, ...R.reverse()].forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.fill(); };
     const inside = [];
     const bloom = n => ease(clamp((this.grown(n) - .45) / .55, 0, 1));
-    for (const c of root.kids) { const t = bloom(c); if (!t) continue; if (seen(c)) disc(c, c.r * t, c.kind === 'cause' ? '#e4f4e4' : c.kind === 'bud' ? '#eef3ea' : PUFF[this.stateOf(c)] || PUFF.none); }
+    for (const c of root.kids) { const t = bloom(c); if (!t) continue; if (seen(c)) disc(c, c.r * 1.12 * t, TINT[this.stateOf(c)] || TINT.stands, c.kind === 'bud' ? 0 : .13 * clamp(1.5 - c.r * k / 700, .3, 1)); }
     // trunk and branches
     const many = root.kids.length; g.fillStyle = BARK; g.beginPath(); g.moveTo(X(-17 * fat), Y(9)); g.quadraticCurveTo(X(-8 * fat), Y(0), X(-7.5 * fat), Y(root.fork ?? -40)); g.lineTo(X(7.5 * fat), Y(root.fork ?? -40)); g.quadraticCurveTo(X(8 * fat), Y(0), X(17 * fat), Y(9)); g.fill();
     for (const c of root.kids) limb(root, c, clamp(20 - many, 7, 15) * fat, 5 * fat, 0, root.fork + 3, c.x * .18, (root.fork + c.y) * .56);
-    for (const c of root.kids) for (const n of [c, ...c.kids]) { if (n.kind !== 'idea' || !seen(n)) continue; const t = bloom(n); if (t) disc(n, n.r * t, PUFF[this.stateOf(n)]); }
-    for (const n of this.all) { if (n === root || n.up === root && n.kind === 'cause' ? !seen(n) : !seen(n.up || n)) continue; if (n === root || !this.grown(n) || (n.kind === 'part' ? n : n.kind === 'leaf' && n.up.kind === 'part' ? n.up : root).r * k < 1.5 && (n.kind === 'part' || n.kind === 'leaf')) continue; g.globalAlpha = this.near(n); if (n.up !== root) limb(n.up, n, { cause: 4.4, idea: 1.3, part: .5 }[n.up.kind] || 1, { cause: 2.2, idea: .8, part: .3 }[n.up.kind] || .6); inside.push(n); } g.globalAlpha = 1;
+    for (const c of root.kids) for (const n of [c, ...c.kids]) { if (n.kind !== 'idea' || !seen(n)) continue; const t = bloom(n); if (t) disc(n, n.r * 1.15 * t, TINT[this.stateOf(n)] || TINT.stands, .15 * clamp(1.5 - n.r * k / 400, .35, 1)); }
+    for (const n of this.all) { if (n === root || n.up === root && n.kind === 'cause' ? !seen(n) : !seen(n.up || n)) continue; if (n === root || !this.grown(n) || (n.kind === 'part' ? n : n.kind === 'leaf' && n.up.kind === 'part' ? n.up : root).r * k < 1.5 && (n.kind === 'part' || n.kind === 'leaf')) continue; g.globalAlpha = this.near(n); if (n.up !== root) limb(n.up, n, { cause: 3.6, idea: 1.1, part: .42 }[n.up.kind] || 1, { cause: 1.5, idea: .55, part: .2 }[n.up.kind] || .5); inside.push(n); } g.globalAlpha = 1;
     // the nodes
     for (const n of inside.reverse()) {
       const t = bloom(n), r = this.rad(n) * t, x = X(n.x), y = Y(n.y); if (r < .6 || x < -r || x > W + r || y < -r || y > H + r) continue; g.globalAlpha = this.near(n); const state = n.kind === 'idea' || n.kind === 'leaf' ? this.stateOf(n) : 'none', hot = n === this.focus || n === this.over;
-      if (n.kind === 'leaf' && r < 15) { g.save(); g.translate(x, y); g.rotate(n.dir + .6); g.fillStyle = TONE[state] || TONE.none; g.beginPath(); g.ellipse(0, 0, r * 1.25, r * .72, 0, 0, 7); g.fill(); g.restore(); if (hot) { g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, r * 1.5 + 2, 0, 7); g.stroke(); } continue; }
-      g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
-      g.lineWidth = hot ? Math.max(3, r * .14) : Math.max(n.kind === 'part' ? .8 : 1.5, r * .1); g.strokeStyle = hot ? INK : n.kind === 'bud' ? '#5f7568' : TONE[n.kind === 'cause' ? 'none' : state] || TONE.none; if (n.kind === 'cause' && !hot) g.strokeStyle = BARK; g.setLineDash(n.kind === 'bud' ? [r * .35, r * .28] : []); g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.setLineDash([]);
-      if (n.kind === 'leaf') { const m = r * .42; g.strokeStyle = TONE[state] || TONE.none; g.lineWidth = Math.max(2, r * .17); g.lineCap = 'round'; g.beginPath(); if (state === 'proof') { g.moveTo(x - m, y + m * .1); g.lineTo(x - m * .25, y + m * .8); g.lineTo(x + m, y - m * .7); } else if (state === 'broke') { g.moveTo(x - m, y - m); g.lineTo(x + m, y + m); g.moveTo(x + m, y - m); g.lineTo(x - m, y + m); } else if (state === 'small' || state === 'none') { g.moveTo(x - m, y); g.lineTo(x + m, y); } else { g.moveTo(x, y - m * 1.2); g.lineTo(x, y + m * .3); g.moveTo(x, y + m * 1.15); g.lineTo(x, y + m * 1.16); } g.stroke(); g.lineCap = 'butt'; }
-      if (r > 5.5 && n.icon) { g.font = `${r * (n.kind === 'bud' ? 1.3 : 1.05)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#4c6356'; g.fillText(n.icon, x, y + r * .06); }
+      if (n.kind === 'leaf') { leaf(g, x, y, r * 1.55, n.dir + n.lean, TONE[state] || TONE.none, n.tint, hot); continue; }
+      if (n.kind === 'cause' || n.kind === 'part') { g.fillStyle = BARK; g.beginPath(); g.arc(x, y, Math.max(1.1, r), 0, 7); g.fill(); if (hot) { g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.stroke(); } continue; }
+      if (n.kind === 'bud') { g.strokeStyle = hot ? INK : '#6d7a70'; g.lineWidth = hot ? 2 : 1.4; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); const m = r * .4; g.beginPath(); g.moveTo(x - m, y); g.lineTo(x + m, y); g.moveTo(x, y - m); g.lineTo(x, y + m); g.stroke(); continue; }
+      /* An idea is a plain dot from afar. Close up it opens and shows the one number that speaks for it. */
+      const open = clamp((r - 40) / 12, 0, 1), tone = TONE[state] || TONE.none; g.fillStyle = tone; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+      if (open) { g.globalAlpha *= open; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r - Math.max(2.5, r * .045), 0, 7); g.fill(); const [a, b] = n.big || [n.name, '']; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = INK; const fit = (t, w, top, bold) => { g.font = `${bold} ${top}px ${FONT}`; const m = g.measureText(t).width; const px = Math.min(top, top * w / m); g.font = `${bold} ${px}px ${FONT}`; return px; }; fit(a, r * 1.5, r * .44, 800); g.fillText(a, x, y - (b ? r * .06 : 0)); if (b) { g.fillStyle = '#565d6b'; fit(b, r * 1.5, r * .2, 600); g.fillText(b, x, y + r * .32); } }
+      else if (n.rank && r > 7) { g.fillStyle = '#fff'; g.font = `800 ${r * 1.15}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n.rank, x, y + r * .06); }
+      if (hot) { g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r + 4, 0, 7); g.stroke(); }
     }
     g.globalAlpha = 1; this.people(X, Y); this.label();
   }
-  /* The agents: round, with eyes. Closed eyes: finished. Open eyes: working now. */
+  /* The agents. At work: a pointer with a name. Finished: a small seal with initials, seen up close. */
   people(X, Y) {
-    const { g } = this, k = this.cam.k, byNode = new Map(); for (const f of this.folk) { const n = this.byId.get(f.on); if (!n || !this.grown(n)) continue; f.at = null; const list = byNode.get(n) || byNode.set(n, []).get(n); list.push(f); }
+    const { g } = this, byNode = new Map(); for (const f of this.folk) { const n = this.byId.get(f.on); f.at = null; if (!n || !this.grown(n)) continue; const list = byNode.get(n) || byNode.set(n, []).get(n); list.push(f); }
     const now = performance.now(); let moving = false; this.shout = [];
     for (const [n, list] of byNode) list.slice(0, 6).forEach((f, i) => {
-      const s = f.big ? (this.W > 700 ? 15 : 10) : clamp(this.rad(n) * .32, 0, 15); if (s < 2.4) return; const a = -Math.PI * .5 + (i - (Math.min(6, list.length) - 1) / 2) * .62, rr = this.rad(n) + s * .55, x = X(n.x) + Math.cos(a) * rr, bob = f.awake && !still ? Math.sin(now / 260 + i) * s * .16 : 0, y = Y(n.y) + Math.sin(a) * rr + bob; moving ||= f.awake && !still; f.at = [x, y, s]; if (x < -30 || y < -30 || x > this.W + 30 || y > this.H + 30) return;
-      face(g, x, y, s, hue(f.who), f.awake);
-      if (f.awake && f.says && s > 6) { const text = f.says; g.font = '650 14px "Hanken Grotesk",sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; const w = g.measureText(text).width + 20, bx = x + s + 5 + w > this.view()[2] ? x - s - 5 - w : x + s + 5; this.shout.push([bx, y - 15, bx + w, y + 15, null]); g.fillStyle = hue(f.who); g.beginPath(); g.roundRect(bx, y - 15, w, 30, 15); g.fill(); g.fillStyle = '#fff'; g.fillText(text, bx + 10, y + 1); }
+      const r = this.rad(n), nx = X(n.x), ny = Y(n.y); if (nx < -200 || ny < -200 || nx > this.W + 200 || ny > this.H + 200) return;
+      if (!f.awake) { const s = n.kind === 'idea' ? clamp(r * .19, 0, 19) : 0; if (s < 8) return; const a = -Math.PI / 2 + (i - (Math.min(6, list.length) - 1) / 2) * .46, x = nx + Math.cos(a) * r, y = ny + Math.sin(a) * r; f.at = [x, y, s]; seal(g, x, y, s, hue(f.who), f.mark || ''); return; }
+      const drift = still ? 0 : now / 700 + i * 2, x = nx + r * .5 + 5 + Math.cos(drift) * 3 + i * 14, y = ny + r * .4 + 4 + Math.sin(drift * 1.3) * 3 + i * 10; moving ||= !still; f.at = [x + 8, y + 9, 12]; pointer(g, x, y, hue(f.who));
+      if (f.says) { g.font = `650 14px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle'; const w = g.measureText(f.says).width + 18, bx = x + 16 + w > this.view()[2] ? x - w - 4 : x + 16, by = y + 26; this.shout.push([bx, by - 14, bx + w, by + 14, null]); g.fillStyle = hue(f.who); g.beginPath(); g.roundRect(bx, by - 14, w, 28, 7); g.fill(); g.fillStyle = '#fff'; g.fillText(f.says, bx + 9, by + 1); }
     });
     clearTimeout(this.nod); if (moving) this.nod = setTimeout(() => this.draw(), 33);
   }
@@ -152,7 +156,7 @@ export class Tree {
       if (n === this.root || this.grown(n) < .9) continue; const r = this.rad(n), [x, y] = this.at(n); if (this.near(n) < .5 || x < -60 || x > this.W + 60 || y < -40 || y > this.H + 20) continue;
       if (r > 3.5) solid.push([x - r * .85, y - r * .85, x + r * .85, y + r * .85, n]);
       if (n.kind === 'leaf' && n !== F && n !== this.over && !(n.up.kind === 'cause' && n.up === F && this.W > 700) || n.kind === 'bud' && !near.has(n) && F !== n.up) continue;
-      if ((n.kind === 'idea' ? n.size * k : r) < { cause: 2, idea: 7, part: 11, leaf: 5, bud: 9 }[n.kind]) continue;
+      if ((n.kind === 'idea' ? n.r * k * .1 : r) < { cause: 2, idea: 3, part: 3.5, leaf: 9, bud: 9 }[n.kind]) continue;
       order.push([n === this.over && n.kind === 'leaf' ? 20 : n === F ? -2 : n.kind === 'cause' ? 0 : (near.has(n) ? 1 : 10) + { idea: 2, part: 3, leaf: 5, bud: 4 }[n.kind], n, x, y, r]);
     }
     for (const f of this.folk) if (f.at) { const [x, y, s] = f.at; solid.push([x - s, y - s, x + s, y + s, null]); }
@@ -160,6 +164,8 @@ export class Tree {
     const hit = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
     for (const [, n, x, y, r] of order) {
       let t = this.tags.get(n); if (!t) { t = document.createElement('div'); t.className = 'name ' + n.kind; t.textContent = n.name; this.names.append(t); this.tags.set(n, t); t.w = 0; }
+      /* The result joins the name for the strongest ideas, and for the rest once you are close enough to read it. */
+      const full = !!n.big && r < 40 && (!!n.rank && this.W > 700 || n.r * k > 74); if (full !== !!t.full) { t.full = full; t.w = 0; t.style.width = ''; t.textContent = n.name; if (full) { const b = document.createElement('b'), i = document.createElement('i'); b.textContent = n.big[0]; i.textContent = n.big[1]; t.append(b, i); } }
       if (!t.w) { t.hidden = false; const q = document.createRange(); q.selectNodeContents(t); const pad = 2 * parseFloat(getComputedStyle(t).paddingLeft); t.style.width = Math.ceil(q.getBoundingClientRect().width + pad + 1) + 'px'; t.w = t.offsetWidth; t.h = t.offsetHeight; }
       const w = t.w, h = t.h, must = n === F || n === this.over && n.kind === 'leaf' || n.kind === 'cause' && F === this.root, far = n.kind === 'cause' ? 22 : 4; let best = null, cost = Infinity;
       for (const gap of n.kind === 'cause' && this.W < 700 ? [2] : [3, 12, 26, 44]) { for (const [dx, dy] of [...n.kind === 'cause' && this.W < 360 ? [[0, 0]] : [], [0, 1], [0, -1], [1, 0], [-1, 0], [.8, .8], [-.8, .8], [.8, -.8], [-.8, -.8]]) {
@@ -173,7 +179,13 @@ export class Tree {
   }
   clear() { this.names.textContent = ''; this.tags.clear(); }
 }
-export function face(g, x, y, s, colour, awake) {
-  g.fillStyle = colour; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); g.lineWidth = Math.max(1, s * .14); g.strokeStyle = '#fff'; g.stroke(); if (s < 4) return;
-  for (const e of [-.36, .36]) if (awake) { g.fillStyle = '#fff'; g.beginPath(); g.arc(x + e * s, y - s * .08, s * .25, 0, 7); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(x + e * s + s * .05, y - s * .04, s * .13, 0, 7); g.fill(); } else { g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, s * .13); g.beginPath(); g.arc(x + e * s, y - s * .08, s * .2, .25, Math.PI - .25); g.stroke(); }
+/* A real leaf: a pointed blade and a midrib, a little lighter or darker than its neighbours. */
+function leaf(g, x, y, r, dir, tone, tint, hot) {
+  if (r < 3) { g.fillStyle = tone; const c = Math.cos(dir) * r, d = Math.sin(dir) * r; g.beginPath(); g.moveTo(x - c, y - d); g.lineTo(x - d * .5, y + c * .5); g.lineTo(x + c, y + d); g.lineTo(x + d * .5, y - c * .5); g.fill(); return; }
+  g.save(); g.translate(x, y); g.rotate(dir); g.fillStyle = tone; g.beginPath(); g.moveTo(-r, 0); g.bezierCurveTo(-r * .45, -r * .72, r * .45, -r * .62, r * 1.1, 0); g.bezierCurveTo(r * .45, r * .62, -r * .45, r * .72, -r, 0); g.fill(); g.fillStyle = tint > 0 ? `rgba(255,255,255,${tint})` : `rgba(20,30,20,${-tint})`; g.fill();
+  if (r > 7) { g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = Math.max(.7, r * .05); g.beginPath(); g.moveTo(-r, 0); g.lineTo(r * .85, 0); if (r > 16) for (const u of [-.45, -.1, .25]) for (const v of [-1, 1]) { g.moveTo(u * r, 0); g.lineTo((u + .26) * r, v * r * .3); } g.stroke(); }
+  if (hot) { g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(-r - 3, 0); g.bezierCurveTo(-r * .45, -r * .72 - 4, r * .45, -r * .62 - 4, r * 1.1 + 4, 0); g.bezierCurveTo(r * .45, r * .62 + 4, -r * .45, r * .72 + 4, -r - 3, 0); g.stroke(); }
+  g.restore();
 }
+function seal(g, x, y, s, colour, mark) { g.fillStyle = colour; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); g.lineWidth = Math.max(1.5, s * .13); g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.font = `700 ${s * .82}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(mark, x, y + s * .05); }
+function pointer(g, x, y, colour) { g.fillStyle = colour; g.strokeStyle = '#fff'; g.lineWidth = 1.8; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 17, y + 9); g.lineTo(x + 9.5, y + 11); g.lineTo(x + 5.5, y + 18.5); g.closePath(); g.fill(); g.stroke(); }

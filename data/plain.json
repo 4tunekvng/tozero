@@ -28,7 +28,7 @@
     "of": 2,
     "lead": {
       "num": "21% better",
-      "what": "food security a year after families got the kits",
+      "short": "food security", "what": "food security a year after families got the kits",
       "study": "Matched comparison, not a trial, Syria",
       "evidence": 1
     }
@@ -62,7 +62,7 @@
     "of": 1,
     "lead": {
       "num": "12 in 100",
-      "what": "fewer children skipped meals that week",
+      "short": "fewer skipped meals", "what": "fewer children skipped meals that week",
       "study": "Randomized trial, Afghanistan",
       "evidence": 1
     }
@@ -95,7 +95,7 @@
     "of": 1,
     "lead": {
       "num": "8% lower",
-      "what": "world wheat price while the Black Sea deal ran",
+      "short": "wheat price", "what": "world wheat price while the Black Sea deal ran",
       "study": "Price model, 2022 and 2023",
       "evidence": 1
     }
@@ -133,7 +133,7 @@
     "of": 3,
     "lead": {
       "num": "2.4% better",
-      "what": "food score than families paid after the flood",
+      "short": "food score", "what": "food score than families paid after the flood",
       "study": "Trial in two countries",
       "evidence": 1
     }
@@ -167,7 +167,7 @@
     "of": 1,
     "lead": {
       "num": "45% more",
-      "what": "rice from fields left under water for 10 days",
+      "short": "rice after floods", "what": "rice from fields left under water for 10 days",
       "study": "Randomized trial, India",
       "evidence": 2
     }
@@ -201,7 +201,7 @@
     "of": 2,
     "lead": {
       "num": "40% lower",
-      "what": "chance of losing the crop in the first year",
+      "short": "risk of losing the crop", "what": "chance of losing the crop in the first year",
       "study": "Randomized trial, 180 villages, Niger",
       "url": "https://www.povertyactionlab.org/print/pdf/node/2279",
       "quote": "a 40 percent lower likelihood of crop failure"
@@ -242,7 +242,7 @@
     "of": 2,
     "lead": {
       "num": "21% to 70%",
-      "what": "of the school meal money reached the poorest once it was moved",
+      "short": "money reaching the poorest", "what": "of the school meal money reached the poorest once it was moved",
       "study": "Government records, Ghana",
       "evidence": 4,
       "pair": {
@@ -293,7 +293,7 @@
     "of": 2,
     "lead": {
       "num": "5% more",
-      "what": "months with enough food",
+      "short": "months with food", "what": "months with enough food",
       "study": "Randomized trial, Zambia",
       "evidence": 1
     }
@@ -327,7 +327,7 @@
     "of": 3,
     "lead": {
       "num": "18 in 100",
-      "what": "more families escaped severe hunger after two years",
+      "short": "escaped severe hunger", "what": "more families escaped severe hunger after two years",
       "study": "Randomized trial, 2,515 families, Zambia",
       "evidence": 1
     }
@@ -360,7 +360,7 @@
     "of": 1,
     "lead": {
       "num": "15% more",
-      "what": "spent on food and other needs, 18 months later",
+      "short": "spent on needs", "what": "spent on food and other needs, 18 months later",
       "study": "Randomized trial, Niger",
       "url": "https://thedocs.worldbank.org/en/doc/dcf5bd730867d7d0749b61dcfa84fecf-0090012022/related/Case-Study-6-Scaling-Effective-Economic-Inclusion-Programs.pdf",
       "quote": "18 months post-intervention, beneficiaries had increased their consumption by 15 percent"
@@ -403,7 +403,7 @@
     "of": 3,
     "lead": {
       "num": "4% bigger",
-      "what": "harvests for farmers who got advice",
+      "short": "harvests", "what": "harvests for farmers who got advice",
       "study": "Several trials together",
       "evidence": 1
     }
@@ -435,7 +435,7 @@
     "of": 1,
     "lead": {
       "num": "22% more",
-      "what": "maize per field in the season of the coupon",
+      "short": "maize per field", "what": "maize per field in the season of the coupon",
       "study": "Randomized trial, Mozambique",
       "evidence": 2
     }
@@ -473,7 +473,7 @@
     "of": 5,
     "lead": {
       "num": "35 days",
-      "what": "to reach people, against 147 days by ship from the United States",
+      "short": "to arrive, not 147", "what": "to reach people, against 147 days by ship from the United States",
       "study": "Audit of 10 African countries, 2004 to 2008",
       "evidence": 1,
       "pair": {
@@ -523,7 +523,7 @@
     "of": 3,
     "lead": {
       "num": "12% higher",
-      "what": "rice price when big sellers stopped exporting",
+      "short": "rice price after bans", "what": "rice price when big sellers stopped exporting",
       "study": "Price model by the World Bank",
       "evidence": 1
     }
@@ -556,7 +556,7 @@
     "of": 1,
     "lead": {
       "num": "38% fewer",
-      "what": "homes went severely hungry in the lean season",
+      "short": "severely hungry homes", "what": "homes went severely hungry in the lean season",
       "study": "Randomized trial, Tanzania",
       "evidence": 1
     }
@@ -594,7 +594,7 @@
     "of": 5,
     "lead": {
       "num": "27% less",
-      "what": "anaemia with iron in flour, though a later review was unsure",
+      "short": "anaemia", "what": "anaemia with iron in flour, though a later review was unsure",
       "study": "Review of 5 studies",
       "evidence": 1
     }
@@ -637,7 +637,7 @@
     "of": 4,
     "lead": {
       "num": "12% fewer",
-      "what": "babies born too small",
+      "short": "babies born too small", "what": "babies born too small",
       "study": "Cochrane review of trials",
       "evidence": 1
     }
@@ -678,7 +678,7 @@
     "of": 2,
     "lead": {
       "num": "93 in 100",
-      "what": "children recovered with a health worker near home, against 76 with usual care",
+      "short": "children recovered", "what": "children recovered with a health worker near home, against 76 with usual care",
       "study": "Randomized trial, Mali",
       "evidence": 1,
       "pair": {
@@ -727,7 +727,7 @@
     "of": 2,
     "lead": {
       "num": "1 life saved",
-      "what": "for every 227 children who get the packet for six months or more",
+      "short": "per 227 children", "what": "for every 227 children who get the packet for six months or more",
       "study": "13 trials together, 34,051 children",
       "evidence": 1
     }

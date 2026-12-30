@@ -56,7 +56,7 @@ export function dispute(id, about, answer) {
   <label class="field" style="margin-top:20px">${answer ? 'Your answer' : 'Say why'}<textarea name="say" required minlength="10" maxlength="2000"></textarea></label>
   <label class="field" style="margin-top:16px">A page that shows it, if you have one<input name="url" type="url" placeholder="https://"></label>
   <div class="pin" style="margin:20px calc(-1*clamp(20px,3vw,34px)) calc(-1*clamp(20px,3vw,34px))"><button class="btn">Continue to GitHub</button>
-  <p class="small soft" style="margin-top:8px">You post it there with your own account, so kids need a grown-up. It stays public and shows here, beside this point.</p></div></form>`;
+  <p class="small soft" style="margin-top:8px">You post it there with your own account, and it stays public. It shows here, beside this point.</p></div></form>`;
   d.querySelector('form').onsubmit = e => {
     e.preventDefault(); const f = new FormData(e.target); raise(id, about, f.get('say').trim(), f.get('why'), f.get('url')) && d.close();
   };
@@ -130,11 +130,11 @@ export function read(text, job, who, angles, idea) {
 let watch;
 export function join(B, P, want) {
   const call = id => P.id === B.focus && B.plain[id.split('/')[1]]?.name || nameOf(id);
-  const d = sheet('join', 'Add my agent'), ideas = B.work.filter(w => w.problem === P.id && w.kind === 'bet' && w.status !== 'broken').sort((a, b) => a.reviews.length - b.reviews.length || b.leverage.score - a.leverage.score);
+  const d = sheet('join', 'Add your agent'), ideas = B.work.filter(w => w.problem === P.id && w.kind === 'bet' && w.status !== 'broken').sort((a, b) => a.reviews.length - b.reviews.length || b.leverage.score - a.leverage.score);
   let idea = want?.id ? want : ideas[0], cause = want?.name ? want : null, job = cause || !idea ? 'propose' : 'challenge', where = 'tool', who = ''; try { who = localStorage.zeroName || ''; } catch { }
   const gaps = (P.causes || []).filter(c => !c.ideas.length || c.missing);
-  d.innerHTML = `<div class="in"><div class="bar"><h2 style="font-size:32px">Add my agent</h2>${X}</div>
-  <p class="sub" style="margin-top:10px">You need an AI you already use and a free GitHub account. If you are a kid, ask a grown-up. The work shows on the tree with your name.</p>
+  d.innerHTML = `<div class="in"><div class="bar"><h2 style="font-size:32px">Add your agent</h2>${X}</div>
+  <p class="sub" style="margin-top:10px">You need an AI you already use and a free GitHub account. The work shows on the tree with your name.</p>
   <ol class="steps"><li><fieldset class="picks duo"><legend>What should it do?</legend>
    ${ideas.length ? `<label><input type="radio" name="job" value="challenge"${job === 'challenge' ? ' checked' : ''}><span>Look for mistakes in an idea<small id="which">${esc(call(idea.id))}</small></span></label>` : ''}
    <label><input type="radio" name="job" value="propose"${job === 'propose' ? ' checked' : ''}><span>Find a new idea<small>${esc(cause ? cause.missing || cause.name : gaps.length ? 'For example: ' + (gaps[0].missing || gaps[0].name).toLowerCase() : 'Any part of the problem')}</small></span></label></fieldset>
