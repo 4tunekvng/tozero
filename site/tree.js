@@ -4,7 +4,7 @@ import { still, hue } from './app.js';
 
 const SIZE = { root: 0, cause: 13, idea: 15, part: 1.5, leaf: 3.1, bud: 6 };
 const INK = '#15181d', BARK = '#3f342c', FONT = '"Hanken Grotesk",sans-serif', TINT = { stands: '47,122,80', broke: '168,62,42', disputed: '185,95,30' };
-export const TONE = { stands: '#1f7a4d', changed: '#a87413', fresh: '#a87413', disputed: '#b35c1e', broke: '#a83e2a', none: '#6d7a70', proof: '#2f7a50', worry: '#b98a2e', small: '#93a886' };
+export const TONE = { stands: '#1f7a4d', changed: '#8f6210', fresh: '#8f6210', disputed: '#b35c1e', broke: '#a83e2a', none: '#6d7a70', proof: '#2f7a50', worry: '#b98a2e', small: '#93a886' };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = t => 1 - (1 - t) ** 3;
 
 /* Each node gets a circle of its own with its children on a ring inside it, open towards where it hangs.
@@ -102,7 +102,7 @@ export class Tree {
   grown(n) { return this.time === Infinity ? 1 : n.born == null ? 1 : clamp((this.time - n.born) / 1.6 + .02, 0, 1) * (this.time >= n.born); }
   stateOf(n) { return this.time === Infinity ? n.state : n.states?.findLast(s => s[0] <= this.time)?.[1] ?? (n.states ? 'fresh' : n.state); }
   /* From afar an idea is a dot. As you come closer it opens to its full size. */
-  rad(n) { const r = n.size * this.cam.k, R = n.r * this.cam.k; if (n.kind !== 'idea') return n.kind === 'part' ? Math.min(r, 9) : n.kind === 'cause' ? Math.min(r, 12) : r; const dot = Math.max(4.5, Math.min(r, n.rank ? 12 : 7)); return dot + (Math.max(r, dot) - dot) * clamp((R - 70) / 80, 0, 1); }
+  rad(n) { const r = n.size * this.cam.k, R = n.r * this.cam.k; if (n.kind !== 'idea') return n.kind === 'part' ? Math.min(r, 9) : n.kind === 'cause' ? Math.min(r, 12) : r; const dot = Math.max(n.rank ? 7.5 : 4.5, Math.min(r, n.rank ? 12 : 7)); return dot + (Math.max(r, dot) - dot) * clamp((R - 70) / 80, 0, 1); }
   /* Questions and leaves fade in as you come closer, so the whole tree stays calm. */
   near(n) { const i = n.kind === 'part' ? n.up : n.kind === 'leaf' && n.up.kind === 'part' ? n.up.up : null; return i ? 1 : n.kind === 'bud' || n.kind === 'leaf' ? clamp((n.up.r * this.cam.k - 130) / 80, n.kind === 'bud' ? n.up === this.root ? 1 : 0 : .85, 1) : 1; }
   draw() { if (!this.wait) { this.wait = true; requestAnimationFrame(() => { this.wait = false; this.paint(); }); } }
@@ -165,14 +165,14 @@ export class Tree {
     for (const [, n, x, y, r] of order) {
       let t = this.tags.get(n); if (!t) { t = document.createElement('div'); t.className = 'name ' + n.kind; t.textContent = n.name; this.names.append(t); this.tags.set(n, t); t.w = 0; }
       /* The result joins the name for the strongest ideas, and for the rest once you are close enough to read it. */
-      const full = !!n.big && r < 40 && (!!n.rank && this.W > 700 || n.r * k > 74); if (full !== !!t.full) { t.full = full; t.w = 0; t.style.width = ''; t.textContent = n.name; if (full) { const b = document.createElement('b'), i = document.createElement('i'); b.textContent = n.big[0]; i.textContent = n.big[1]; t.append(b, i); } }
+      const full = !!n.big && r < 40 && (!!n.rank && this.W > 1250 || n.r * k > 74); if (full !== !!t.full) { t.full = full; t.w = 0; t.style.width = ''; t.textContent = n.name; if (full) { const b = document.createElement('b'), i = document.createElement('i'); b.textContent = n.big[0]; i.textContent = n.big[1]; t.append(b, i); } }
       if (!t.w) { t.hidden = false; const q = document.createRange(); q.selectNodeContents(t); const pad = 2 * parseFloat(getComputedStyle(t).paddingLeft); t.style.width = Math.ceil(q.getBoundingClientRect().width + pad + 1) + 'px'; t.w = t.offsetWidth; t.h = t.offsetHeight; }
-      const w = t.w, h = t.h, must = n === F || n === this.over && n.kind === 'leaf' || n.kind === 'cause' && F === this.root, far = n.kind === 'cause' ? 22 : 4; let best = null, cost = Infinity;
+      const w = t.w, h = t.h, must = n === F || n === this.over && n.kind === 'leaf' || n.kind === 'cause' && F === this.root && this.W > 350 || n.rank && F === this.root && this.W > 700, far = n.kind === 'cause' ? 22 : 4; let best = null, cost = Infinity;
       for (const gap of n.kind === 'cause' && this.W < 700 ? [2] : [3, 12, 26, 44]) { for (const [dx, dy] of [...n.kind === 'cause' && this.W < 360 ? [[0, 0]] : [], [0, 1], [0, -1], [1, 0], [-1, 0], [.8, .8], [-.8, .8], [.8, -.8], [-.8, -.8]]) {
         const cx = x + dx * (r + gap + w / 2), cy = y + dy * (r + gap + h / 2), a = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]; if (a[0] < 2 || a[1] < v[1] - 14 || a[2] > this.W - 2 || a[3] > this.H - 2) continue;
         let c = gap * far; for (const q of taken) c += hit(a, q) * 6; for (const q of solid) if (q[4] !== n || dx || dy) c += hit(a, q) * (q[4] && q[4].kind === 'leaf' ? 1 : /idea|cause/.test(q[4]?.kind) ? 6 : 2); if (!dx && !dy) c = c * .25 + 1; if (c < cost) { cost = c; best = a; }
       } if (cost <= gap * far) break; }
-      if (!best || cost > (must ? Infinity : n.kind === 'idea' ? w * h * .7 : w * h * .25)) continue;
+      if (!best || cost > (must ? Infinity : n.kind === 'idea' ? w * h * 1.1 : w * h * .25)) continue;
       taken.push([best[0] - 2, best[1] - 1, best[2] + 2, best[3] + 1]); this.signs.push([n, ...best]); keep.add(n); t.style.transform = `translate(${best[0].toFixed(1)}px,${best[1].toFixed(1)}px)`; t.classList.toggle('hot', n === F || n === this.over);
     }
     for (const [n, t] of this.tags) { if (keep.has(n)) t.hidden = false; else if (this.tags.size > 500) { t.remove(); this.tags.delete(n); } else t.hidden = true; }
