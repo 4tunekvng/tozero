@@ -55,9 +55,8 @@ that they beat giving every trial a 37% chance, the models' own average, fixed o
 ## Test it on history
 
 `site/world.html` is a guessing game: guess what happened after a real peace deal or food program,
-watch 200 simulated worlds guess, then see the truth. Over every case in the lists the simulation
-is right 45 times out of 73 on war and 38 out of 77 on hunger; always saying "fewer" scores 44
-and 39. `site/numbers.html` shows everything behind it, a simulation of 193 countries. It is given only the years before a
+watch 200 simulated worlds guess, then see the truth. Over the 149 cases with enough records
+it is right 45 times out of 72 on war and 38 out of 77 on hunger; always saying "fewer" scores 44 and 39. `site/numbers.html` shows everything behind it, a simulation of 193 countries. It is given only the years before a
 plan was tried, as the records stand today, runs five years on, and is then compared with what happened. Rules were settled on
 earlier years, then tested on starts from 2013 to 2020:
 
