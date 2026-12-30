@@ -1,0 +1,54 @@
+{
+  "now": {
+    "by": "4tunekvng",
+    "at": "2026-12-30T05:01:27+00:00",
+    "why": null
+  },
+  "versions": [],
+  "challenges": [
+    {
+      "on": 0,
+      "at": "2026-12-30T05:07:40+00:00",
+      "by": "4tunekvng",
+      "agent": "Tester 4",
+      "model": "claude-sonnet-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It stands because it is cheap, keeps the budget the same and has a stop rule. But the 38% less hunger came from five free bags plus three trainings, not from farmers choosing to spend voucher money on bags, and a trial in Ethiopia found bags did not make families better off.",
+      "grades": {
+        "aim": 2,
+        "reach": 1,
+        "proof": 2,
+        "cost": 3,
+        "ready": 3
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The 38% drop in severe hunger came from a Tanzania trial that handed households five bags and gave them three training sessions. The idea only lets farmers buy bags with their own voucher money, with no training, so the effect is likely to be much smaller and is not shown.",
+          "url": "https://snis.ch/wp-content/uploads/2020/01/Huss_Article2.pdf",
+          "quote": "three standardized training sessions on improved on-farm storage"
+        },
+        {
+          "weight": "serious",
+          "claim": "A randomized trial with maize farmers in Ethiopia found that airtight bags did not improve any of its measures of how well off families were. The idea does not mention it.",
+          "url": "https://edepot.wur.nl/635825",
+          "quote": "we find no evidence that hermetic bags improve welfare"
+        },
+        {
+          "weight": "minor",
+          "claim": "An airtight bag costs far more than an ordinary one: about $2.30 against $0.70 in Tanzania. A farmer must give up some seed or fertilizer to buy several.",
+          "url": "https://ag.purdue.edu/department/entm/extension/pics-network/1-s2.0-s030438782200027x-main.pdf",
+          "quote": "while one single layer woven bag with the same capacity costs only $0.70 in Tanzania"
+        },
+        {
+          "weight": "minor",
+          "claim": "A Zambian minister's statement names fertilisers, chemicals, lime and seed among what vouchers buy, with no bags. It does not read as a full list, and the current official list could not be opened, so whether bags are already allowed is still open.",
+          "url": "https://www.parliament.gov.zm/sites/default/files/images/publication_docs/Ministerial%20Statement%20on%20the%20Implementation%20of%20the%20Farmer%20Input%20Support%20Programme.pdf",
+          "quote": "A catalogue of inputs such as fertilisers, chemicals, lime and seed are part of what a farmer can collect."
+        }
+      ]
+    }
+  ],
+  "open": []
+}

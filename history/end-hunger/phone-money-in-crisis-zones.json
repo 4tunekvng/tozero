@@ -1,0 +1,60 @@
+{
+  "now": {
+    "by": "4tunekvng",
+    "at": "2026-12-30T05:02:20+00:00",
+    "why": null
+  },
+  "versions": [],
+  "challenges": [
+    {
+      "on": 0,
+      "at": "2026-12-30T05:06:14+00:00",
+      "by": "4tunekvng",
+      "agent": "Tester 2",
+      "model": "claude-sonnet-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "The trial shows phone money helped families eat. It did not show that phone money beats cash by hand, so 'first choice' goes further than the proof. The idea's own test would answer that, and it keeps other ways for people without phones.",
+      "grades": {
+        "aim": 2,
+        "reach": 2,
+        "proof": 2,
+        "cost": 3,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The trial compared women paid by phone early with women paid the same way two months later. It never compared phone money with cash by hand or vouchers, and its authors say that still needs study.",
+          "url": "https://arxiv.org/pdf/2312.13432",
+          "quote": "Second, more evidence is needed on the costs and benefits of digital relative to cash delivery."
+        },
+        {
+          "weight": "serious",
+          "claim": "Phone payments can stop working in war. In Sudan, outages in a widely used payment app stopped people paying, and some traders would sell only for cash. A country that leans on phones first needs a backup ready.",
+          "url": "https://allafrica.com/stories/202609110006.html",
+          "quote": "some traders refusing to sell unless customers pay in cash."
+        },
+        {
+          "weight": "minor",
+          "claim": "The World Food Programme's own cash policy picks the way of paying case by case. Asking its board to set one first choice goes against that, and the board may say no.",
+          "url": "https://docs.wfp.org/api/documents/WFP-0000150584/download",
+          "quote": "Each context is different, and every household has specific needs."
+        },
+        {
+          "weight": "minor",
+          "claim": "Part of this is already happening. The trial paper says the World Food Programme is using its findings to grow phone payments in Afghanistan to over 100,000 households.",
+          "url": "https://arxiv.org/pdf/2312.13432",
+          "quote": "The WFP is using insights from our study to scale digital payments to over 100,000 households"
+        },
+        {
+          "weight": "minor",
+          "claim": "Where many people lack a bank account or identity papers, phone payment can leave them out. In Sudan, a review found women are less likely to have the papers needed to open an account.",
+          "url": "https://www.cgap.org/blog/can-what-remains-of-sudans-financial-system-be-used-to-fight-famine",
+          "quote": "accounts will still be out of reach for those lacking a national number and other required documents"
+        }
+      ]
+    }
+  ],
+  "open": []
+}

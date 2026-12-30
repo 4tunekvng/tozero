@@ -3,7 +3,7 @@
 // node world/score.mjs --grade 2027    scores it once the records hold that year
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { load, learn, run, quantile } from "../site/engine.js";
-import { backtest, tried, asPrinted, oneYear } from "../site/trials.js";
+import { backtest, tried, asPrinted, oneYear, guesses } from "../site/trials.js";
 
 const at = p => new URL(p, import.meta.url);
 const w = load(JSON.parse(readFileSync(at("../site/past.json"), "utf8")));
@@ -18,7 +18,7 @@ if (!job) {
     // The rules were settled on the practice years. The kept years were opened once, afterwards.
     practice: { killing: backtest(w, years(2001, 2007)).killing, hunger: backtest(w, years(2008, 2012)).hunger },
     kept: (({ killing, hunger }) => ({ killing, hunger }))(backtest(w, years(2013, 2020))),
-    printed: asPrinted(w), plans: all.plans, rows: all.rows, left: all.left,
+    printed: asPrinted(w), plans: all.plans, rows: all.rows, left: all.left, guess: guesses(w, all.rows),
   };
   writeFileSync(at("../site/trial.json"), short(past));
   console.log(short(past.kept), short(past.plans));

@@ -7,7 +7,7 @@ them. A maintainer hides one from the site with the label `hide`.
 
 import re
 
-POINT = re.compile(r"\[([a-z0-9-]+(?:/[a-z0-9-]+){0,2})\]\s*(.*)")
+POINT = re.compile(r"\[([A-Za-z0-9-]+(?:/[A-Za-z0-9-]+){0,2})\]\s*(.*)")
 
 
 def talk(api, pages) -> dict[str, list[dict]]:
@@ -21,7 +21,7 @@ def talk(api, pages) -> dict[str, list[dict]]:
             continue
         lines = [t for t in (issue["body"] or "").splitlines() if t.strip() and t[0] != ">"]
         title = named[2].strip() or (lines or ["No title"])[0]
-        found.setdefault(named[1], []).append({
+        found.setdefault(named[1].lower(), []).append({
             "title": title[:200], "by": author["login"], "at": issue["created_at"],
             "url": issue["html_url"], "replies": issue["comments"], "open": issue["state"] == "open"})
     return found

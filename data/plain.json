@@ -1,0 +1,585 @@
+{
+  "garden-kits-in-war-zones": {
+    "icon": "🥬",
+    "name": "Garden kits in war zones",
+    "say": "Give families near fighting seeds, tools and watering kits, so they can grow food at home.",
+    "how": "Aid groups hand out kits before planting time, only where families still have safe land and water. Families eat the vegetables or sell them.",
+    "works": "In one study in Syria, families with kits ate better one and two years later. It was not a fully fair test, so we are only partly sure.",
+    "cost": "Nobody we found has published the price of one kit.",
+    "wrong": "Families may have to run away before the food is ready. Seeds also do not help someone who is hungry today.",
+    "who": "A country that gives emergency aid",
+    "check": "Pick half the villages by lot to get kits first. After one and two harvests, see which families eat better.",
+    "proof": [
+      "In Syria, families with vegetable kits had 21 percent better food security after one year.",
+      "A wider review found little proof that farm help works in a crisis.",
+      "The villages it was compared with were not chosen in the best way."
+    ],
+    "points": {
+      "1-1": "One warning was about a different result. The food gain was still there two years on.",
+      "1-2": "Nobody shows what one kit costs. The big number is for many kinds of help.",
+      "1-3": "Experts looked for proof that farm help works in crises and found very little.",
+      "1-4": "The 5 percent counts all givers and all farming, not one giver's money for kits.",
+      "1-5": "This is already done in Sudan for many families.",
+      "1-6": "Gardens may take two years to help, so judging after one harvest may be too soon."
+    },
+    "reasons": {
+      "1": "Worth trying. Kits seemed to help families eat better, but we don't know the price and proof is thin."
+    },
+    "of": 2
+  },
+  "phone-money-in-crisis-zones": {
+    "icon": "📱",
+    "name": "Food money by phone",
+    "say": "Send hungry families in war-hit places money by phone, so they can buy food nearby.",
+    "how": "A family gets money on a simple phone and pays with it at a local shop. People with no phone still get cash or food.",
+    "works": "In one fair test in Afghanistan, fewer children skipped meals. It tested phone money against no money yet, not against cash by hand.",
+    "cost": "About 7 cents to deliver each dollar. The usual figure for this kind of aid is 17 cents.",
+    "wrong": "It fails if phones do not work or shops are empty. Lists of names must be kept safe, or people could be put in danger.",
+    "who": "The board of the World Food Programme, the UN's food aid group",
+    "check": "Pay half the villages by phone and half the usual way. Compare the cost and how many meals people skip.",
+    "proof": [
+      "In Afghanistan, about 12 fewer children in every 100 had skipped meals that week.",
+      "Delivering each dollar cost 6.7 cents, less than half the usual figure.",
+      "Families must be able to use a phone.",
+      "Shops must have enough food to sell."
+    ],
+    "points": {
+      "1-1": "The test never raced phone money against cash in the hand.",
+      "1-2": "In war, the phone system can break, and some shops then want only paper money.",
+      "1-3": "The food agency picks the best way for each place, not one favourite for all.",
+      "1-4": "The food agency is already growing phone money in Afghanistan.",
+      "1-5": "Some people, often women, lack the papers needed to get paid this way."
+    },
+    "reasons": {
+      "1": "Phone money helped families eat. Nobody in this test compared it with handing out cash."
+    },
+    "of": 1
+  },
+  "ready-made-food-ship-deal": {
+    "icon": "🚢",
+    "name": "Safe routes for food ships",
+    "say": "Keep a deal and a small team ready, so food ships can sail safely when a war blocks the sea.",
+    "how": "Both sides agree to let food ships pass. A shared team checks that the ships carry only food or fertilizer.",
+    "works": "A deal like this in the Black Sea cut world wheat prices by about 8%, one study says. Nobody has tested keeping one ready.",
+    "cost": "The UN team for the Black Sea deal was given about $2.5 million for its first five months or so.",
+    "wrong": "Both sides must say yes, and either can walk away. Russia left the Black Sea deal after about a year.",
+    "who": "The UN General Assembly, where every UN country has a vote",
+    "check": "Look back at past deals. If most of the wait was for the two sides to agree, a ready-made deal will not help much.",
+    "proof": [
+      "One study says the Black Sea deal cut wheat prices by 7.9%.",
+      "The UN budget for the deal was about $2.5 million from July to December 2022.",
+      "The same study found no real change in corn prices.",
+      "The deal stopped when Russia left it in July 2023."
+    ],
+    "points": {
+      "1-1": "The UN's plan is ready now. It is still waiting for the two sides to say yes.",
+      "1-2": "After the deal ended, ships still got food out another way, even more than before.",
+      "1-3": "It made wheat cheaper, not corn. Nobody showed that fewer people went hungry.",
+      "1-4": "The price shown is for a few months of one deal, not for a team kept for years."
+    },
+    "reasons": {
+      "1": "A plan made early would not help much. The slow part is getting the two sides to say yes."
+    },
+    "of": 1
+  },
+  "cash-before-the-flood": {
+    "icon": "🌊",
+    "name": "Cash before the flood",
+    "say": "Send money to the poorest families when a flood is forecast, days before the water comes.",
+    "how": "When the forecast passes a set danger level, a United Nations fund pays out, and money goes to families' phones.",
+    "works": "A little. In a study in two countries, families paid early ate slightly better for a while. Later, both groups were about the same.",
+    "cost": "In Bangladesh, each family got 4,500 taka, about two weeks of food. That leaves out the cost of sending it.",
+    "wrong": "The forecast could be wrong, families may have no phone, or the shops may be empty.",
+    "who": "The head of emergency aid at the United Nations, who runs its emergency fund.",
+    "check": "Next flood season, in one river area, check if money came before the water, and count the false alarms.",
+    "proof": [
+      "Families paid early had food scores 2.4% higher than families paid later.",
+      "In Bangladesh, over 23,000 very poor families each got about two weeks of food money.",
+      "Later on, families paid early and families paid late had similar food."
+    ],
+    "points": {
+      "1-1": "The first test we planned had already been done in Nepal and Bangladesh.",
+      "1-2": "Paying early helps only a little more than paying late, far less than 52%.",
+      "1-3": "The gain does not last. It ends once the later families are paid.",
+      "1-4": "In northeast Nigeria, early cash did not help people eat more than later cash.",
+      "1-5": "The 52% compares cash with no cash, and those groups were not picked by lot.",
+      "1-6": "The United Nations fund already pays this way. It first set this up for Somalia in 2019.",
+      "1-7": "The fund paid 38 million dollars this way in 2025. We found no set share for it.",
+      "1-8": "Nobody is sure early cash is cheaper. The cost shown leaves out setting up and sending.",
+      "2-1": "In Nepal, the early money came after the flood was at its highest, not before.",
+      "2-2": "In a Nigeria test, about 400 dollars before the flood made no clear difference to food.",
+      "2-3": "The fund can only promise so much ahead. The idea does not say who pays for more.",
+      "2-4": "Floods may not come each year. Promise to set money aside, not to spend a set amount.",
+      "2-5": "The fund already does much of this, with 25 plans in 20 countries by November 2025."
+    },
+    "of": 3
+  },
+  "flood-proof-rice-in-seed-shops": {
+    "icon": "🌾",
+    "name": "Rice that survives floods",
+    "say": "Help seed shops in flood areas offer rice that can live under water for up to two weeks.",
+    "how": "Shops get free sample bags and a short lesson. Then they tell farmers whose fields often flood about this rice.",
+    "works": "Probably. In one Indian state, planting rose from about 6 to 10 farmers in 100. Nobody measured whether families ate more.",
+    "cost": "In one Indian survey, seed cost about 1,066 rupees a hectare. We found no cost for teaching the shops.",
+    "wrong": "If the water stays too long, this rice dies too. If no flood comes, it may be no better than normal rice.",
+    "who": "The farming departments of states and countries where rice fields often flood.",
+    "check": "Teach shops in some areas picked by lot. Then count how many farmers plant this rice there and in the other areas.",
+    "proof": [
+      "Where shops had the rice, planting rose from about 6 to about 10 farmers in 100.",
+      "After 10 days under water, this rice gave about 45% more than the usual kind.",
+      "Seed cost about 1,066 rupees a hectare for users, and 1,827 for other farmers.",
+      "About 4 in 10 fields did not flood badly, so there the rice helped very little."
+    ],
+    "points": {
+      "1-1": "Only about 3 or 4 more farmers out of every 100 tried the rice.",
+      "1-2": "The money number shows what farmers paid for seed, not what this plan costs.",
+      "1-3": "In the test, shops got seed and a leaflet. Nobody gave them lessons.",
+      "1-4": "Some farmers stopped planting it because they could not get the seed.",
+      "1-5": "The numbers are years old. More farmers may grow this rice now."
+    },
+    "reasons": {
+      "1": "Seed shops help a few more farmers try the flood rice. Most farmers still do not switch."
+    },
+    "of": 1
+  },
+  "teach-farmers-to-catch-rain": {
+    "icon": "🌧️",
+    "name": "Catch rain in half-moons",
+    "say": "Teach farmers in dry places to dig half-moon banks that catch rain, and add manure.",
+    "how": "A trainer shows a village how to dig the banks and add manure before the rains. Water soaks in, and crops grow inside.",
+    "works": "It did in one big test in Niger. Nearly all taught farmers dug them, and families grew about 80 to 90 kilograms more a year.",
+    "cost": "About 15 dollars of digging work for each family in the first year. We found no price for the lesson.",
+    "wrong": "Digging is hard work and the gain is small. On hard, bare soil it does little without manure.",
+    "who": "The farming and environment ministries of dry countries in West Africa.",
+    "check": "Teach some villages picked by lot. After two harvests, compare their grain and meals with the other villages.",
+    "proof": [
+      "In Niger, 91 more farmers in every 100 used half-moons after a lesson.",
+      "Families grew about 80 to 90 kilograms more, worth about 34 to 37 dollars a year.",
+      "Families spent about 15 dollars on digging work in the first year.",
+      "After costs, a family was only about 3 dollars better off in the first year."
+    ],
+    "points": {
+      "1-1": "On some worn-out soil, holding rain is not enough. The plants also need manure.",
+      "1-2": "Families had more food security at first. We do not know that it lasted.",
+      "1-3": "Even without lessons, more farmers started digging half-moons over time.",
+      "1-4": "Covering one whole field costs much more than 15 dollars, mostly in hard digging.",
+      "1-5": "Big groups already help villages dig half-moons in some places."
+    },
+    "reasons": {
+      "1": "The lesson works and farmers grow a bit more. We do not know for sure that families stay less hungry."
+    },
+    "of": 2
+  },
+  "school-meals-for-the-poorest": {
+    "icon": "🍲",
+    "name": "School meals for poorest",
+    "say": "Find out who gets school meals now, then move the money to the poorest places.",
+    "how": "Each country lists which areas get school meals. Then it moves money from better-off areas to the poorest ones.",
+    "works": "Partly. In one test in Ghana, poor children aged 5 to 8 grew a bit better, but children overall did not.",
+    "cost": "About $110 a child each year, counted in what a dollar buys in the US. The money is moved, not new.",
+    "wrong": "The hungriest children may not be in school, and late payments can make the meals smaller.",
+    "who": "The people in charge of schools and money in a poor country's government",
+    "check": "Use this year's school and poverty lists in one country. Count how many of the poorest children get no meal.",
+    "proof": [
+      "In Ghana, poor children aged 5 to 8 who got meals grew a bit better.",
+      "In poor countries, a year of school meals costs about $110 a child.",
+      "In Ghana, school meals did not change growth for all children aged 5 to 15.",
+      "Ghana moved its meals, so 70 to 80 percent of the money went to the poorest places."
+    ],
+    "points": {
+      "1-1": "Most poor countries already pick areas for meals. We do not know if they pick the poorest.",
+      "1-2": "The test came after Ghana moved its meals. It did not test the move itself.",
+      "1-3": "The good result was for a smaller group of children. The main test found no change.",
+      "1-4": "The $110 is counted in what a dollar buys in the US, and the idea did not say so.",
+      "1-5": "The money now buys plain meals. Meals with more kinds of food cost twice as much.",
+      "1-6": "Ghana saw that little money reached its poorest people, and then moved it.",
+      "1-7": "Some countries still miss many poor children, so there may be work to do.",
+      "1-8": "A newer review finds small gains in growth. It does not say if the poorest gain more.",
+      "2-1": "In Ghana, cooks' firms were often paid months late. Moving the money won't fix that.",
+      "2-2": "A head teacher in Ghana said politics sometimes came before need when schools were picked.",
+      "2-3": "The growth gain was only in some groups. Across all the children there was no change.",
+      "2-4": "$110 buys few kinds of food. More varied meals cost about twice as much.",
+      "2-5": "A review of many studies found small gains, so it is not just one test.",
+      "2-6": "We found no study of children who lose their meals. Some of them are poor too."
+    },
+    "of": 2
+  },
+  "loans-for-the-hungry-season": {
+    "icon": "🤝",
+    "name": "Loans for hungry months",
+    "say": "Lend small farmers food or cash in the hungry months before harvest.",
+    "how": "Farmers borrow when food runs low, so they can eat and work their own fields. They pay it back after the harvest.",
+    "works": "A little. In one test in Zambia, families had enough food for 5 percent more months. It has not lasted at a large size.",
+    "cost": "Nobody knows the full cost. A company that tried it in Zambia lost money.",
+    "wrong": "If the rains fail, farmers cannot pay the loans back. Then the lender loses money and stops.",
+    "who": "A giver or government fund that will pay part of the losses, with a farm lender",
+    "check": "Try it for two harvests in areas picked by lot. Stop if it costs more than just giving the food.",
+    "proof": [
+      "In Zambia, families had enough food for 5 percent more months.",
+      "Farmers paid back 94 percent in the first year, but only 80 percent in the second.",
+      "When it grew, many farmers could not pay, most of all in the pandemic, and it stopped."
+    ],
+    "points": {
+      "1-1": "A company that already lent to farmers tried this. It lost money and stopped.",
+      "1-2": "The lender lost money, so it has a good reason to say no.",
+      "1-3": "The first plan was to test 1,000 farmers. A test up to 16 times bigger was already done.",
+      "1-4": "In 2020 the loan made farmers less likely to pay back. The idea left this out.",
+      "1-5": "Farmers were already paying back less in 2019, before the pandemic.",
+      "1-6": "Someone may have to help pay every year, not just at the start.",
+      "1-7": "The cost given was the size of the loan. Running the loans costs a lot more on top.",
+      "1-8": "The gain in food is real but small: 5 percent more months with enough food.",
+      "1-9": "The idea said lenders fear these loans, but gave no proof. The risk does look real.",
+      "2-1": "Not only the pandemic: in 2020, more farmers offered the loan paid back nothing.",
+      "2-2": "The company lost money on about 16,000 farmers. The idea does not say so.",
+      "2-3": "In Indonesia, food loans raised income, but people ate the same amount of main foods.",
+      "2-4": "Lending where roads are bad costs a lot. Paying for part of the losses may not be enough.",
+      "2-5": "Farmers grew about 9 percent more, but paying back the loan used up about all of it."
+    },
+    "of": 2
+  },
+  "monthly-cash-for-poorest-families": {
+    "icon": "💵",
+    "name": "Monthly cash for families",
+    "say": "Give the poorest families with small children a little money, again and again.",
+    "how": "The government pays each family about every month or two. The family picks what to buy. The poorest places go first.",
+    "works": "In Zambia, 18 more families in every 100 escaped the worst food worries. A big review says cash may help, but is not sure.",
+    "cost": "In Zambia, about $12 a month for each family. Running the program costs extra.",
+    "wrong": "In far-off places, food prices can go up. Then neighbours who get no cash may eat worse.",
+    "who": "The people in charge of the money in a poor country's government",
+    "check": "Draw lots for which poor places start first. After a year, see if fewer families there go short of food.",
+    "proof": [
+      "In Zambia, 18 more families in every 100 were free of very bad food worries.",
+      "Each family in Zambia got about $12 a month.",
+      "In the Philippines, more small children in families without the cash were too short.",
+      "A review of many studies says cash may help people have enough food. It is not certain."
+    ],
+    "points": {
+      "1-1": "Zambia stopped giving it to every family with a small child, and chose a new rule.",
+      "1-2": "Poor countries are very short of money, and there may be little to move around.",
+      "1-3": "The warning about neighbours comes from a different kind of cash plan.",
+      "1-4": "The big review is not very sure that cash helps families get enough food.",
+      "1-5": "The Zambia test was small: three areas, and only families with very young children."
+    },
+    "reasons": {
+      "1": "Cash helps families eat. But Zambia stopped doing it this way, and finding the money is very hard."
+    },
+    "of": 2
+  },
+  "start-up-grant-with-coaching": {
+    "icon": "🧵",
+    "name": "A grant to start earning",
+    "say": "Give very poor women one bigger sum of money and a coach, so they can start to earn.",
+    "how": "Women who already get monthly cash also get a one-time grant, a savings group and lessons in running a small business.",
+    "works": "Yes, in fair tests in seven countries, taken together. Families had more secure food, but the gains were small to medium.",
+    "cost": "About $584 for each woman over two years in Niger, counted in what a dollar buys in the US.",
+    "wrong": "The new business can fail. In Honduras, many of the chickens that families were given got sick and died.",
+    "who": "The part of a poor country's government that already pays families cash",
+    "check": "Draw lots: some villages get only cash, others get the extra help too. See who eats better 18 months later.",
+    "proof": [
+      "In Niger, families had more secure food 18 months after the grant.",
+      "Tests in six countries, taken together, found a small rise in secure food.",
+      "In Niger, all of the help cost about $584 for each woman over two years.",
+      "In Ethiopia, the lead over other families had shrunk after seven years."
+    ],
+    "points": {
+      "1-1": "A cheaper plan with no big cash gift fed families about as well.",
+      "1-2": "The price shown is for a bigger plan than the one this idea asks for.",
+      "1-3": "To compare with more cash, some villages must get more cash. The test skips that.",
+      "1-4": "In one part of India, families ended up no better off than others."
+    },
+    "reasons": {
+      "1": "It helps families eat more. But the big cash gift may not be the part that matters most."
+    },
+    "of": 1
+  },
+  "farm-advice-by-phone": {
+    "icon": "💬",
+    "name": "Farm advice by phone",
+    "say": "Send small farmers free planting and weather tips by phone, as well as visits to their farms.",
+    "how": "Farmers get tips made for their own area. The farm ministry keeps only the messages shown to help crops grow.",
+    "works": "Many tests together found 4 percent bigger harvests. A big test in India found 1.7 percent, and no clear gain in profit.",
+    "cost": "About 1.80 dollars a year for each family, or 27 cents a person.",
+    "wrong": "The tips may be too general, or farmers may not have the money to follow them. Then harvests stay the same.",
+    "who": "Farm ministries in Africa and South Asia with no national phone service yet.",
+    "check": "Send tips to 20,000 farmers picked by lot and not to a similar group. Compare their harvests for two seasons.",
+    "proof": [
+      "A review of many tests found farm advice by phone raised harvests by 4 percent.",
+      "A big test in India found 1.7 percent more crop from the same land.",
+      "It costs about 1.80 dollars a year for each family.",
+      "In the India test, there was no clear gain in profit in the first year."
+    ],
+    "points": {
+      "1-1": "India, the biggest country in South Asia, already does this for the whole country.",
+      "1-2": "In February 2026, India also began a national advice line that works on ordinary phones.",
+      "1-3": "Kenya does this too. In 2025 46.4 million farmers in four countries were reached.",
+      "1-4": "In one India test, farmers chose different seeds but did not grow or earn more.",
+      "1-5": "The 30-cent price was for messages only, in one Kenya test. The gain was gone next season.",
+      "1-6": "The full cost is about six times more than 30 cents. That is still cheap.",
+      "1-7": "A careful charity review expects only 1.6 percent more crop and 0.4 percent more income.",
+      "1-8": "A test of 13,675 farmers in India found 1.7 percent more rice, but no clear extra profit.",
+      "1-9": "Six tests in East Africa found that messages change what farmers do, but only a little.",
+      "1-10": "Nobody has tested what is lost if phone tips take money away from farm visits.",
+      "2-1": "Families earn only about 0.4 percent more, and the idea does not say so.",
+      "2-2": "A Malawi test found no better harvests or meals. Many farmers had little phone access.",
+      "2-3": "Ethiopia has had a national farm phone line since 2014. The idea leaves that out.",
+      "2-4": "On Ethiopia's phone line, most callers got no advice the first time they rang.",
+      "2-5": "In Kenya, texts helped sugarcane farmers grow more in the first round, but not the second.",
+      "2-6": "Six East Africa tests found texts change farming a little, and this fades. They are cheap."
+    },
+    "of": 3
+  },
+  "one-time-seed-and-fertilizer-coupon": {
+    "icon": "🎟️",
+    "name": "One-time seed coupon",
+    "say": "Give a poor farmer one coupon for good seed and fertilizer, then help the next farmer.",
+    "how": "The coupon pays most of the price for one season. Farmers see what works and may keep buying it. Neighbors may copy them.",
+    "works": "In one test in Mozambique, maize harvests rose 22 percent, and families used 13 percent more later. Other studies find gains fade sooner.",
+    "cost": "The seed and fertilizer cost about 117 dollars a farmer in 2011. The farmer paid about 32 dollars of it.",
+    "wrong": "The poorest may not have the money to pay their share. In the test, fewer than half used the coupon on maize.",
+    "who": "Farm ministries in African countries that already help pay for fertilizer.",
+    "check": "Pick by lot which villages get one coupon and which get one each year. Compare harvests and meals for two more years.",
+    "proof": [
+      "After the coupon ended, families used 13 percent more food and goods than others.",
+      "Maize harvests went up by 22 percent.",
+      "One farmer's seed and fertilizer cost about 117 dollars in 2011.",
+      "Most studies of coupon programs find the gains last only one to three years."
+    ],
+    "points": {
+      "1-1": "In Tanzania, farmers stopped using fertilizer when the coupons stopped.",
+      "1-2": "The test picked farmers who could pay. The idea is for poorer farmers.",
+      "1-3": "Nobody has checked if one coupon beats a coupon every year."
+    },
+    "reasons": {
+      "1": "Worth trying in a few places first. It worked in one country, but not for long in another."
+    },
+    "of": 1
+  },
+  "buy-food-aid-nearby": {
+    "icon": "📍",
+    "name": "Buy food aid nearby",
+    "say": "The United States would buy grain close to hungry people, not ship it across the sea.",
+    "how": "A law already lets a separate program buy food near a crisis. It needs money from Congress each year.",
+    "works": "Food came faster in one study of 10 African countries: about 35 days, not 147. It measured speed, not hunger. The numbers are old.",
+    "cost": "Grain bought nearby cost less than half as much, on average. Foods made in factories were not always cheaper.",
+    "wrong": "Buying a lot of food nearby could push up prices for the people who live there. Or the local harvest could fail.",
+    "who": "The United States Congress, then the head of the farm department",
+    "check": "For the next ten shipments, compare the price and the days taken with buying at the nearest market on the same day.",
+    "proof": [
+      "Food from far away took about 147 days. Food bought nearby took about 35.",
+      "Grain bought nearby cost less than half as much. Factory-made food was not always cheaper.",
+      "A new law sets aside at least 45% for food grown in the United States and for shipping.",
+      "In Latin America, buying nearby cost 2% more on average."
+    ],
+    "points": {
+      "1-1": "Congress has just decided this in a new farm law.",
+      "1-2": "The new law keeps a share for food grown in the United States. We could not read it all.",
+      "1-3": "Congress chose not to move toward giving cash as aid.",
+      "1-4": "The farm law is set for about five years. Only a yearly budget or a change is left.",
+      "1-5": "The White House asked for no money for this in 2027. The House voted for some.",
+      "1-6": "A later study in nine countries found savings on grain, but not on factory-made food.",
+      "1-7": "That newer study gives stronger proof for the main idea, so it should be used.",
+      "1-8": "The old numbers are right, but they show speed and price, not hunger.",
+      "2-1": "By law, this program gives food grown in the United States. One leader cannot change that.",
+      "2-2": "Another program can already buy food nearby. It would be better to fund that one.",
+      "2-3": "Most food the World Food Programme bought in 2025 was already from nearby markets.",
+      "2-4": "The checker could not read this part of the new law, so it may have changed the rules."
+    },
+    "of": 5
+  },
+  "stop-food-export-bans": {
+    "icon": "🚫",
+    "name": "Keep rice for the poorest",
+    "say": "If a country stops selling food to others, it would still sell to the poorest countries.",
+    "how": "One big seller, such as India for rice, would write this rule before the next crisis. It would count from the first day of a ban.",
+    "works": "Nobody knows yet. One study guessed that bans raised rice prices by about 12%. It did not test this rule.",
+    "cost": "Nobody has worked out the cost.",
+    "wrong": "The rice may arrive but still cost too much for poor families, or be sold on to another country.",
+    "who": "The trade minister of one big food seller, such as India",
+    "check": "India let some countries buy rice during its 2023 ban. See if they got it, and compare their prices with other countries.",
+    "proof": [
+      "Bans may have raised prices by about 12% for rice and 9% for wheat.",
+      "A rule like this will not make food cheap enough for poorer people."
+    ],
+    "points": {
+      "1-1": "Since 2022, a world trade rule already protects food bought by the World Food Programme.",
+      "1-2": "This is not a new idea. The poorest countries asked for it in 2023.",
+      "1-3": "Countries tried twice more to agree on this and failed, most recently in March 2026.",
+      "1-4": "Some big food sellers said no to an even weaker rule.",
+      "1-5": "Telling people about a ban 30 days early could make them rush to store up food.",
+      "1-6": "The idea left out that a 2022 rule already protects some food aid.",
+      "1-7": "The price numbers are about all bans. They do not show what this rule would save.",
+      "1-8": "Even people who like this rule say poor families may still not be able to buy the food.",
+      "1-9": "Looking back at old bans cannot show if a country would keep its promise next time.",
+      "1-10": "Asking many trade ministers means many decisions, not one.",
+      "2-1": "Some countries that need the rice are not on the poorest list. Kenya is one.",
+      "2-2": "Rice could be sold on. Much of the rice Benin buys is meant for Nigeria, a study says.",
+      "2-3": "Even if the food arrives, poor families may not have the money to buy it.",
+      "2-4": "India may say no. It has argued that bans help protect its own food.",
+      "2-5": "The price numbers are a guess from 2022 about all bans, not about this rule."
+    },
+    "of": 3
+  },
+  "airtight-grain-bags-on-farm-vouchers": {
+    "icon": "🛍️",
+    "name": "Airtight grain bags",
+    "say": "Let farmers in Zambia use their farm vouchers to buy bags that keep insects out of grain.",
+    "how": "Farmers already get vouchers for seed and fertilizer. Bags would be one more choice. No air gets in, so insects in the grain die.",
+    "works": "Maybe. In a Tanzania test, 38% fewer homes were very hungry in hungry months. In another, bags alone did not change how much farmers stored.",
+    "cost": "One big bag cost about $2.30 in Tanzania in 2017. The voucher would stay the same size.",
+    "wrong": "Shops may not have the bags. Farmers who need money fast may sell their grain anyway. Less fertilizer could mean less food.",
+    "who": "Zambia's Ministry of Agriculture",
+    "check": "Try it in a few places picked by chance. In the hungry months, ask families there and in other places if they had enough to eat.",
+    "proof": [
+      "In a test in Tanzania, 38% fewer homes were very hungry in the hungry months.",
+      "One bag that holds 100 kilos of maize cost about $2.30.",
+      "In another Tanzania test, bags alone did not clearly change what farmers stored or sold.",
+      "In Uganda, the bags were hard to find in shops."
+    ],
+    "points": {
+      "1-1": "The good result came with free bags and lessons. This idea gives neither.",
+      "1-2": "In Ethiopia, the bags did not make families better off.",
+      "1-3": "One special bag costs about three times as much as a plain sack.",
+      "1-4": "We could not see the full shop list, so bags might already be allowed."
+    },
+    "reasons": {
+      "1": "Cheap to try. But the big win came with free bags and lessons, and one test found no gain."
+    },
+    "of": 1
+  },
+  "fortify-staple-foods": {
+    "icon": "🍞",
+    "name": "Vitamins in flour and oil",
+    "say": "Make sure mills add the vitamins and minerals the law already asks for in flour, oil and salt.",
+    "how": "Test food from every large mill. Tell everyone which mills follow the rule. Fine the ones that do not.",
+    "works": "Not sure. Iron in flour may mean fewer people with weak blood. Nobody has shown that naming mills works. It does not add more food.",
+    "cost": "About 23 US cents a person each year. That comes from a group that wants more of this done.",
+    "wrong": "Mills may still skip the vitamins if fines are small. People who use small village mills would miss out.",
+    "who": "A country's health and food ministries, with the office that sets food rules",
+    "check": "Name half the big mills in one country, but not the rest. Test food from shops after six months and compare the two groups.",
+    "proof": [
+      "Iron in flour may cut weak blood (anaemia) by 27%, five studies found.",
+      "Getting most mills to follow the rules would cost about 23 US cents a person a year.",
+      "In shops in two cities in Senegal, about 1 in 4 flour samples had nothing added.",
+      "A big review said many of the studies did not report their work well enough."
+    ],
+    "points": {
+      "1-1": "The first number, 34% less weak blood, is real. But facts on how it was done are thin.",
+      "1-2": "A 2025 review could not tell if weak blood goes up or down. One iron sign rose a little.",
+      "1-3": "The best review of iron in flour found a smaller gain, and only says it 'may' help.",
+      "1-4": "Most countries already have this rule. The work left is making mills follow it.",
+      "1-5": "Senegal already did a shop test. It shows who follows the rule, not who gets healthier.",
+      "1-6": "Politics and small fines get in the way. Telling people the results may not be enough.",
+      "1-7": "India paused adding vitamins to its free rice in 2026, because some were lost in storage.",
+      "1-8": "The first cost was for one food only. A newer guess is 18 cents to $1.15 a person a year.",
+      "2-1": "The idea had Bangladesh backwards. Oil makers checked more often did more to follow rules.",
+      "2-2": "Lists that rank food companies already exist in Nigeria and Kenya. No proof they work yet.",
+      "2-3": "Senegal already punishes some rule breakers. The idea does not say what is still missing.",
+      "2-4": "The health proof is weak. It is only a 'may', and it looks at blood, not hunger."
+    },
+    "of": 5
+  },
+  "vitamins-in-pregnancy": {
+    "icon": "💊",
+    "name": "Vitamins in pregnancy",
+    "say": "Give pregnant women in poorer countries a tablet with many vitamins, not just iron and folic acid.",
+    "how": "The World Health Organization looks again at its 2020 advice. If it says yes, more countries may choose the fuller tablet.",
+    "works": "It probably means fewer babies born too small. It did not clearly save lives, and the children were not heavier later on.",
+    "cost": "Close to the price of the older tablets when donors buy a lot. A country paying alone may pay more.",
+    "wrong": "Women may not get the tablets, or may not take them. A few more may need an operation to give birth.",
+    "who": "The World Health Organization group that chooses which advice to look at again",
+    "check": "Indonesia is changing tablets one area at a time. Compare baby weights in areas that changed early and areas that changed late.",
+    "proof": [
+      "It probably cuts the number of babies born too light by 12%.",
+      "When donors pay, the fuller tablet costs close to the same as the older one.",
+      "It did not clearly cut the number of deaths.",
+      "In six studies, the children weighed no more later on."
+    ],
+    "points": {
+      "1-1": "The new review did not change the answer, so it is not a new reason to look again.",
+      "1-2": "The health experts already knew about the 12% cut when they decided in 2020.",
+      "1-3": "They were unsure what the weight gain means. More studies with the same result won't help.",
+      "1-4": "They also worried that the fuller tablet has half the iron. The idea left this out.",
+      "1-5": "They did not say a flat no in 2020. They said to use it only in studies for now.",
+      "1-6": "The low price is for big orders paid for by donors, not for a country buying alone.",
+      "1-7": "The test is already happening in a big way, because Indonesia is changing its tablets.",
+      "1-8": "Some countries are not waiting. 44 already give out the fuller tablet.",
+      "1-9": "Children checked later were no taller or heavier, so the link to hunger is weak.",
+      "1-10": "Slightly more women may need an operation to give birth. Nobody is sure how many.",
+      "1-11": "Clinic records may not give a fair test, as not every baby is weighed. Not checked yet.",
+      "1-12": "We found no sign that the advice is being looked at again. We may have missed it.",
+      "2-1": "The 8% cut in babies small for their age is not new. It was known in 2019.",
+      "2-2": "A study of 6,381 women in Tanzania is still testing how much iron is best.",
+      "2-3": "New advice is not enough. 89 million bottles a year are needed; 41 million are expected.",
+      "2-4": "Without extra help, it is hard to match the older price. Some countries may pay more.",
+      "2-5": "Indonesia has begun in 209 areas, so there is little time left to do this test."
+    },
+    "of": 4
+  },
+  "treat-wasting-in-the-village": {
+    "icon": "🩺",
+    "name": "Treat children near home",
+    "say": "Let trained village health workers treat children who are dangerously thin, close to home.",
+    "how": "Health workers check children in villages far from a clinic. They give them special food, using simpler steps.",
+    "works": "In one study, 93 in 100 got better with simpler steps, and 76 with usual care. Other studies found it about the same or a bit worse.",
+    "cost": "About $180 to $210 for each child treated in one study. Usual care cost about $270.",
+    "wrong": "The special food could run out, or the health workers might not be paid. Then children would not get care.",
+    "who": "Niger's health ministry, or another country's that allows this only in emergencies",
+    "check": "Try it in one area for six months. Count the children who are treated, get better or die, and compare with areas like it.",
+    "proof": [
+      "93 in 100 children got better with village workers and simpler steps, against 76 without.",
+      "Each child cost about $180 or $210 to treat, against $270 the usual way.",
+      "A review found care by village workers may be about as good, or slightly worse."
+    ],
+    "points": {
+      "1-1": "Mali, where the main study was done, already said yes to this in 2015.",
+      "1-2": "Niger already allows it, but only at special times. Changing that is the real choice.",
+      "1-3": "Ethiopia already does this in most of its small health posts.",
+      "1-4": "South Sudan already does this across the country, with 38 partner groups.",
+      "1-5": "A review of seven studies was less hopeful. Care may be the same or a bit worse.",
+      "1-6": "The review was very unsure if this reaches more children, which is the main reason for it.",
+      "1-7": "The best result changed two things at once: who treats the child, and the steps they use.",
+      "1-8": "The area was not safe, so the study was cut short, with fewer children than planned.",
+      "1-9": "Health workers have a lot of work and low pay. The idea asks for no money to fix that.",
+      "1-10": "Mauritania may be changing its rules too. We could not find out if it has.",
+      "2-1": "More workers does not always mean more children treated. In one part of Mali, it did not.",
+      "2-2": "In the Mali study, an aid group made sure food never ran out. That may be hard to copy.",
+      "2-3": "Money for the special food is short. 27 countries need more so they do not run out.",
+      "2-4": "The proof from Niger is weaker, as its groups may have been different from the start.",
+      "2-5": "The best result needs both parts. With the usual steps, about 82 in 100 got better.",
+      "2-6": "We could not find Niger's rules for today. If they have changed, this ask is out of date."
+    },
+    "of": 2
+  },
+  "daily-supplement-for-toddlers": {
+    "icon": "🥜",
+    "name": "Daily food for toddlers",
+    "say": "Give toddlers in the hungriest places a small packet of peanut paste with added vitamins each day.",
+    "how": "Children start at six months old. Health workers give families the packets in the places where children need them most.",
+    "works": "Many studies say packets like this can save lives. In the strictest check the gain was smaller, and could be down to luck.",
+    "cost": "About $52 for each child, one study in Uganda worked out. For a whole country, that is a lot.",
+    "wrong": "A family may share the packet, so the toddler gets less. Money may be promised but never paid.",
+    "who": "Health ministries that do not pay for it yet, with UNICEF adding the same amount",
+    "check": "Give it to half the villages in one area for a year. See if fewer children are too thin or too short, and count packets eaten.",
+    "proof": [
+      "One life may be saved for every 227 children who get packets for six months or more.",
+      "It would cost about $52 for each child.",
+      "Giving it to every child of the right age would cost a lot."
+    ],
+    "points": {
+      "1-1": "Nigeria has already said yes, with money promised for 2 million young children.",
+      "1-2": "Burkina Faso pays too, and a UNICEF fund adds the same amount. That is the plan to copy.",
+      "1-3": "It is still small. The fund says it reached only about 156,000 children in 2025.",
+      "1-4": "A loan does not mean children get help. One in Nigeria had paid out only 19% by late 2026.",
+      "1-5": "The life-saving result gets weaker when some studies are left out. So take care with it.",
+      "1-6": "Even people who like the idea say it only works along with other health care.",
+      "1-7": "The $52 is a worked-out number for Uganda, not a real bill. But it is close to others.",
+      "1-8": "The first test only saw if families came back. It could not show if children grew better.",
+      "2-1": "The 1 in 227 number mixes small and medium packets. It is not proof for small ones alone.",
+      "2-2": "In the stricter check, the drop in deaths went from 27% to 18%, and could be luck.",
+      "2-3": "Money is stuck. In Nigeria, a news story says 15 states have paid nothing so far.",
+      "2-4": "Real costs are mostly $46 to $56 a child each year, far more than vitamin powder.",
+      "2-5": "World health advice says packets may help where food is short, not for every toddler."
+    },
+    "of": 2
+  }
+}

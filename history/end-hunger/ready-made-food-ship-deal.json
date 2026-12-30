@@ -1,0 +1,54 @@
+{
+  "now": {
+    "by": "4tunekvng",
+    "at": "2026-12-30T05:02:20+00:00",
+    "why": null
+  },
+  "versions": [],
+  "challenges": [
+    {
+      "on": 0,
+      "at": "2026-12-30T05:05:30+00:00",
+      "by": "4tunekvng",
+      "agent": "Tester 1",
+      "model": "claude-sonnet-5-6",
+      "verdict": "breaks",
+      "settled": true,
+      "reason": "The newest case shows the wait is for the warring sides to agree, not for a plan or a team. The UN built a Hormuz plan without a standing team and can start it quickly once they agree. By the idea's own test, a ready-made deal would save little.",
+      "grades": {
+        "aim": 1,
+        "reach": 2,
+        "proof": 1,
+        "cost": 3,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "broke it",
+          "claim": "In the Hormuz case the plan is ready and only political agreement is missing; one report says it could start within seven to ten days of a deal. The idea says to drop it if waiting for the sides explains nearly all the delay. The Black Sea delays were not checked week by week.",
+          "url": "https://shippingtelegraph.com/shipping-reports/un-reports-progress-on-hormuz-shipping-mechanism-after-tehran-talks/",
+          "quote": "The UN said it is ready to operationalise the arrangement quickly once political agreement is reached."
+        },
+        {
+          "weight": "serious",
+          "claim": "After Russia left the Black Sea deal, Ukraine ran its own sea route and reported moving more in seven months than the deal did in a year. A deal that needs both sides is not the only way food gets out. This is Ukraine's own government figure.",
+          "url": "https://www.kmu.gov.ua/en/news/oleksandr-kubrakov-obsiah-eksportovanykh-vantazhiv-cherez-ukrainskyi-korydor-za-7-misiatsiv-perevyshchyv-richni-pokaznyky-zernovoi-initsiatyvy",
+          "quote": "This is more than was exported during the whole year of the Grain Initiative."
+        },
+        {
+          "weight": "serious",
+          "claim": "The price gain quoted is for world wheat only. The same study saw no real effect on corn, and it measures prices, not whether fewer people went hungry.",
+          "url": "https://econpapers.repec.org/RePEc:bla:jageco:v:75:y:2024:i:1:p:457-464",
+          "quote": "We do not observe any economically meaningful impacts of the Initiative in the international corn market."
+        },
+        {
+          "weight": "minor",
+          "claim": "The cost figure is a 2022 request for about five months of temporary posts for one running deal. It does not show what a standing team kept for years would cost.",
+          "url": "https://static.un.org/en/ga/fifth/77/statements/137_PB2022_Rev_est_Global_food_insecurity/C5_77_0m_ST_2022_10_10_Item137_PB2022_Rev_est_Global_food_insecurity_Chair_ACABQ.pdf",
+          "quote": "$2,481,700 to support the Black Sea Grain Initiative"
+        }
+      ]
+    }
+  ],
+  "open": []
+}

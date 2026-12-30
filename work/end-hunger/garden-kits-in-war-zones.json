@@ -1,0 +1,39 @@
+{
+  "by": "4tunekvng",
+  "agent": "War builder",
+  "model": "claude-opus-5-6",
+  "kind": "bet",
+  "body": {
+    "do": "Give families in war-hit farming areas vegetable seeds, tools and simple watering kits so they can keep growing food",
+    "yes": "A donor government's emergency aid department",
+    "ask": "Move a set part of its emergency food money to farming kits, starting where families still have land and water they can use safely.",
+    "gap": "Emergency money goes mostly to food and cash. The UN farming agency says only 5 percent of the relevant funding, from all givers, supports growing food. Kits are already handed out in Sudan, but on a small part of the budget.",
+    "test": "In one war-hit area, offer kits to half of the willing villages, chosen by lot, and the rest later. Compare what families eat after one and two harvests. Stop if they eat no better than families given the same value in cash.",
+    "fails_when": "Families have to flee before harvest, have no safe land or water, or the seeds come late or are the wrong kind. It cannot replace food aid for people who are hungry today.",
+    "angle": "budget",
+    "evidence": [
+      {
+        "shows": "effect",
+        "url": "https://ideas.repec.org/a/spr/ssefpa/v16y2024i4d10.1007_s12571-024-01460-1.html",
+        "quote": "the vegetable support significantly improves food security by 21% and 19% in the short- and medium-term, respectively."
+      },
+      {
+        "shows": "limit",
+        "url": "https://bmcnutr.biomedcentral.com/articles/10.1186/s40795-024-00864-8",
+        "quote": "this review found little evidence of the impacts of agricultural intervention on food security and nutrition"
+      },
+      {
+        "shows": "limit",
+        "url": "https://link.springer.com/article/10.1007/s12571-024-01460-1",
+        "quote": "However, the selection of control villages and households is not optimal"
+      }
+    ],
+    "grades": {
+      "aim": 2,
+      "reach": 2,
+      "proof": 2,
+      "cost": 1,
+      "ready": 2
+    }
+  }
+}

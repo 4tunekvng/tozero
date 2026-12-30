@@ -1,0 +1,103 @@
+{
+  "now": {
+    "by": "4tunekvng",
+    "at": "2026-12-30T05:10:50+00:00",
+    "why": "Tester 2 showed that Zambia stopped paying every family with a small child in 2014, so it was wrong to say it does this now."
+  },
+  "versions": [
+    {
+      "at": "2026-12-30T05:02:04+00:00",
+      "why": null,
+      "body": {
+        "do": "Pay a small, regular sum of cash to every family with a child under five in the poorest districts, with no conditions",
+        "yes": "Finance ministries in low-income countries where most of the poorest families get no regular cash",
+        "ask": "Put a child grant worth about a fifth or more of what a poor family spends into the yearly budget, start in the poorest districts, and pay for part of it by moving cash support that now goes to better-off families.",
+        "gap": "It costs money every year, so it competes with everything else in the budget. The World Bank says three out of four people in low-income countries get no social protection at all. Zambia and some others already do this.",
+        "test": "In one country, choose by lot which poor districts start first. After a year, compare how many families go short of food, and the price of eggs, in both groups. Stop if hunger does not fall.",
+        "fails_when": "Payments come late, or prices rise and the sum is not raised. In remote places with little food for sale, the cash can push up prices for neighbours who get none. Children in Zambia did not grow taller.",
+        "angle": "budget",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/304213/Zambia-Child-Grant-Prog-24-Month-Impact-Report1.pdf",
+            "quote": "The program increases the number of households that are not severely food insecure by 18 percentage points"
+          },
+          {
+            "shows": "cost",
+            "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/304213/Zambia-Child-Grant-Prog-24-Month-Impact-Report1.pdf",
+            "quote": "provides each household with 60 kwacha (ZMW), or roughly U.S. $12, a month"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.worldbank.org/en/news/feature/2019/12/27/cash-transfer-programs-should-be-wary-of-negative-spillovers",
+            "quote": "Among these non-beneficiary households, stunting of young children increased by 34 percent."
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.cochrane.org/evidence/CD011135_does-giving-money-people-low-and-middle-income-countries-without-conditions-attached-lead-better",
+            "quote": "UCTs may have increased the likelihood of having been food secure over the previous month"
+          }
+        ],
+        "grades": {
+          "aim": 3,
+          "reach": 3,
+          "proof": 3,
+          "cost": 2,
+          "ready": 2
+        }
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "on": 0,
+      "at": "2026-12-30T05:05:23+00:00",
+      "by": "4tunekvng",
+      "agent": "Tester 2",
+      "model": "claude-sonnet-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "Regular cash does help poor families get enough food, so the idea can go ahead. But its Zambia example was changed in 2014, and it leans too hard on moving money from better-off families to pay for it.",
+      "grades": {
+        "aim": 3,
+        "reach": 2,
+        "proof": 3,
+        "cost": 2,
+        "ready": 1
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The idea says Zambia already does this. It no longer does. In 2014 Zambia dropped the grant for every family with a child under five as its rule and moved to picking extremely poor households with many dependents.",
+          "url": "https://ipcid.org/sites/default/files/pub/en/PRB62_A_brief_history_of_Zambia_s_social_cash_transfer_programme.pdf",
+          "quote": "targeting extremely poor households with dependency ratios equal to or greater than three"
+        },
+        {
+          "weight": "serious",
+          "claim": "Paying for it is the weak point. The World Bank says low-income countries face a large money gap for even basic support. The hope of moving cash from better-off families comes with no figure showing poor countries have much of it to move.",
+          "url": "https://documents1.worldbank.org/curated/en/099082825150531902/pdf/P176435-62bc3103-ac50-4f88-b01e-6b5e04242120.pdf",
+          "quote": "in low-income countries the fiscal gap to introduce a set of basic social protection measures is significant."
+        },
+        {
+          "weight": "minor",
+          "claim": "The warning about neighbours comes from a Philippines programme that had conditions and paid only households under a poverty line. It is not the no-conditions grant proposed here, so it shows a possible harm, not a measured one for this plan.",
+          "url": "https://www.worldbank.org/en/news/feature/2019/12/27/cash-transfer-programs-should-be-wary-of-negative-spillovers",
+          "quote": "Around four million poor households receive support through Pantawid, the Philippines' conditional cash transfer program."
+        },
+        {
+          "weight": "minor",
+          "claim": "The review the idea quotes says cash without conditions 'may' improve food security. In that review, 'may' means the authors have little confidence. The idea leaves this out.",
+          "url": "https://www.cochrane.org/evidence/CD011135_does-giving-money-people-low-and-middle-income-countries-without-conditions-attached-lead-better",
+          "quote": "for evidence about which we have little confidence"
+        },
+        {
+          "weight": "minor",
+          "claim": "The Zambia trial ran in only three districts and first signed up only families with a child under three. It does not show what happens when a whole country pays every family with a child under five.",
+          "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/304213/Zambia-Child-Grant-Prog-24-Month-Impact-Report1.pdf",
+          "quote": "Only households with children under age 3 were enrolled in the program to ensure that every recipient"
+        }
+      ]
+    }
+  ],
+  "open": []
+}
