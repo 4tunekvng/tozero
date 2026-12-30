@@ -71,7 +71,8 @@ def test_the_guessing_game_plays_what_the_simulation_finds_now():
       say(T.guesses(w, rows));
     """)
     trial = json.loads((ROOT / "site/trial.json").read_text("utf-8"))
-    assert len(now) > 5 and set(trial["guess"]) == {f"{r['plan']}/{r['id']}-{r['T']}" for r in trial["rows"]}
+    rows = {f"{r['plan']}/{r['id']}-{r['T']}" for r in trial["rows"]}
+    assert len(now) > 5 and rows - set(trial["guess"]) == {"agreement/SSD-2012"}  # one year on record
     for key, g in now.items():
         assert trial["guess"][key]["piles"] == g["piles"] and trial["guess"][key]["was"] == g["was"], key
     for key, g in trial["guess"].items():

@@ -189,6 +189,8 @@ export function guesses(w, rows) {
     // For war the computer is told what was tried. It has no rule for what a food program does.
     const o = seen[(food ? "food" : plan) + T] ??= run(w, learn(w, k.warYear, k.hungerYear), { ...k, runs: RUNS, seed: T, plan: food ? undefined : (c, y) =>
       y >= T && (plan === "peacekeepers" || y < T + 5) && all.some(a => a.plan === plan && a.T === T && a.id === c.id) ? (plan === "peacekeepers" ? { guard: 1 } : { sign: 1 }) : undefined });
+    // Five years against five years: a country with fewer on record is left out.
+    if (!food && [-5, -4, -3, -2, -1, ...AHEAD].some(k => w.c[i].L[T + k - f] == null)) continue;
     const before = food ? w.c[i].raw[T - 2 - f] / 10 : recorded(w, i, T - 5, T - 1), after = food ? w.c[i].raw[T + 5 - f] / 10 : recorded(w, i, T + 1, T + 5);
     const worlds = food ? Array.from(o.hunger[T + 5][i], x => x * 100) : five(w, o, i, T), cut = CUT[food ? "hunger" : "war"], piles = [0, 0, 0];
     for (const x of worlds) piles[pile(x, before, cut)]++;
