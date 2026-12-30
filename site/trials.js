@@ -175,6 +175,28 @@ export function tried(w, moves, first = 1996) {
   return { rows, left, plans };
 }
 
+// The guessing game: did it go down, stay about the same, or go up? Killing is five years before
+// against five years after. Hunger is the last count before against the count five years on.
+export const CUT = { war: 0.25, hunger: 0.1 };
+export const pile = (after, before, cut) => after < before * (1 - cut) ? 0 : after > before * (1 + cut) ? 2 : 1;
+const sum = a => a.reduce((s, x) => s + Math.expm1(x ?? 0), 0);
+export const five = (w, o, i, T) => Array.from(o.war[T + 1][i], (_, r) => sum(AHEAD.map(k => o.war[T + k][i][r])));
+export const recorded = (w, i, from, to) => sum(w.c[i].L.slice(from - w.first, to + 1 - w.first));
+export function guesses(w, rows) {
+  const all = starts(w), seen = {}, out = {};
+  for (const { plan, id, T, food } of rows) {
+    const i = w.at[id], k = known(T), f = w.first;
+    // For war the computer is told what was tried. It has no rule for what a food program does.
+    const o = seen[(food ? "food" : plan) + T] ??= run(w, learn(w, k.warYear, k.hungerYear), { ...k, runs: RUNS, seed: T, plan: food ? undefined : (c, y) =>
+      y >= T && (plan === "peacekeepers" || y < T + 5) && all.some(a => a.plan === plan && a.T === T && a.id === c.id) ? (plan === "peacekeepers" ? { guard: 1 } : { sign: 1 }) : undefined });
+    const before = food ? w.c[i].raw[T - 2 - f] / 10 : recorded(w, i, T - 5, T - 1), after = food ? w.c[i].raw[T + 5 - f] / 10 : recorded(w, i, T + 1, T + 5);
+    const worlds = food ? Array.from(o.hunger[T + 5][i], x => x * 100) : five(w, o, i, T), cut = CUT[food ? "hunger" : "war"], piles = [0, 0, 0];
+    for (const x of worlds) piles[pile(x, before, cut)]++;
+    out[`${plan}/${id}-${T}`] = { before, after, piles, says: piles.indexOf(Math.max(...piles)), was: pile(after, before, cut) };
+  }
+  return out;
+}
+
 // The same five-year hunger test, starting from the number the UN had printed at the time.
 export function asPrinted(w, moves) {
   const f = w.first, out = [];

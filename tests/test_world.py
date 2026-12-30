@@ -65,6 +65,20 @@ def test_the_page_shows_what_the_tests_find_now():
             assert abs(shown[part][key] - now[part][key]) < 1e-3, (part, key)
 
 
+def test_the_guessing_game_plays_what_the_simulation_finds_now():
+    now = node("""
+      const w = E.load(read("past.json")), rows = read("trial.json").rows.filter(r => r.T === 2013);
+      say(T.guesses(w, rows));
+    """)
+    trial = json.loads((ROOT / "site/trial.json").read_text("utf-8"))
+    assert len(now) > 5 and set(trial["guess"]) == {f"{r['plan']}/{r['id']}-{r['T']}" for r in trial["rows"]}
+    for key, g in now.items():
+        assert trial["guess"][key]["piles"] == g["piles"] and trial["guess"][key]["was"] == g["was"], key
+    for key, g in trial["guess"].items():
+        assert sum(g["piles"]) == 200 and g["before"] > 0, key
+        assert g["was"] == (0 if g["after"] < g["before"] else 2) or abs(g["after"] / g["before"] - 1) <= .2501, key
+
+
 def test_a_plan_that_cuts_killing_cuts_it_and_a_plan_that_does_nothing_changes_nothing():
     cut, nothing = node("""
       const w = E.load(read("past.json")), go = plan => T.ahead(w, "NGA", { runs: 200, plan }).total[1], base = go();

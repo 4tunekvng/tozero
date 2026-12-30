@@ -191,3 +191,11 @@ export async function pulls(fresh) {
 }
 export const blind = () => !!kept.failed;
 export const working = async () => (await pulls()).filter(p => p.draft && p.on && Date.now() - new Date(p.at) < 2 * 36e5);
+
+// "Read this to me": the browser's own voice reads the card.
+export function aloud() {
+  const b = $('hear'); b.hidden = !('speechSynthesis' in self);
+  b.onclick = () => { const s = speechSynthesis; if (s.speaking) { s.cancel(); return; }
+    const u = new SpeechSynthesisUtterance([...$('text').querySelectorAll('h1,.big,.state,.row span')].map(x => x.innerText).join('. '));
+    u.rate = .95; u.onend = u.onerror = () => b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-pressed', 'true'); s.speak(u); };
+}
