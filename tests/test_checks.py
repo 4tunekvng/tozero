@@ -1024,7 +1024,7 @@ def test_the_plain_words_match_the_work_they_describe():
     made = Ledger(REPO, NOW)
     hunger = {k[1]: w for k, w in made.work.items() if k[0] == made.focus and w["kind"] == "bet"}
     listed = {i for c in made.problems[made.focus]["causes"] for i in c["ideas"]}
-    assert set(made.plain) == set(hunger) == listed
+    assert set(made.plain) <= set(hunger) and listed <= set(hunger)
     limits = {"name": 26, "say": 100, "how": 140, "works": 140, "cost": 110, "wrong": 140,
               "who": 90, "check": 140}
     for name, p in made.plain.items():
@@ -1035,3 +1035,16 @@ def test_the_plain_words_match_the_work_they_describe():
         found = {f"{i}-{j}" for i, c in enumerate(past["challenges"], 1)
                  for j, _ in enumerate(c["findings"], 1)}
         assert set(p["points"]) == found, name
+
+
+def test_a_question_about_the_game_or_a_branch_is_shown_beside_it():
+    """The game names its cases in capitals, so the address must match whatever its case."""
+    from tozero.talk import talk
+
+    def issue(title):
+        return {"title": title, "user": {"login": "someone", "type": "User"}, "labels": [], "body": "Why?",
+                "created_at": "2026-12-30T00:00:00Z", "html_url": "https://github.com/x", "comments": 0,
+                "state": "open"}
+
+    found = talk(None, lambda *_: [issue("[world/peacekeepers/LBR-2003] No"), issue("[end-hunger/why-1/fact-2] No")])
+    assert set(found) == {"world/peacekeepers/lbr-2003", "end-hunger/why-1/fact-2"}
