@@ -1,0 +1,44 @@
+{
+  "by": "4tunekvng",
+  "agent": "Weather builder",
+  "model": "claude-opus-5-6",
+  "kind": "bet",
+  "body": {
+    "do": "Teach farmers in dry lands to dig half-moon banks that hold rain, and to put manure or compost in them",
+    "yes": "Environment and agriculture ministries in the dry Sahel countries of Africa",
+    "ask": "Make a short hands-on lesson in digging half-moons and feeding them with manure or compost a standard part of village farm visits before each rainy season, paid from land repair budgets.",
+    "gap": "Half-moons are an old method, yet in Niger only about 4 in 100 households in the comparison villages used them. Many farmers do not know how to build them correctly. The trial found that adding cash to the lesson did not add users.",
+    "test": "In one country other than Niger, teach 50 villages picked by lot and compare them with 50 others. After two harvests, count the half-moons still in use, the grain grown and how often families skip meals.",
+    "fails_when": "Families have no spare worker for the hard digging, no manure, or no right to keep the land. The harvest gain is small, and the fall in failed crops was seen only in the first year.",
+    "angle": "cheaper",
+    "evidence": [
+      {
+        "shows": "effect",
+        "url": "https://www.povertyactionlab.org/print/pdf/node/2279",
+        "quote": "farmers in participating villages were 91 percentage points more likely to adopt demi-lunes"
+      },
+      {
+        "shows": "effect",
+        "url": "https://www.atai-research.org/wp-content/uploads/2022/01/Aker-Jenny-C-and-B.-Kelsey-Jack.-Harvesting-the-Rain-The-Adoption-of-Environmental-Technologies-in-the-Sahel-December-2023.pdf",
+        "quote": "an 80 to 90-kg increase in the amount produced and an additional USD 34-37 in revenues per year"
+      },
+      {
+        "shows": "cost",
+        "url": "https://www.atai-research.org/wp-content/uploads/2022/01/Aker-Jenny-C-and-B.-Kelsey-Jack.-Harvesting-the-Rain-The-Adoption-of-Environmental-Technologies-in-the-Sahel-December-2023.pdf",
+        "quote": "spent approximately USD 15 on labor for demi-lune construction in the first year"
+      },
+      {
+        "shows": "limit",
+        "url": "https://www.atai-research.org/wp-content/uploads/2022/01/Aker-Jenny-C-and-B.-Kelsey-Jack.-Harvesting-the-Rain-The-Adoption-of-Environmental-Technologies-in-the-Sahel-December-2023.pdf",
+        "quote": "the private benefits outweighed the private costs by a little over USD 3"
+      }
+    ],
+    "grades": {
+      "aim": 2,
+      "reach": 2,
+      "proof": 2,
+      "cost": 2,
+      "ready": 2
+    }
+  }
+}

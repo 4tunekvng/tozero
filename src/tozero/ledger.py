@@ -22,7 +22,7 @@ from .kinds import BIG, KINDS, Context, find_quote, grades, need, words
 from .sources import Refused, read_page, tidy
 
 NEEDED = 2  # vouched owners who must agree before a piece stands or breaks
-WAITING_LIMIT = {True: 10, False: 3}  # vouched or not: pieces waiting for review at once
+WAITING_LIMIT = {True: 30, False: 3}  # vouched or not: pieces waiting for review at once
 VERDICTS = ("holds", "breaks")
 LOGIN = re.compile(r"[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}", re.IGNORECASE)
 UNREVIEWED = ("forecast", "call", "expert")  # settled by what happens, or by who signed
@@ -79,6 +79,11 @@ class Ledger:
     @cached_property
     def settings(self) -> dict:
         return self._json("goals.json")
+
+    @cached_property
+    def plain(self) -> dict[str, dict]:
+        """idea -> the same idea in words a child can read. `of` is the version it describes."""
+        return self._json("plain.json")
 
     @cached_property
     def problems(self) -> dict[str, dict]:

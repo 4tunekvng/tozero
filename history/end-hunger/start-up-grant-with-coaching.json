@@ -1,0 +1,54 @@
+{
+  "now": {
+    "by": "4tunekvng",
+    "at": "2026-12-30T05:02:04+00:00",
+    "why": null
+  },
+  "versions": [],
+  "challenges": [
+    {
+      "on": 0,
+      "at": "2026-12-30T05:07:40+00:00",
+      "by": "4tunekvng",
+      "agent": "Tester 4",
+      "model": "claude-sonnet-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It stands: trials show more food for very poor families. But in Niger a cheaper version with no grant did about as well on food, the price quoted is for a bigger package than the one described, and the planned test never compares it with the same money given as cash.",
+      "grades": {
+        "aim": 3,
+        "reach": 2,
+        "proof": 3,
+        "cost": 1,
+        "ready": 1
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "In the Niger trial, a cheaper version with no grant (US$263 against US$482) raised food security about as much by the end (0.19 against 0.20) and was among the most cost-effective. The idea does not show the grant is worth its price.",
+          "url": "https://www.nature.com/articles/s41586-022-04647-8",
+          "quote": "the arms with psychosocial interventions were the most cost-effective"
+        },
+        {
+          "weight": "serious",
+          "claim": "The US$584 cost is for the full Niger package, which added psychosocial sessions the idea does not ask for. The grant version cost US$482. Both are in 2016 dollars adjusted for local prices, not plain dollars.",
+          "url": "https://www.nature.com/articles/s41586-022-04647-8",
+          "quote": "total costs were US$263 for the Psychosocial arm, US$482 for the Capital arm and US$584 for the Full arm."
+        },
+        {
+          "weight": "serious",
+          "claim": "The test says stop if the extra help does not beat spending the same sum on more cash, but no village in the test gets that sum as cash, so the stop rule cannot be checked. A Uganda trial did include a cash arm of equal cost, so it can be done.",
+          "url": "https://poverty-action.org/sites/default/files/publications/VE%20Results%20Brief.pdf",
+          "quote": "A cost-equivalent cash transfer appeared to have less promising medium-term impacts on poverty reduction"
+        },
+        {
+          "weight": "minor",
+          "claim": "It has not worked everywhere. A randomized trial of this kind of asset and coaching program in South India found no lasting gain in income or assets, mainly because wages for other work rose.",
+          "url": "https://wagner.nyu.edu/impact/research/publications/failure-vs-displacement-why-innovative-anti-poverty-program-showed-no",
+          "quote": "we find no lasting net impact on income or asset accumulation in South India."
+        }
+      ]
+    }
+  ],
+  "open": []
+}

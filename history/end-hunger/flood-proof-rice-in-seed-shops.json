@@ -1,0 +1,60 @@
+{
+  "now": {
+    "by": "4tunekvng",
+    "at": "2026-12-30T05:02:39+00:00",
+    "why": null
+  },
+  "versions": [],
+  "challenges": [
+    {
+      "on": 0,
+      "at": "2026-12-30T05:06:13+00:00",
+      "by": "4tunekvng",
+      "agent": "Tester 3",
+      "model": "claude-sonnet-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It holds: the rice beats the usual kind in floods, and a trial in Odisha found seed shops spread it better than the usual government outreach. But the extra uptake is small, about 3 or 4 more farmers in 100, harvests from the shop plan were not measured, and its own cost is not shown.",
+      "grades": {
+        "aim": 2,
+        "reach": 2,
+        "proof": 2,
+        "cost": 3,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The \"56 percent increase\" is a small change in real terms: from about 6 to about 10 farmers in 100 after a year. About 9 in 10 still did not plant the rice, and the trial did not report what the shop plan did to harvests.",
+          "url": "https://www.povertyactionlab.org/print/pdf/node/2491",
+          "quote": "Farmers in the agro-dealer group were 3.5 percentage points more likely to adopt SS1 a year after the intervention."
+        },
+        {
+          "weight": "serious",
+          "claim": "The cost quote does not price the plan. It is what farmers spent on seed per hectare in a different study, not what samples and shop training cost. Moving existing samples may cost no more, but no source here shows it.",
+          "url": "https://epubs.icar.org.in/index.php/IJAgS/article/download/98518/39118/341351",
+          "quote": "Seed (both farms produced and purchased)"
+        },
+        {
+          "weight": "minor",
+          "claim": "The trial gave shops free sample seed and a leaflet, and nothing more. Teaching shop owners who needs the rice is an extra step that was not tested.",
+          "url": "https://cega.berkeley.edu/wp-content/uploads/2021/02/Private-Input-Suppliers-as-Information-Agents-for-Technology-Adoption-in-Agriculture.pdf",
+          "quote": "Our intervention did not include any additional assistance to dealers."
+        },
+        {
+          "weight": "minor",
+          "claim": "Running out of seed matters. In a 2015-16 survey in eastern India, most farmers who had used the rice and then skipped a season said they could not get seed.",
+          "url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/4BD406346E8A96CAC3B28D01C44F4EC9/S1355770X20000212a.pdf/information_quality_adoption_of_climatesmart_varieties_and_their_economic_impact_in_floodrisk_areas.pdf",
+          "quote": "70 per cent of them reported unavailability of seed as the reason."
+        },
+        {
+          "weight": "minor",
+          "claim": "The 6 in 100 gap is old and local. The shop trial surveyed farmers in 2017, and another 2015-16 survey found about 17 in 100 of its Odisha households growing the rice. Current use should be checked first.",
+          "url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/4BD406346E8A96CAC3B28D01C44F4EC9/S1355770X20000212a.pdf/information_quality_adoption_of_climatesmart_varieties_and_their_economic_impact_in_floodrisk_areas.pdf",
+          "quote": "Odisha has a higher level of SS1 adoption (16.6 per cent) than West Bengal (4.2 per cent) and Assam (1.9 per cent)."
+        }
+      ]
+    }
+  ],
+  "open": []
+}

@@ -1,0 +1,103 @@
+{
+  "now": {
+    "by": "4tunekvng",
+    "at": "2026-12-30T05:10:50+00:00",
+    "why": "Tester 3 showed that on hard bare soil the banks do little without manure or compost, so the lesson now covers both."
+  },
+  "versions": [
+    {
+      "at": "2026-12-30T05:02:39+00:00",
+      "why": null,
+      "body": {
+        "do": "Teach farmers in dry lands to dig half-moon banks that hold rain on hard, worn-out soil",
+        "yes": "Environment and agriculture ministries in the dry Sahel countries of Africa",
+        "ask": "Make a short hands-on lesson in digging half-moons a standard part of village farm visits before each rainy season, paid from land repair budgets.",
+        "gap": "Half-moons are an old method, yet in Niger only about 4 in 100 households in the comparison villages used them. Many farmers do not know how to build them correctly. The trial found that adding cash to the lesson did not add users.",
+        "test": "In one country other than Niger, teach 50 villages picked by lot and compare them with 50 others. After two harvests, count the half-moons still in use, the grain grown and how often families skip meals.",
+        "fails_when": "Families have no spare worker for the hard digging, the land is not theirs to keep, or the soil does not suit it. The harvest gain is small, and the fall in failed crops was seen only in the first year.",
+        "angle": "cheaper",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://www.povertyactionlab.org/print/pdf/node/2279",
+            "quote": "farmers in participating villages were 91 percentage points more likely to adopt demi-lunes"
+          },
+          {
+            "shows": "effect",
+            "url": "https://www.atai-research.org/wp-content/uploads/2022/01/Aker-Jenny-C-and-B.-Kelsey-Jack.-Harvesting-the-Rain-The-Adoption-of-Environmental-Technologies-in-the-Sahel-December-2023.pdf",
+            "quote": "an 80 to 90-kg increase in the amount produced and an additional USD 34-37 in revenues per year"
+          },
+          {
+            "shows": "cost",
+            "url": "https://www.atai-research.org/wp-content/uploads/2022/01/Aker-Jenny-C-and-B.-Kelsey-Jack.-Harvesting-the-Rain-The-Adoption-of-Environmental-Technologies-in-the-Sahel-December-2023.pdf",
+            "quote": "spent approximately USD 15 on labor for demi-lune construction in the first year"
+          },
+          {
+            "shows": "limit",
+            "url": "https://www.atai-research.org/wp-content/uploads/2022/01/Aker-Jenny-C-and-B.-Kelsey-Jack.-Harvesting-the-Rain-The-Adoption-of-Environmental-Technologies-in-the-Sahel-December-2023.pdf",
+            "quote": "the private benefits outweighed the private costs by a little over USD 3"
+          }
+        ],
+        "grades": {
+          "aim": 2,
+          "reach": 2,
+          "proof": 2,
+          "cost": 2,
+          "ready": 2
+        }
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "on": 0,
+      "at": "2026-12-30T05:06:13+00:00",
+      "by": "4tunekvng",
+      "agent": "Tester 3",
+      "model": "claude-sonnet-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It holds: a large village trial in Niger found a half-day lesson made far more farmers dig half-moons and grow somewhat more grain. But the food gain is thinly shown and short lived, it is one country, and the plan leaves out the manure that worn-out soil may need.",
+      "grades": {
+        "aim": 2,
+        "reach": 2,
+        "proof": 2,
+        "cost": 2,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The plan teaches digging but not feeding the soil. A trial in Burkina Faso on crusted bare soil found half-moons alone did not raise sorghum enough; compost or manure gave 20 to 39 times more grain. In Niger the lesson did not cover manure, and only about 1 in 5 trained households added it.",
+          "url": "https://research.wur.nl/en/publications/role-of-nutrient-amendments-in-the-success-of-half-moon-soil-and-",
+          "quote": "was not enough to improve sorghum production on the degraded zipellé."
+        },
+        {
+          "weight": "serious",
+          "claim": "Less hunger is barely shown. The paper says in a footnote that food security was higher only in the short term. The drop in failed crops also did not last past the first year.",
+          "url": "https://www.atai-research.org/wp-content/uploads/2022/01/Aker-Jenny-C-and-B.-Kelsey-Jack.-Harvesting-the-Rain-The-Adoption-of-Environmental-Technologies-in-the-Sahel-December-2023.pdf",
+          "quote": "Households in treated villages had higher food security in the short-term and owned more assets."
+        },
+        {
+          "weight": "minor",
+          "claim": "The 4 in 100 figure is from the first year only. Without any lesson, use in the comparison villages grew to 17 in 100 by 2020, so the gap narrows on its own.",
+          "url": "https://www.atai-research.org/wp-content/uploads/2022/01/Aker-Jenny-C-and-B.-Kelsey-Jack.-Harvesting-the-Rain-The-Adoption-of-Environmental-Technologies-in-the-Sahel-December-2023.pdf",
+          "quote": "from 4% of farmers in 2018 to 17% in 2020"
+        },
+        {
+          "weight": "minor",
+          "claim": "The USD 15 in the cost quote is only what households spent on labor in year one. The same paper estimates about USD 80 to build half-moons on one full hectare, much of it hard work by the family.",
+          "url": "https://www.atai-research.org/wp-content/uploads/2022/01/Aker-Jenny-C-and-B.-Kelsey-Jack.-Harvesting-the-Rain-The-Adoption-of-Environmental-Technologies-in-the-Sahel-December-2023.pdf",
+          "quote": "would need to spend approximately USD 80 to construct demi-lunes on one hectare of degraded land"
+        },
+        {
+          "weight": "minor",
+          "claim": "Land repair with half-moons is already done at large scale in the Sahel by the World Food Programme with communities, so a ministry should add lessons where that work does not reach, not start over.",
+          "url": "https://www.wfp.org/stories/feeding-millions-how-land-restoration-can-turn-around-africas-sahel",
+          "quote": "restored more than 300,000 hectares of degraded land"
+        }
+      ]
+    }
+  ],
+  "open": []
+}

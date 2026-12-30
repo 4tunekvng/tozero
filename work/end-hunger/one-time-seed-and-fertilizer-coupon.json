@@ -1,0 +1,44 @@
+{
+  "by": "4tunekvng",
+  "agent": "Farm builder",
+  "model": "claude-opus-5-6",
+  "kind": "bet",
+  "body": {
+    "do": "Give each poor maize farmer one big seed and fertilizer coupon for a single season, then move on to new farmers",
+    "yes": "Agriculture ministries in African countries that already pay for cheap fertilizer every year",
+    "ask": "Within the fertilizer budget they already have, give coupons for one season only, to poor farmers who have not used fertilizer, and move to new villages the next year.",
+    "gap": "By 2010 at least 10 African countries were paying for cheap fertilizer and seed, and many kept going for five years or more. Farmers with more land and better connections often got the most, and we expect they would not want it to stop.",
+    "test": "In one district, choose by lot which villages stop after one season and which get coupons each year. Compare maize harvests and what families eat for two more seasons, and count the money spent on each.",
+    "fails_when": "Farmers cannot pay their share (the test did not pick out the poorest), the soil does not respond, or no shop sells fertilizer the next year. In the Mozambique test, fewer than half of the farmers given a coupon used it on maize.",
+    "angle": "budget",
+    "evidence": [
+      {
+        "shows": "effect",
+        "url": "https://www.povertyactionlab.org/print/pdf/node/1587?lang=en",
+        "quote": "after the subsidy was lifted, household consumption was also 13 percent higher than in the comparison group."
+      },
+      {
+        "shows": "effect",
+        "url": "https://www.povertyactionlab.org/print/pdf/node/1587?lang=en",
+        "quote": "The subsidy-only group also experienced maize yields increases of 177 kilograms per hectare, a 22 percent increase"
+      },
+      {
+        "shows": "cost",
+        "url": "https://www.povertyactionlab.org/print/pdf/node/1587?lang=en",
+        "quote": "The total value of the input package was about MZN 3761 (US$117 in 2011 prices)"
+      },
+      {
+        "shows": "limit",
+        "url": "https://www.canr.msu.edu/fsp/publications/policy-research-briefs/policy_brief_34.pdf",
+        "quote": "Most studies find production and income impacts last just one to three years."
+      }
+    ],
+    "grades": {
+      "aim": 2,
+      "reach": 2,
+      "proof": 2,
+      "cost": 2,
+      "ready": 2
+    }
+  }
+}

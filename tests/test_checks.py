@@ -899,8 +899,9 @@ def test_everything_in_the_repository_is_consistent():
         if len(key) == 1:
             assert key[0] in made.problems and past["open"]
             continue
-        assert made.work[key]["kind"] == "bet" and past["versions"] and past["now"]["why"]
-        assert past["versions"][-1]["body"] != made.work[key]["body"]
+        assert made.work[key]["kind"] == "bet" and (past["versions"] or past["challenges"])
+        assert bool(past["versions"]) == bool(past["now"]["why"])
+        assert not past["versions"] or past["versions"][-1]["body"] != made.work[key]["body"]
         for c in past["challenges"]:
             assert c["on"] < len(past["versions"]) or c["on"] == len(past["versions"]) and c["at"]
             assert c["on"] >= 0 and c["verdict"] in ("holds", "breaks")
@@ -1010,7 +1011,27 @@ def test_pages_do_not_share_an_id_with_the_shared_dialogs():
         return re.findall(r'\bid="([\w-]+)"', (REPO / "site" / name).read_text())
 
     shared = set(ids("app.js"))
-    for page in ("index.html", "world.html"):
+    for page in ("index.html", "world.html", "numbers.html"):
         own = [i for i in ids(page) if i != "run"]  # the run button is replaced, never doubled
         assert not shared & set(own), (page, shared & set(own))
-        assert len(own) == len(set(own)), page
+        text = (REPO / "site" / page).read_text().split('<script type="module">')[0]
+        still = re.findall(r'\bid="([\w-]+)"', text)
+        assert len(still) == len(set(still)), page
+
+
+def test_the_plain_words_match_the_work_they_describe():
+    """The tree shows these lines first, so a missing or stale one would mislead."""
+    made = Ledger(REPO, NOW)
+    hunger = {k[1]: w for k, w in made.work.items() if k[0] == made.focus and w["kind"] == "bet"}
+    listed = {i for c in made.problems[made.focus]["causes"] for i in c["ideas"]}
+    assert set(made.plain) == set(hunger) == listed
+    limits = {"name": 26, "say": 100, "how": 140, "works": 140, "cost": 110, "wrong": 140,
+              "who": 90, "check": 140}
+    for name, p in made.plain.items():
+        past = made.history.get(f"{made.focus}/{name}", {"versions": [], "challenges": []})
+        assert p["of"] == len(past["versions"]) + 1, f"{name}: these words are for an older text"
+        assert all(0 < len(p[k]) <= n for k, n in limits.items()), name
+        assert len(p["proof"]) == len(hunger[name]["body"]["evidence"]), name
+        found = {f"{i}-{j}" for i, c in enumerate(past["challenges"], 1)
+                 for j, _ in enumerate(c["findings"], 1)}
+        assert set(p["points"]) == found, name

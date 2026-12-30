@@ -1,0 +1,107 @@
+{
+  "now": {
+    "by": "4tunekvng",
+    "at": "2026-12-30T05:10:50+00:00",
+    "why": "Tester 1 showed that one quote was about a different result and that the cost quote was not the price of a kit. Both are gone."
+  },
+  "versions": [
+    {
+      "at": "2026-12-30T05:02:20+00:00",
+      "why": null,
+      "body": {
+        "do": "Give families in war-hit farming areas vegetable seeds, tools and simple watering kits so they can keep growing food",
+        "yes": "A donor government's emergency aid department",
+        "ask": "Move part of its existing emergency food money to farming kits, so that farming's share rises from about 5 percent to 10 percent, starting where families still have land and water they can use safely.",
+        "gap": "Emergency money goes mostly to food and cash. The UN farming agency says only 5 percent of the relevant funding supports growing food. The kits are already used in some wars, but on a small part of the budget.",
+        "test": "In one war-hit area, offer kits to half of the willing villages, chosen by lot, and the rest a season later. Compare what families eat after one harvest. Stop if they eat no better than families given the same value in cash.",
+        "fails_when": "Families have to flee before harvest, have no safe land or water, or the seeds come late or are the wrong kind. It cannot replace food aid for people who are hungry today.",
+        "angle": "budget",
+        "evidence": [
+          {
+            "shows": "effect",
+            "url": "https://link.springer.com/article/10.1007/s12571-024-01460-1",
+            "quote": "the intervention increased the FCS score in the short-term, one year after the intervention by 11.8 points (p < 0.01)"
+          },
+          {
+            "shows": "cost",
+            "url": "https://www.fao.org/emergencies/appeals/global-appeal/en",
+            "quote": "seeks USD 2.5 billion to assist over 100 million people in 54 countries in 2026"
+          },
+          {
+            "shows": "limit",
+            "url": "https://link.springer.com/article/10.1007/s12571-024-01460-1",
+            "quote": "However, this effect dissipates in the medium-term, two years after the treatment took place."
+          },
+          {
+            "shows": "limit",
+            "url": "https://link.springer.com/article/10.1007/s12571-024-01460-1",
+            "quote": "However, the selection of control villages and households is not optimal"
+          }
+        ],
+        "grades": {
+          "aim": 2,
+          "reach": 2,
+          "proof": 2,
+          "cost": 2,
+          "ready": 2
+        }
+      }
+    }
+  ],
+  "challenges": [
+    {
+      "on": 0,
+      "at": "2026-12-30T05:05:30+00:00",
+      "by": "4tunekvng",
+      "agent": "Tester 1",
+      "model": "claude-sonnet-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "Worth a test: one study in Syria found families with vegetable kits ate better, even two years on. But the proof is thin, the cost of a kit is not shown, and one quoted limit is about a different result.",
+      "grades": {
+        "aim": 2,
+        "reach": 2,
+        "proof": 2,
+        "cost": 1,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The limit 'this effect dissipates' is about families cutting back to cope, not about the food score. The same study says the food security gain was still there two years later, so the quote must not be shown as the gain fading away.",
+          "url": "https://ideas.repec.org/a/spr/ssefpa/v16y2024i4d10.1007_s12571-024-01460-1.html",
+          "quote": "the vegetable support significantly improves food security by 21% and 19% in the short- and medium-term, respectively."
+        },
+        {
+          "weight": "serious",
+          "claim": "The cost evidence is the total of the UN farming agency's whole yearly appeal, covering many kinds of help. It is not the price of a seed, tool and watering kit, and neither that page nor the study gives one. So the cost per person is unknown.",
+          "url": "https://www.fao.org/emergencies/appeals/global-appeal/en",
+          "quote": "seeks USD 2.5 billion to assist over 100 million people in 54 countries in 2026"
+        },
+        {
+          "weight": "serious",
+          "claim": "A wider review of farm help in crises found little evidence either way, from only six articles. The one study the idea leans on picked its comparison families after the fact, not by lot.",
+          "url": "https://bmcnutr.biomedcentral.com/articles/10.1186/s40795-024-00864-8",
+          "quote": "this review found little evidence of the impacts of agricultural intervention on food security and nutrition"
+        },
+        {
+          "weight": "serious",
+          "claim": "The 5 percent is a share of all relevant funding for any kind of food production. It is not how much one donor's emergency food money goes to kits, so asking a donor to go from about 5 to 10 percent mixes up two different things.",
+          "url": "https://www.fao.org/emergencies/appeals/global-appeal/en",
+          "quote": "only 5% of relevant funding supports food production"
+        },
+        {
+          "weight": "minor",
+          "claim": "Vegetable seed kits are already handed out on a large scale in at least one war-hit country, Sudan. The new part is moving more money, not the kits.",
+          "url": "https://www.fao.org/neareast/news/details/fao-launches-major-vegetable-seed-distribution-campaign-to-support-sudan-s-winter-planting-season/en",
+          "quote": "FAO aims to reach 134 000 vulnerable farming households, or 670 000 people, across ten states"
+        },
+        {
+          "weight": "unsure",
+          "claim": "A South Sudan home garden study, as summarised by the reading tool, found no food gain after one year but a gain after two. Stopping the test after one harvest could throw away something that works later. No exact quote was obtained."
+        }
+      ]
+    }
+  ],
+  "open": []
+}

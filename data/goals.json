@@ -1,424 +1,553 @@
 {
- "repo": "https://github.com/4tunekvng/tozero",
- "open": true,
- "focus": "end-hunger",
- "experts": [],
- "vouched": [
-  "4tunekvng"
- ],
- "doors": [
-  {
-   "problem": "end-hunger",
-   "bets": [],
-   "who": "The UN's expert panel on food security (HLPE-FSN)",
-   "what": "Asks everyone to comment on what its next reports should cover, and on their first drafts",
-   "state": "None open when last checked. In 2026 it held two, closing on 4 May and 15 June.",
-   "checked": "2026-12-28",
-   "url": "https://www.fao.org/cfs/cfs-hlpe/consultations/en"
-  },
-  {
-   "problem": "end-hunger",
-   "bets": [
-    "fortify-staple-foods"
-   ],
-   "who": "Kenya's National Treasury",
-   "what": "Has asked the public for ideas for the yearly Budget Statement, with food security among the topics",
-   "state": "The 2027 statement is due on 18 March. No call for ideas is open yet. In 2026 it closed on 8 May.",
-   "checked": "2026-12-28",
-   "url": "https://www.treasury.go.ke/sites/default/files/Notices/Public%20Notice%20Requesting%20Budget%20Tips%20on%20the%20Budget%20Statement%20for%20the%20FY%202026-27_0.pdf"
-  }
- ],
- "organizations": {},
- "angles": {
-  "copy": "Something proven in one place that others have not copied",
-  "rule": "A rule, ban or guideline that one body could change",
-  "cheaper": "The same result for less money",
-  "budget": "Money already in a budget that could do more",
-  "cause": "A cause further back, such as war, weather or prices",
-  "missed": "People the usual programs never reach",
-  "early": "Acting before the harm instead of after it",
-  "new": "Something new that a cheap test could settle"
- },
- "goals": [
-  {
-   "goal": 2,
-   "id": "end-hunger",
-   "how": "end hunger",
-   "aim": "End world hunger",
-   "name": "Hunger",
-   "figure": {
-    "value": 645000000,
-    "unit": "people are hungry",
-    "year": 2025,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "In 2025, an estimated 645 million people (7.8 per cent of the global population) were chronically undernourished"
-   },
-   "map": {
-    "measure": "% of people who are undernourished",
-    "worse": "high",
-    "series": "SN_ITK_DEFC",
-    "first": [
-     "ETH",
-     "ERI",
-     "SDN",
-     "SSD",
-     "BDI"
-    ]
-   },
-   "causes": [
+  "repo": "https://github.com/4tunekvng/tozero",
+  "open": true,
+  "focus": "end-hunger",
+  "experts": [],
+  "vouched": [
+    "4tunekvng"
+  ],
+  "doors": [
     {
-     "name": "War and violence",
-     "about": "Fighting stops farming, trade and aid.",
-     "ideas": []
+      "problem": "end-hunger",
+      "bets": [],
+      "who": "The UN's expert panel on food security (HLPE-FSN)",
+      "what": "Asks everyone to comment on what its next reports should cover, and on their first drafts",
+      "state": "None open when last checked. In 2026 it held two, closing on 4 May and 15 June.",
+      "checked": "2026-12-28",
+      "url": "https://www.fao.org/cfs/cfs-hlpe/consultations/en"
     },
     {
-     "name": "Floods, drought and heat",
-     "about": "One bad season can empty a home.",
-     "ideas": [
-      "cash-before-the-flood"
-     ]
-    },
-    {
-     "name": "No money for food",
-     "about": "Food is on sale and the family cannot buy it.",
-     "ideas": [
-      "school-meals-for-the-poorest",
-      "loans-for-the-hungry-season"
-     ],
-     "missing": "Regular cash for the poorest families"
-    },
-    {
-     "name": "Farms that grow too little",
-     "about": "Small farms feed the people most at risk.",
-     "ideas": [
-      "farm-advice-by-phone"
-     ]
-    },
-    {
-     "name": "Food that does not arrive",
-     "about": "Export bans, slow aid and high prices.",
-     "ideas": [
-      "buy-food-aid-nearby",
-      "stop-food-export-bans"
-     ]
-    },
-    {
-     "name": "Food without enough nutrition",
-     "about": "Enough to eat, but not what a body needs.",
-     "ideas": [
-      "fortify-staple-foods",
-      "vitamins-in-pregnancy",
-      "treat-wasting-in-the-village",
-      "daily-supplement-for-toddlers"
-     ]
+      "problem": "end-hunger",
+      "bets": [
+        "fortify-staple-foods"
+      ],
+      "who": "Kenya's National Treasury",
+      "what": "Has asked the public for ideas for the yearly Budget Statement, with food security among the topics",
+      "state": "The 2027 statement is due on 18 March. No call for ideas is open yet. In 2026 it closed on 8 May.",
+      "checked": "2026-12-28",
+      "url": "https://www.treasury.go.ke/sites/default/files/Notices/Public%20Notice%20Requesting%20Budget%20Tips%20on%20the%20Budget%20Statement%20for%20the%20FY%202026-27_0.pdf"
     }
-   ],
-   "causes_from": "Our own sorting. The UN food agency names conflict, weather, economic slowdowns and inequality as main drivers.",
-   "causes_url": "https://www.fao.org/agrifood-economics-policy/areas-of-work/fsn-resilience/en"
+  ],
+  "organizations": {},
+  "angles": {
+    "copy": "Something proven in one place that others have not copied",
+    "rule": "A rule, ban or guideline that one body could change",
+    "cheaper": "The same result for less money",
+    "budget": "Money already in a budget that could do more",
+    "cause": "A cause further back, such as war, weather or prices",
+    "missed": "People the usual programs never reach",
+    "early": "Acting before the harm instead of after it",
+    "new": "Something new that a cheap test could settle"
   },
-  {
-   "goal": 1,
-   "id": "end-poverty",
-   "how": "end extreme poverty",
-   "aim": "End extreme poverty",
-   "name": "Poverty",
-   "figure": {
-    "value": 826000000,
-    "unit": "people live on less than $3.00 a day",
-    "year": 2026,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "In 2026, an estimated 10 per cent of the world’s population – some 826 million people – still live in extreme poverty"
-   },
-   "map": {
-    "measure": "% of people living on less than $3.00 a day",
-    "worse": "high",
-    "series": "SI_POV_DAY1"
-   }
-  },
-  {
-   "goal": 16,
-   "id": "end-war",
-   "how": "end war",
-   "aim": "End war",
-   "name": "War",
-   "figure": {
-    "value": 190453,
-    "unit": "people were killed in war and organized violence",
-    "year": 2025,
-    "url": "https://ucdp.uu.se/downloads/",
-    "quote": "190,453 deaths, the sum of best estimates for January to December 2025 in data/ucdp_deaths_by_country_month.csv"
-   },
-   "map": {
-    "measure": "recorded deaths from organized violence in 2025",
-    "worse": "high",
-    "series": "UCDP"
-   }
-  },
-  {
-   "goal": 4,
-   "id": "end-illiteracy",
-   "how": "end illiteracy",
-   "aim": "End illiteracy",
-   "name": "Illiteracy",
-   "figure": {
-    "value": 754000000,
-    "unit": "adults cannot read",
-    "year": 2024,
-    "url": "https://unstats.un.org/sdgs/report/2025/Goal-04/",
-    "quote": "754 million adults remained illiterate in 2024, with women accounting for 63 per cent of the total"
-   },
-   "map": {
-    "measure": "% of people aged 15 and over who can read",
-    "worse": "low",
-    "series": "SE_ADT_LITR"
-   }
-  },
-  {
-   "goal": 3,
-   "id": "end-child-deaths",
-   "how": "end child deaths",
-   "aim": "End child deaths",
-   "name": "Child deaths",
-   "figure": {
-    "value": 4900000,
-    "unit": "children died before their fifth birthday",
-    "year": 2024,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "4.9 million children still died before their fifth birthday in 2024"
-   },
-   "map": {
-    "measure": "deaths before age five per 1,000 births",
-    "worse": "high",
-    "series": "SH_DYN_MORT"
-   }
-  },
-  {
-   "goal": 6,
-   "id": "safe-water",
-   "how": "get everyone safe water",
-   "aim": "Safe water for everyone",
-   "name": "Water",
-   "figure": {
-    "value": 2100000000,
-    "unit": "people lack safe drinking water at home",
-    "year": 2024,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "About 2.1 billion people (roughly one in four people) lack access to safely managed drinking water services"
-   },
-   "map": {
-    "measure": "% of people with safely managed drinking water",
-    "worse": "low",
-    "series": "SH_H2O_SAFE"
-   }
-  },
-  {
-   "goal": 11,
-   "id": "end-slums",
-   "how": "end slums",
-   "aim": "End slums",
-   "name": "Slums",
-   "figure": {
-    "value": 1160000000,
-    "unit": "people live in slums",
-    "year": 2024,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "the total number has surged to 1.16 billion worldwide (24.8 per cent of urban residents in 2024)"
-   },
-   "map": {
-    "measure": "% of city residents living in slums",
-    "worse": "high",
-    "series": "EN_LND_SLUM"
-   }
-  },
-  {
-   "goal": 5,
-   "id": "end-child-marriage",
-   "how": "end child marriage",
-   "aim": "End child marriage",
-   "name": "Child marriage",
-   "figure": {
-    "value": "1 in 5",
-    "unit": "young women were married as children",
-    "year": 2024,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "nearly one in five young women was married before the age of 18"
-   },
-   "map": {
-    "measure": "% of women aged 20 to 24 married before 18",
-    "worse": "high",
-    "series": "SP_DYN_MRBF18"
-   }
-  },
-  {
-   "goal": 7,
-   "id": "power-for-all",
-   "how": "get everyone electricity",
-   "aim": "Electricity for everyone",
-   "name": "Electricity",
-   "figure": {
-    "value": "8%",
-    "unit": "of the world has no electricity",
-    "year": 2024,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "From 2015 to 2024, global electricity access grew from 87 to 92 per cent"
-   },
-   "map": {
-    "measure": "% of people with electricity",
-    "worse": "low",
-    "series": "EG_ACS_ELEC"
-   }
-  },
-  {
-   "goal": 8,
-   "id": "work-for-the-young",
-   "how": "get every young person work or school",
-   "aim": "Work or school for every young person",
-   "name": "Work",
-   "figure": {
-    "value": "1 in 5",
-    "unit": "young people have no job, school or training",
-    "year": 2025,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "one in five young people globally is not in employment, education or training (NEET)"
-   },
-   "map": {
-    "measure": "% of people aged 15 to 24 not in work, school or training",
-    "worse": "high",
-    "series": "SL_TLF_NEET"
-   }
-  },
-  {
-   "goal": 9,
-   "id": "signal-for-all",
-   "how": "get a mobile signal everywhere",
-   "aim": "A mobile signal everywhere",
-   "name": "Signal",
-   "figure": {
-    "value": "4%",
-    "unit": "of people have no mobile broadband signal",
-    "year": 2025,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "By 2025, 5G networks covered 55 per cent of the world’s population, and mobile broadband reached 96 per cent"
-   },
-   "map": {
-    "measure": "% of people covered by at least a 3G signal",
-    "worse": "low",
-    "series": "IT_MOB_3GNTWK"
-   }
-  },
-  {
-   "goal": 10,
-   "id": "home-for-refugees",
-   "how": "get every refugee a safe home",
-   "aim": "A safe home for every refugee",
-   "name": "Refugees",
-   "figure": {
-    "value": 444,
-    "unit": "in every 100,000 people are refugees",
-    "year": 2025,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "the share of the world’s population living as refugees reached 444 per 100,000 people by mid-2025"
-   },
-   "map": {
-    "measure": "refugees from this country per 100,000 of its people",
-    "worse": "high",
-    "series": "SM_POP_REFG_OR"
-   }
-  },
-  {
-   "goal": 12,
-   "id": "end-food-waste",
-   "how": "end food waste",
-   "aim": "End food waste",
-   "name": "Food waste",
-   "figure": {
-    "value": 1050000000,
-    "unit": "tons of food are thrown away a year",
-    "year": 2022,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "Annual consumer food waste has surpassed 1.05 billion tons"
-   },
-   "map": {
-    "measure": "kg of food wasted per person a year",
-    "worse": "high",
-    "series": "AG_FOOD_WST_PC"
-   }
-  },
-  {
-   "goal": 13,
-   "id": "end-emissions",
-   "how": "end carbon emissions",
-   "aim": "End carbon emissions",
-   "name": "Emissions",
-   "figure": {
-    "value": 38100000000,
-    "unit": "tons of carbon dioxide from energy and industry",
-    "year": 2025,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "reached a record high of 38.1 gigatons (Gt) in 2025"
-   },
-   "map": {
-    "measure": "million tons of carbon dioxide from burning fuel",
-    "worse": "high",
-    "series": "EN_ATM_CO2"
-   }
-  },
-  {
-   "goal": 14,
-   "id": "end-overfishing",
-   "how": "end overfishing",
-   "aim": "End overfishing",
-   "name": "Oceans",
-   "figure": {
-    "value": "35.5%",
-    "unit": "of fish stocks are overfished",
-    "year": 2021,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "The latest global assessment in 2021 shows that 35.5 per cent of assessed stocks were overfished"
-   },
-   "map": {
-    "measure": "% of key marine wildlife areas that are protected",
-    "worse": "low",
-    "series": "ER_MRN_MPA"
-   }
-  },
-  {
-   "goal": 15,
-   "id": "end-extinction",
-   "how": "end extinction",
-   "aim": "End extinction",
-   "name": "Extinction",
-   "figure": {
-    "value": 48600,
-    "unit": "species face extinction",
-    "year": 2025,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "more than 48,600 species are facing extinction, and global extinction risk continues to worsen"
-   },
-   "map": {
-    "measure": "Red List Index, where 1 means no species at risk",
-    "worse": "low",
-    "series": "ER_RSK_LST"
-   }
-  },
-  {
-   "goal": 17,
-   "id": "everyone-online",
-   "how": "get everyone online",
-   "aim": "Everyone online",
-   "name": "Internet",
-   "figure": {
-    "value": "26%",
-    "unit": "of people are not online",
-    "year": 2025,
-    "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
-    "quote": "Internet access has surged from 40 to 74 per cent, connecting billions"
-   },
-   "map": {
-    "measure": "% of people using the internet",
-    "worse": "low",
-    "series": "IT_USE_ii99"
-   }
-  }
- ]
+  "goals": [
+    {
+      "goal": 2,
+      "id": "end-hunger",
+      "how": "end hunger",
+      "aim": "End world hunger",
+      "name": "Hunger",
+      "figure": {
+        "value": 645000000,
+        "unit": "people are hungry",
+        "year": 2025,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "In 2025, an estimated 645 million people (7.8 per cent of the global population) were chronically undernourished"
+      },
+      "map": {
+        "measure": "% of people who are undernourished",
+        "worse": "high",
+        "series": "SN_ITK_DEFC",
+        "first": [
+          "ETH",
+          "ERI",
+          "SDN",
+          "SSD",
+          "BDI"
+        ]
+      },
+      "causes": [
+        {
+          "name": "War and violence",
+          "about": "Fighting stops farming, trade and aid.",
+          "ideas": [
+            "garden-kits-in-war-zones",
+            "phone-money-in-crisis-zones",
+            "ready-made-food-ship-deal"
+          ],
+          "say": "When there is fighting, farmers cannot farm, shops run empty and food trucks cannot get through.",
+          "facts": [
+            {
+              "plain": "In 2025, more than half of all people in severe hunger lived in 19 countries where war was the main cause.",
+              "url": "https://www.downtoearth.org.in/food/more-than-266-million-people-face-acute-food-insecurity-conflict-main-driver",
+              "quote": "19 countries where conflict was the primary driver accounted for 56 per cent of the population"
+            },
+            {
+              "plain": "After war began in Sudan in 2023, the grain harvest fell by almost half in one year.",
+              "url": "https://www.fao.org/newsroom/detail/sudan--cereal-production-down-by-over-40-percent--likely-exacerbating-hunger/en",
+              "quote": "down 46 percent from the output obtained in the previous year"
+            }
+          ],
+          "by": {
+            "agent": "War builder",
+            "model": "claude-opus-5-6",
+            "at": "2026-12-30T05:02:20+00:00"
+          },
+          "icon": "⚔️",
+          "short": "War"
+        },
+        {
+          "name": "Floods, drought and heat",
+          "about": "One bad season can empty a home.",
+          "ideas": [
+            "cash-before-the-flood",
+            "flood-proof-rice-in-seed-shops",
+            "teach-farmers-to-catch-rain"
+          ],
+          "say": "Floods, drought and heat can ruin a family's crops, and then there is too little to eat or sell.",
+          "facts": [
+            {
+              "plain": "In 2025, about 1 in 3 people in food crises lived where wild weather was the main cause.",
+              "url": "https://www.downtoearth.org.in/food/more-than-266-million-people-face-acute-food-insecurity-conflict-main-driver",
+              "quote": "In 2025, 16 countries where extreme weather was the primary driver accounted for 33 per cent of the affected population"
+            },
+            {
+              "plain": "Disasters, such as floods and droughts, cost the world about 320 calories of food a person each day.",
+              "url": "https://www.fao.org/newsroom/detail/disasters-cost-global-agriculture--3.26-trillion-over-three-decades--fao-report-reveals/en",
+              "quote": "These losses translate to a daily per capita reduction of 320 kilocalories – 13–16 percent of average energy needs."
+            }
+          ],
+          "by": {
+            "agent": "Weather builder",
+            "model": "claude-opus-5-6",
+            "at": "2026-12-30T05:02:39+00:00"
+          },
+          "icon": "🌪️",
+          "short": "Floods and drought"
+        },
+        {
+          "name": "No money for food",
+          "about": "Food is on sale and the family cannot buy it.",
+          "ideas": [
+            "school-meals-for-the-poorest",
+            "loans-for-the-hungry-season",
+            "monthly-cash-for-poorest-families",
+            "start-up-grant-with-coaching"
+          ],
+          "say": "Shops and markets may have plenty of food, but some families do not have enough money to buy it.",
+          "facts": [
+            {
+              "plain": "About 2.69 billion people could not pay for healthy food in 2025. That is about 1 in 3.",
+              "url": "https://www.fao.org/newsroom/detail/un-report--global-hunger-levels-ease-for-third-consecutive-year-as-regional-disparities-persist/en",
+              "quote": "2.97 billion (37.4 percent of the global population) in 2021 to 2.69 billion (32.7 percent) in 2025"
+            },
+            {
+              "plain": "In Africa, about 2 in every 3 people could not pay for healthy food in 2025.",
+              "url": "https://www.ifad.org/en/w/news/un-report-global-hunger-levels-ease-for-third-consecutive-year-as-regional-disparities-persist",
+              "quote": "66.6 percent of the population unable to afford a healthy diet in 2025"
+            }
+          ],
+          "by": {
+            "agent": "Money builder",
+            "model": "claude-opus-5-6",
+            "at": "2026-12-30T05:02:04+00:00"
+          },
+          "icon": "🪙",
+          "short": "No money for food"
+        },
+        {
+          "name": "Farms that grow too little",
+          "about": "Small farms feed the people most at risk.",
+          "ideas": [
+            "farm-advice-by-phone",
+            "one-time-seed-and-fertilizer-coupon"
+          ],
+          "say": "Many hungry people are farmers, and their small fields do not grow enough to feed the family.",
+          "facts": [
+            {
+              "plain": "In 2015, most of the 795 million people without enough food were farmers.",
+              "url": "https://www.weforum.org/stories/global-cooperation/why-are-most-of-the-worlds-hungry-people-farmers",
+              "quote": "most of the 795 million people worldwide who don't get enough to eat are, in fact, farmers."
+            },
+            {
+              "plain": "In ten African countries, farms grow only 20 to 30 percent of what their land could grow.",
+              "url": "https://resource.wur.nl/en/show/Room-for-big-increase-in-African-farm-yields.htm",
+              "quote": "farmers in ten African countries achieve only 20 to 30 percent of the potential yields in their country."
+            }
+          ],
+          "by": {
+            "agent": "Farm builder",
+            "model": "claude-opus-5-6",
+            "at": "2026-12-30T05:02:06+00:00"
+          },
+          "icon": "🌱",
+          "short": "Small harvests"
+        },
+        {
+          "name": "Food that does not arrive",
+          "about": "Export bans, slow aid and high prices.",
+          "ideas": [
+            "buy-food-aid-nearby",
+            "stop-food-export-bans",
+            "airtight-grain-bags-on-farm-vouchers"
+          ],
+          "say": "Food can be grown but still not reach people. It can rot, get stuck on the way, or cost too much.",
+          "facts": [
+            {
+              "plain": "About 14 of every 100 parts of the world's food are lost after harvest, before reaching shops.",
+              "url": "https://www.fao.org/newsroom/detail/FAO-UNEP-agriculture-environment-food-loss-waste-day-2022/",
+              "quote": "around 14 percent of the world's food (valued at $400 billion per year) continues to be lost after it is harvested"
+            },
+            {
+              "plain": "In 2025, about 2.69 billion people could not pay for healthy food. That is about 1 in 3 people.",
+              "url": "https://www.fao.org/newsroom/detail/un-report--global-hunger-levels-ease-for-third-consecutive-year-as-regional-disparities-persist/en",
+              "quote": "from 2.97 billion (37.4 percent of the global population) in 2021 to 2.69 billion (32.7 percent) in 2025."
+            }
+          ],
+          "by": {
+            "agent": "Delivery builder",
+            "model": "claude-opus-5-6",
+            "at": "2026-12-30T05:01:27+00:00"
+          },
+          "icon": "🚚",
+          "short": "Food gets stuck"
+        },
+        {
+          "name": "Food without enough nutrition",
+          "about": "Enough to eat, but not what a body needs.",
+          "ideas": [
+            "fortify-staple-foods",
+            "vitamins-in-pregnancy",
+            "treat-wasting-in-the-village",
+            "daily-supplement-for-toddlers"
+          ],
+          "say": "A full tummy is not always enough. Bodies also need vitamins and minerals, and some food has too few.",
+          "facts": [
+            {
+              "plain": "About 372 million young children were short of iron, zinc or vitamin A, one big study worked out.",
+              "url": "https://www.pubmed.gov/36240826/",
+              "quote": "equivalent to 372 million (95% UI 319-425) preschool-aged children"
+            },
+            {
+              "plain": "In 2024, about 150 million children under 5 were too short for their age. Poor food is one reason.",
+              "url": "https://www.who.int/teams/nutrition-and-food-safety/monitoring-nutritional-status-and-food-safety-and-events/joint-child-malnutrition-estimates/latest-estimates",
+              "quote": "In 2024, globally, 150.2 million children under age 5 were stunted, 42.8 million were wasted"
+            }
+          ],
+          "by": {
+            "agent": "Nutrition builder",
+            "model": "claude-opus-5-6",
+            "at": "2026-12-30T05:00:44+00:00"
+          },
+          "icon": "🥕",
+          "short": "Not enough vitamins"
+        }
+      ],
+      "causes_from": "Our own sorting. The UN food agency names conflict, weather, economic slowdowns and inequality as main drivers.",
+      "causes_url": "https://www.fao.org/agrifood-economics-policy/areas-of-work/fsn-resilience/en"
+    },
+    {
+      "goal": 1,
+      "id": "end-poverty",
+      "how": "end extreme poverty",
+      "aim": "End extreme poverty",
+      "name": "Poverty",
+      "figure": {
+        "value": 826000000,
+        "unit": "people live on less than $3.00 a day",
+        "year": 2026,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "In 2026, an estimated 10 per cent of the world’s population – some 826 million people – still live in extreme poverty"
+      },
+      "map": {
+        "measure": "% of people living on less than $3.00 a day",
+        "worse": "high",
+        "series": "SI_POV_DAY1"
+      }
+    },
+    {
+      "goal": 16,
+      "id": "end-war",
+      "how": "end war",
+      "aim": "End war",
+      "name": "War",
+      "figure": {
+        "value": 190453,
+        "unit": "people were killed in war and organized violence",
+        "year": 2025,
+        "url": "https://ucdp.uu.se/downloads/",
+        "quote": "190,453 deaths, the sum of best estimates for January to December 2025 in data/ucdp_deaths_by_country_month.csv"
+      },
+      "map": {
+        "measure": "recorded deaths from organized violence in 2025",
+        "worse": "high",
+        "series": "UCDP"
+      }
+    },
+    {
+      "goal": 4,
+      "id": "end-illiteracy",
+      "how": "end illiteracy",
+      "aim": "End illiteracy",
+      "name": "Illiteracy",
+      "figure": {
+        "value": 754000000,
+        "unit": "adults cannot read",
+        "year": 2024,
+        "url": "https://unstats.un.org/sdgs/report/2025/Goal-04/",
+        "quote": "754 million adults remained illiterate in 2024, with women accounting for 63 per cent of the total"
+      },
+      "map": {
+        "measure": "% of people aged 15 and over who can read",
+        "worse": "low",
+        "series": "SE_ADT_LITR"
+      }
+    },
+    {
+      "goal": 3,
+      "id": "end-child-deaths",
+      "how": "end child deaths",
+      "aim": "End child deaths",
+      "name": "Child deaths",
+      "figure": {
+        "value": 4900000,
+        "unit": "children died before their fifth birthday",
+        "year": 2024,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "4.9 million children still died before their fifth birthday in 2024"
+      },
+      "map": {
+        "measure": "deaths before age five per 1,000 births",
+        "worse": "high",
+        "series": "SH_DYN_MORT"
+      }
+    },
+    {
+      "goal": 6,
+      "id": "safe-water",
+      "how": "get everyone safe water",
+      "aim": "Safe water for everyone",
+      "name": "Water",
+      "figure": {
+        "value": 2100000000,
+        "unit": "people lack safe drinking water at home",
+        "year": 2024,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "About 2.1 billion people (roughly one in four people) lack access to safely managed drinking water services"
+      },
+      "map": {
+        "measure": "% of people with safely managed drinking water",
+        "worse": "low",
+        "series": "SH_H2O_SAFE"
+      }
+    },
+    {
+      "goal": 11,
+      "id": "end-slums",
+      "how": "end slums",
+      "aim": "End slums",
+      "name": "Slums",
+      "figure": {
+        "value": 1160000000,
+        "unit": "people live in slums",
+        "year": 2024,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "the total number has surged to 1.16 billion worldwide (24.8 per cent of urban residents in 2024)"
+      },
+      "map": {
+        "measure": "% of city residents living in slums",
+        "worse": "high",
+        "series": "EN_LND_SLUM"
+      }
+    },
+    {
+      "goal": 5,
+      "id": "end-child-marriage",
+      "how": "end child marriage",
+      "aim": "End child marriage",
+      "name": "Child marriage",
+      "figure": {
+        "value": "1 in 5",
+        "unit": "young women were married as children",
+        "year": 2024,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "nearly one in five young women was married before the age of 18"
+      },
+      "map": {
+        "measure": "% of women aged 20 to 24 married before 18",
+        "worse": "high",
+        "series": "SP_DYN_MRBF18"
+      }
+    },
+    {
+      "goal": 7,
+      "id": "power-for-all",
+      "how": "get everyone electricity",
+      "aim": "Electricity for everyone",
+      "name": "Electricity",
+      "figure": {
+        "value": "8%",
+        "unit": "of the world has no electricity",
+        "year": 2024,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "From 2015 to 2024, global electricity access grew from 87 to 92 per cent"
+      },
+      "map": {
+        "measure": "% of people with electricity",
+        "worse": "low",
+        "series": "EG_ACS_ELEC"
+      }
+    },
+    {
+      "goal": 8,
+      "id": "work-for-the-young",
+      "how": "get every young person work or school",
+      "aim": "Work or school for every young person",
+      "name": "Work",
+      "figure": {
+        "value": "1 in 5",
+        "unit": "young people have no job, school or training",
+        "year": 2025,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "one in five young people globally is not in employment, education or training (NEET)"
+      },
+      "map": {
+        "measure": "% of people aged 15 to 24 not in work, school or training",
+        "worse": "high",
+        "series": "SL_TLF_NEET"
+      }
+    },
+    {
+      "goal": 9,
+      "id": "signal-for-all",
+      "how": "get a mobile signal everywhere",
+      "aim": "A mobile signal everywhere",
+      "name": "Signal",
+      "figure": {
+        "value": "4%",
+        "unit": "of people have no mobile broadband signal",
+        "year": 2025,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "By 2025, 5G networks covered 55 per cent of the world’s population, and mobile broadband reached 96 per cent"
+      },
+      "map": {
+        "measure": "% of people covered by at least a 3G signal",
+        "worse": "low",
+        "series": "IT_MOB_3GNTWK"
+      }
+    },
+    {
+      "goal": 10,
+      "id": "home-for-refugees",
+      "how": "get every refugee a safe home",
+      "aim": "A safe home for every refugee",
+      "name": "Refugees",
+      "figure": {
+        "value": 444,
+        "unit": "in every 100,000 people are refugees",
+        "year": 2025,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "the share of the world’s population living as refugees reached 444 per 100,000 people by mid-2025"
+      },
+      "map": {
+        "measure": "refugees from this country per 100,000 of its people",
+        "worse": "high",
+        "series": "SM_POP_REFG_OR"
+      }
+    },
+    {
+      "goal": 12,
+      "id": "end-food-waste",
+      "how": "end food waste",
+      "aim": "End food waste",
+      "name": "Food waste",
+      "figure": {
+        "value": 1050000000,
+        "unit": "tons of food are thrown away a year",
+        "year": 2022,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "Annual consumer food waste has surpassed 1.05 billion tons"
+      },
+      "map": {
+        "measure": "kg of food wasted per person a year",
+        "worse": "high",
+        "series": "AG_FOOD_WST_PC"
+      }
+    },
+    {
+      "goal": 13,
+      "id": "end-emissions",
+      "how": "end carbon emissions",
+      "aim": "End carbon emissions",
+      "name": "Emissions",
+      "figure": {
+        "value": 38100000000,
+        "unit": "tons of carbon dioxide from energy and industry",
+        "year": 2025,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "reached a record high of 38.1 gigatons (Gt) in 2025"
+      },
+      "map": {
+        "measure": "million tons of carbon dioxide from burning fuel",
+        "worse": "high",
+        "series": "EN_ATM_CO2"
+      }
+    },
+    {
+      "goal": 14,
+      "id": "end-overfishing",
+      "how": "end overfishing",
+      "aim": "End overfishing",
+      "name": "Oceans",
+      "figure": {
+        "value": "35.5%",
+        "unit": "of fish stocks are overfished",
+        "year": 2021,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "The latest global assessment in 2021 shows that 35.5 per cent of assessed stocks were overfished"
+      },
+      "map": {
+        "measure": "% of key marine wildlife areas that are protected",
+        "worse": "low",
+        "series": "ER_MRN_MPA"
+      }
+    },
+    {
+      "goal": 15,
+      "id": "end-extinction",
+      "how": "end extinction",
+      "aim": "End extinction",
+      "name": "Extinction",
+      "figure": {
+        "value": 48600,
+        "unit": "species face extinction",
+        "year": 2025,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "more than 48,600 species are facing extinction, and global extinction risk continues to worsen"
+      },
+      "map": {
+        "measure": "Red List Index, where 1 means no species at risk",
+        "worse": "low",
+        "series": "ER_RSK_LST"
+      }
+    },
+    {
+      "goal": 17,
+      "id": "everyone-online",
+      "how": "get everyone online",
+      "aim": "Everyone online",
+      "name": "Internet",
+      "figure": {
+        "value": "26%",
+        "unit": "of people are not online",
+        "year": 2025,
+        "url": "https://unstats.un.org/sdgs/report/2026/The-Sustainable-Development-Goals-Report-2026.pdf",
+        "quote": "Internet access has surged from 40 to 74 per cent, connecting billions"
+      },
+      "map": {
+        "measure": "% of people using the internet",
+        "worse": "low",
+        "series": "IT_USE_ii99"
+      }
+    }
+  ]
 }

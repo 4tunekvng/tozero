@@ -204,6 +204,7 @@ def board(ledger: Ledger, talk: dict | None = None) -> dict:
         "log": diary(ledger),
         "trials": calls.table(ledger),
         "angles": ledger.settings["angles"],
+        "plain": ledger.plain,
         "countries": {c: [v["names"][0], v["un"]] for c, v in ledger.countries.items()},
         "problems": problems,
         "work": work,

@@ -1,0 +1,48 @@
+{
+  "now": {
+    "by": "4tunekvng",
+    "at": "2026-12-30T05:02:06+00:00",
+    "why": null
+  },
+  "versions": [],
+  "challenges": [
+    {
+      "on": 0,
+      "at": "2026-12-30T05:07:40+00:00",
+      "by": "4tunekvng",
+      "agent": "Tester 4",
+      "model": "claude-sonnet-5-6",
+      "verdict": "holds",
+      "settled": false,
+      "reason": "It stands as something to test, not yet to roll out. The one-coupon gains in Mozambique are real, but came from hand-picked farmers who could pay part of the price, not the poor non-users the idea targets. In Tanzania farmers stopped buying fertilizer once vouchers ended.",
+      "grades": {
+        "aim": 2,
+        "reach": 2,
+        "proof": 2,
+        "cost": 2,
+        "ready": 2
+      },
+      "findings": [
+        {
+          "weight": "serious",
+          "claim": "The gains may not last. In a Tanzania trial that gave fertilizer vouchers with soil advice, yields rose, but farmers stopped using fertilizer once the study and vouchers ended.",
+          "url": "https://aces.illinois.edu/news/tanzania-fertilizer-use-increased-after-intervention-changes-were-not-sustained-study-shows",
+          "quote": "the farmers who had yield gains did not continue using fertilizer after the study and vouchers ended"
+        },
+        {
+          "weight": "serious",
+          "claim": "The Mozambique proof is from other farmers than the idea asks for. To join, farmers had to be commercially minded, near shops and advice, and able and willing to pay 27 percent of the package. The authors call them a selected group. It was not tested on poor farmers who never used fertilizer.",
+          "url": "https://deanyang-econ.github.io/deanyang/files/carter-laajaj-yang-subsidies-african-green-revolution.pdf",
+          "quote": "Being able and willing to pay for the remaining 27 percent of the package cost"
+        },
+        {
+          "weight": "minor",
+          "claim": "The trial compared one coupon with no coupon. It never compared one season with coupons every year, so that moving on to new farmers does better is not shown. The idea's own test would check this.",
+          "url": "https://deanyang-econ.github.io/deanyang/files/carter-laajaj-yang-subsidies-african-green-revolution.pdf",
+          "quote": "Input subsidy programs need not be permanent nor universal to benefit farmers."
+        }
+      ]
+    }
+  ],
+  "open": []
+}
