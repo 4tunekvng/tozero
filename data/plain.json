@@ -542,12 +542,13 @@
     },
     "of": 3,
     "lead": {
-      "num": "12% higher",
-      "short": "rice price after bans",
-      "what": "rice price, by one estimate, when big sellers stopped exporting",
+      "num": "Not tested",
+      "short": "bans raise prices 12%",
+      "what": "No study has tried this exemption. Bans raised rice prices by about 12%, a model found",
       "study": "Price model by the World Bank",
       "evidence": 1,
-      "but": "This measures the harm that bans do. Nobody has tested the exemption."
+      "but": "The price figure comes from a trade model of bans in general.",
+      "untested": true
     },
     "against": "attack-2-3"
   },

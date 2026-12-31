@@ -1061,6 +1061,9 @@ def test_the_number_each_idea_leads_with_is_in_its_quote():
             assert len(findings) >= int(at[-1]), f"{name}: {against} does not exist"
         pair = [lead["pair"]["a"][1], lead["pair"]["b"][1]] if "pair" in lead else []
         shown = numbers(lead["num"].replace("in 100", "")) | set(pair)
+        if lead.get("untested"):  # A side result must never look like the idea's own.
+            assert not shown, f"{name}: nobody has tested this, so its headline is not a number"
+            shown = numbers(lead["what"]) | numbers(lead["short"])
         assert shown and all(any(abs(n - s) <= 0.5 for s in said) for n in shown), (name, shown, said)
 
 
