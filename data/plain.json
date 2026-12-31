@@ -213,7 +213,7 @@
     "of": 2,
     "lead": {
       "num": "40% lower",
-      "short": "risk of losing the crop",
+      "short": "crop failure risk",
       "what": "chance of losing the crop in the first year",
       "study": "Randomized trial, 180 villages, Niger",
       "url": "https://www.povertyactionlab.org/print/pdf/node/2279",
@@ -334,7 +334,7 @@
     "of": 3,
     "lead": {
       "num": "18 in 100",
-      "short": "more escaped severe hunger",
+      "short": "fewer severely hungry",
       "what": "more families escaped severe hunger after two years",
       "study": "Randomized trial, 2,515 families, Zambia",
       "evidence": 1,
@@ -542,12 +542,13 @@
     },
     "of": 3,
     "lead": {
-      "num": "12% higher",
-      "short": "rice price after bans",
-      "what": "rice price, by one estimate, when big sellers stopped exporting",
+      "num": "Not tested",
+      "short": "bans raise prices 12%",
+      "what": "No study has tried this exemption. Bans raised rice prices by about 12%, a model found",
       "study": "Price model by the World Bank",
       "evidence": 1,
-      "but": "This measures the harm that bans do. Nobody has tested the exemption."
+      "but": "The price figure comes from a trade model of bans in general.",
+      "untested": true
     },
     "against": "attack-2-3"
   },
